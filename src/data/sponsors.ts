@@ -1,0 +1,103 @@
+import type { SponsorItem } from '../types/hackathon';
+
+export const SPONSORS: SponsorItem[] = [
+  // Crown Patrons (Title Tier)
+  {
+    id: 'kestrel-cloud',
+    name: 'Kestrel Cloud',
+    monogram: 'KC',
+    descriptor: 'Global Compute & Sovereign Infrastructure',
+    tier: 'crown',
+    website: '#sponsors',
+  },
+  {
+    id: 'aurelia-silicon',
+    name: 'Aurelia Silicon',
+    monogram: 'AS',
+    descriptor: 'Next-Generation AI Inference Hardware',
+    tier: 'crown',
+    website: '#sponsors',
+  },
+  // High House Partners (Gold Tier)
+  {
+    id: 'vanguard-labs',
+    name: 'Vanguard Labs',
+    monogram: 'VL',
+    descriptor: 'Autonomous Systems Research',
+    tier: 'high-house',
+    website: '#sponsors',
+  },
+  {
+    id: 'obsidiandb',
+    name: 'ObsidianDB',
+    monogram: 'OD',
+    descriptor: 'Distributed Vector & Ledger Engine',
+    tier: 'high-house',
+    website: '#sponsors',
+  },
+  {
+    id: 'northstar-finops',
+    name: 'Northstar',
+    monogram: 'NS',
+    descriptor: 'Programmable Treasury Rails',
+    tier: 'high-house',
+    website: '#sponsors',
+  },
+  {
+    id: 'ciphermesh',
+    name: 'CipherMesh',
+    monogram: 'CM',
+    descriptor: 'Zero-Knowledge Perimeter Security',
+    tier: 'high-house',
+    website: '#sponsors',
+  },
+  // Guild Allies (Community & Tooling)
+  {
+    id: 'forgekit',
+    name: 'ForgeKit',
+    monogram: 'FK',
+    descriptor: 'Developer CLI',
+    tier: 'guild',
+    website: '#sponsors',
+  },
+  {
+    id: 'signalforge',
+    name: 'SignalForge',
+    monogram: 'SF',
+    descriptor: 'Realtime Telemetry',
+    tier: 'guild',
+    website: '#sponsors',
+  },
+  {
+    id: 'vectorgrid',
+    name: 'VectorGrid',
+    monogram: 'VG',
+    descriptor: 'Edge Analytics',
+    tier: 'guild',
+    website: '#sponsors',
+  },
+  {
+    id: 'meridian-dev',
+    name: 'Meridian',
+    monogram: 'MD',
+    descriptor: 'Open Source Guild',
+    tier: 'guild',
+    website: '#sponsors',
+  },
+  {
+    id: 'sentinelsec',
+    name: 'SentinelSec',
+    monogram: 'SS',
+    descriptor: 'Audit Partner',
+    tier: 'guild',
+    website: '#sponsors',
+  },
+  {
+    id: 'opencivic',
+    name: 'OpenCivic',
+    monogram: 'OC',
+    descriptor: 'Public Impact Network',
+    tier: 'guild',
+    website: '#sponsors',
+  },
+];

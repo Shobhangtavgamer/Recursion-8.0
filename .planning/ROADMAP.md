@@ -17,7 +17,7 @@
 - [x] **M6:** Section 6 — Animated Event Timeline
 - [x] **M7:** Section 7 — Prizes & Rewards
 - [x] **M8:** Section 8 — How to Participate
-- [ ] **M9:** Section 9 — Sponsors & Partners
+- [x] **M9:** Section 9 — Sponsors & Partners
 - [ ] **M10:** Section 10 — FAQ Accordion
 - [ ] **M11:** Section 11 — Final Registration CTA & Registration Modal
 - [ ] **M12:** Section 12 — Footer & Final Full-Site Audit
