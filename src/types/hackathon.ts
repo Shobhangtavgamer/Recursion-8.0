@@ -22,6 +22,18 @@ export interface HeroVideoConfig {
   poster: string;
 }
 
+export interface VenueLocationConfig {
+  name: string;
+  /** Complete street address lines; keep null until officially confirmed */
+  addressLines: string[] | null;
+  /** Optional hall/auditorium/building note; keep null until confirmed */
+  hallDetail: string | null;
+  /** Optional exact coordinates; keep null until officially confirmed */
+  coordinates: { lat: number; lng: number } | null;
+  /** Query string built strictly from confirmed institution name (used when coordinates are null) */
+  mapsQuery: string;
+}
+
 export type OfficialLogoId = 'rgit' | 'codecell' | 'cess';
 
 export interface InstitutionalAffiliate {

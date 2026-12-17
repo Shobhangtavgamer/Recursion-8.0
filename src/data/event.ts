@@ -5,6 +5,7 @@ import type {
   InstitutionalAffiliate,
   NavLinkItem,
   OrganizerContact,
+  VenueLocationConfig,
 } from '../types/hackathon';
 
 /**
@@ -45,6 +46,16 @@ export const EVENT_CONFIG = {
     webm: null,
     poster: heroCitadelImg,
   } satisfies HeroVideoConfig,
+
+  // Confirmed host institution for interactive map; full street address & coordinates remain
+  // configurable placeholders (null) until officially provided.
+  venue: {
+    name: 'Rajiv Gandhi Institute of Technology, Mumbai',
+    addressLines: null as string[] | null,
+    hallDetail: null as string | null,
+    coordinates: null as { lat: number; lng: number } | null,
+    mapsQuery: 'Rajiv Gandhi Institute of Technology, Mumbai',
+  } satisfies VenueLocationConfig,
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [

@@ -12,6 +12,7 @@ import { ParticipationSection } from './sections/ParticipationSection';
 import { SponsorsSection } from './sections/SponsorsSection';
 import { FaqSection } from './sections/FaqSection';
 import { FinalCtaSection } from './sections/FinalCtaSection';
+import { LocationSection } from './sections/LocationSection';
 import type { HouseSigilId } from './types/hackathon';
 
 const RegistrationModal = lazy(() =>
@@ -47,6 +48,7 @@ export default function App() {
         <SponsorsSection />
         <FaqSection />
         <FinalCtaSection onOpenRegister={() => handleOpenRegister()} />
+        <LocationSection />
       </main>
 
       <Footer onOpenRegister={(houseId) => handleOpenRegister(houseId)} />
