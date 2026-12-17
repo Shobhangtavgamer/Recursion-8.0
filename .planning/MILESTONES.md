@@ -14,7 +14,7 @@ Each milestone must pass:
 | M2 — Cinematic Hero | Done | Citadel artwork, GSAP entrance & parallax, Canvas 2D embers/ash, dual CTAs, vitals ledger |
 | M3 — Announcement Strip | Done | Royal decree bar, live tabular-nums countdown, quick guild registration CTA |
 | M4 — About Section | Done | Asymmetric chronicle narrative, corner-framed war-table showcase, animated stat monoliths |
-| M5 — Fantasy House Tracks | Pending | — |
+| M5 — Fantasy House Tracks | Done | 5 bespoke SVG sigils, keyboard-accessible tablist, Motion dossier panel with pre-selected registration |
 | M6 — Event Timeline | Pending | — |
 | M7 — Prizes & Rewards | Pending | — |
 | M8 — How to Participate | Pending | — |
