@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { SkipToContent } from './components/layout/SkipToContent';
 import { Navbar } from './components/layout/Navbar';
-import { RegistrationModal } from './components/registration/RegistrationModal';
+import { Footer } from './components/layout/Footer';
 import { HeroSection } from './sections/HeroSection';
 import { AnnouncementStrip } from './sections/AnnouncementStrip';
 import { AboutSection } from './sections/AboutSection';
@@ -13,6 +13,12 @@ import { SponsorsSection } from './sections/SponsorsSection';
 import { FaqSection } from './sections/FaqSection';
 import { FinalCtaSection } from './sections/FinalCtaSection';
 import type { HouseSigilId } from './types/hackathon';
+
+const RegistrationModal = lazy(() =>
+  import('./components/registration/RegistrationModal').then((module) => ({
+    default: module.RegistrationModal,
+  }))
+);
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -43,11 +49,17 @@ export default function App() {
         <FinalCtaSection onOpenRegister={() => handleOpenRegister()} />
       </main>
 
-      <RegistrationModal
-        isOpen={modalOpen}
-        initialHouse={selectedHouse}
-        onClose={() => setModalOpen(false)}
-      />
+      <Footer onOpenRegister={(houseId) => handleOpenRegister(houseId)} />
+
+      <Suspense fallback={null}>
+        {modalOpen && (
+          <RegistrationModal
+            isOpen={modalOpen}
+            initialHouse={selectedHouse}
+            onClose={() => setModalOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }
