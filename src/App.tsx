@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { SkipToContent } from './components/layout/SkipToContent';
 import { Navbar } from './components/layout/Navbar';
-import { Container } from './components/ui/Container';
-import { BrandCrest } from './assets/sigils/BrandCrest';
-import { EVENT_META } from './data/event';
+import { HeroSection } from './sections/HeroSection';
 
 export default function App() {
   const [registerNotice, setRegisterNotice] = useState(false);
@@ -18,30 +16,19 @@ export default function App() {
       <SkipToContent />
       <Navbar onOpenRegister={handleOpenRegister} />
 
-      <main id="main-content" className="pt-[76px]">
-        <section className="min-h-[120vh] flex items-center justify-center py-24">
-          <Container className="flex flex-col items-center text-center">
-            <BrandCrest size={56} className="mb-6" />
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#C8A45D]">
-              {EVENT_META.edition} · Milestone 1 Verification
-            </p>
-            <h1 className="mt-3 font-display text-4xl uppercase tracking-[0.08em] text-gold-gradient">
-              {EVENT_META.name}
-            </h1>
-            <p className="mt-3 font-editorial italic text-xl text-[#BEB6A7]">
-              &ldquo;{EVENT_META.tagline}&rdquo;
-            </p>
-            {registerNotice && (
-              <p
-                role="status"
-                className="mt-6 rounded-[3px] border border-[#C8A45D]/40 bg-[#161820] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#E3C580]"
-              >
-                Registration Chamber Triggered (Modal arrives in M11)
-              </p>
-            )}
-          </Container>
-        </section>
+      <main id="main-content">
+        <HeroSection onOpenRegister={handleOpenRegister} />
       </main>
+
+      {registerNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-50 rounded-[3px] border border-[#C8A45D]/45 bg-[#0E0F14]/95 px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] text-[#E3C580] shadow-[0_16px_40px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        >
+          Registration Chamber opens in Milestone 11
+        </div>
+      )}
     </div>
   );
 }

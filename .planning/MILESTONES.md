@@ -11,7 +11,7 @@ Each milestone must pass:
 | :--- | :--- | :--- |
 | M0 — Foundation & Assets | Done | Vite + React 19 + TS + Tailwind v4 + tokens + generated art verified |
 | M1 — Sticky Navigation | Done | Glassmorphic scroll header, active scroll-spy, accessible mobile drawer, skip link |
-| M2 — Cinematic Hero | Pending | — |
+| M2 — Cinematic Hero | Done | Citadel artwork, GSAP entrance & parallax, Canvas 2D embers/ash, dual CTAs, vitals ledger |
 | M3 — Announcement Strip | Pending | — |
 | M4 — About Section | Pending | — |
 | M5 — Fantasy House Tracks | Pending | — |
