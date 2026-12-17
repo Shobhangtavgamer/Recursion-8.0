@@ -3,6 +3,7 @@ import { Award, Check, Crown, Flame, Sparkles } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { EVENT_CONFIG } from '../data/event';
 import { SOVEREIGN_PRIZES, SPECIAL_BOUNTIES } from '../data/prizes';
 import {
   GSAP_EASE,
@@ -61,14 +62,14 @@ export function PrizesSection() {
             headingId="prizes-heading"
             eyebrow="IV · The Royal Treasury"
             title="Spoils Worthy of the Strongest"
-            subtitle="Over ₹5,00,000 in direct cash grants, domain House bounties, hardware awards, and infrastructure credits await the guilds whose ideas endure."
+            subtitle={`Compete across 24 hours on ${EVENT_CONFIG.datesDisplay} for a total official prize pool of ${EVENT_CONFIG.prizePoolDisplay}. Detailed category-wise reward breakdowns will be revealed by the Organizing Council.`}
             align="center"
           />
 
           <div className="mt-6 inline-flex items-center gap-2.5 rounded-[2px] border border-[#C8A45D]/35 bg-[#0E0F14]/90 px-4 py-2">
             <Flame className="h-3.5 w-3.5 text-[#C43138]" aria-hidden="true" />
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E3C580]">
-              Total Prize Pool · ₹5,00,000+ · Zero Equity Taken
+              Official Prize Pool · {EVENT_CONFIG.prizePoolDisplay}
             </span>
           </div>
         </div>
@@ -128,12 +129,14 @@ export function PrizesSection() {
 
                 <div
                   className={`mt-3 font-display font-bold tabular-nums tracking-[0.03em] ${
-                    isChampion
-                      ? 'text-4xl sm:text-[2.75rem] text-gold-gradient'
-                      : 'text-3xl sm:text-4xl text-[#E3C580]'
+                    tier.reward
+                      ? isChampion
+                        ? 'text-4xl sm:text-[2.75rem] text-gold-gradient'
+                        : 'text-3xl sm:text-4xl text-[#E3C580]'
+                      : 'text-lg sm:text-xl uppercase tracking-[0.12em] text-[#E3C580]'
                   }`}
                 >
-                  {tier.reward}
+                  {tier.reward ?? 'Share of ₹3,00,000 · TBA'}
                 </div>
 
                 <ul className="mt-6 space-y-3 border-t border-[#C8A45D]/16 pt-5">
@@ -179,8 +182,8 @@ export function PrizesSection() {
                   {bounty.description}
                 </p>
               </div>
-              <div className="mt-4 border-t border-[#C8A45D]/14 pt-3 font-mono text-sm font-medium text-[#E3C580] tabular-nums">
-                {bounty.reward}
+              <div className="mt-4 border-t border-[#C8A45D]/14 pt-3 font-mono text-xs sm:text-sm font-medium text-[#E3C580] tabular-nums">
+                {bounty.reward ?? 'Breakdown · TBA'}
               </div>
             </div>
           ))}

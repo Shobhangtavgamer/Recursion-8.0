@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Mail, MessageSquare, Plus } from 'lucide-react';
+import { Mail, MessageSquare, Phone, Plus } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { EVENT_META } from '../data/event';
+import { EVENT_CONFIG, ORGANIZER_CONTACTS } from '../data/event';
 import { FAQ_CATEGORIES, FAQ_ITEMS } from '../data/faq';
 import {
   GSAP_EASE,
@@ -108,7 +108,7 @@ export function FaqSection() {
               })}
             </div>
 
-            {/* Direct Envoy Support Box */}
+            {/* Direct Envoy Support Box (Official Banner Contacts) */}
             <div
               data-faq-reveal
               className="mt-8 stone-panel rounded-[4px] p-5"
@@ -116,19 +116,41 @@ export function FaqSection() {
               <div className="flex items-center gap-2.5 text-[#E3C580]">
                 <MessageSquare className="h-4 w-4 text-[#C8A45D]" aria-hidden="true" />
                 <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-                  Still Seeking Counsel?
+                  Organizing Council Contacts
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#BEB6A7]">
-                Reach the Organizing Council directly for travel letters, accessibility accommodations, or university delegation inquiries.
+                Reach the {EVENT_CONFIG.organizersDisplay} leads directly for team or event queries.
               </p>
-              <a
-                href={`mailto:${EVENT_META.contactEmail}`}
-                className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E3C580] hover:underline"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
-                {EVENT_META.contactEmail}
-              </a>
+              <ul className="mt-4 space-y-2.5 border-t border-[#C8A45D]/14 pt-3.5">
+                {ORGANIZER_CONTACTS.slice(0, 3).map((contact) => (
+                  <li
+                    key={contact.phone}
+                    className="flex items-center justify-between gap-2 text-xs"
+                  >
+                    <span className="text-[#F2ECE1]">
+                      {contact.name}{' '}
+                      <span className="text-[#857F75]">({contact.role})</span>
+                    </span>
+                    <a
+                      href={`tel:${contact.phone}`}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E3C580] hover:underline shrink-0"
+                    >
+                      <Phone className="h-3 w-3 text-[#C8A45D]" aria-hidden="true" />
+                      {contact.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {EVENT_CONFIG.contactEmail && (
+                <a
+                  href={`mailto:${EVENT_CONFIG.contactEmail}`}
+                  className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E3C580] hover:underline"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+                  {EVENT_CONFIG.contactEmail}
+                </a>
+              )}
             </div>
           </div>
 

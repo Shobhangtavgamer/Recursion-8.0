@@ -95,7 +95,7 @@ export function TimelineSection() {
             headingId="timeline-heading"
             eyebrow="III · The Campaign Arc"
             title="From Summoning to Coronation"
-            subtitle="Every hour inside Recursion 8.0 is orchestrated to maximize deep engineering momentum—from initial guild vetting to the final live defense."
+            subtitle="Every stage of Recursion 8.0 across 5–6 March is paced for maximum focus during our 24-hour engineering trial. Exact hourly timings will be published in the participant handbook."
             align="center"
           />
         </div>
@@ -178,7 +178,7 @@ export function TimelineSection() {
                           </span>
                           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E3C580]">
                             <Calendar className="h-3 w-3 text-[#C8A45D]" aria-hidden="true" />
-                            {phase.dateLabel}
+                            {phase.dayLabel}
                           </span>
                         </div>
 

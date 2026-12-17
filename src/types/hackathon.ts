@@ -10,13 +10,22 @@ export interface EventVital {
   detail: string;
 }
 
-export interface EventStat {
+export interface OrganizerContact {
+  name: string;
+  role: string;
+  phone: string;
+}
+
+export interface HeroVideoConfig {
+  mp4: string | null;
+  webm: string | null;
+  poster: string;
+}
+
+export interface InstitutionalAffiliate {
   id: string;
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  label: string;
-  caption: string;
+  name: string;
+  shortLabel: string;
 }
 
 export type HouseSigilId = 'aethelgard' | 'vaelor' | 'ironspire' | 'solarix' | 'verdant';
@@ -29,7 +38,8 @@ export interface HouseTrack {
   motto: string;
   emblemName: string;
   accentHex: string;
-  bounty: string;
+  /** Optional configurable bounty; displays "Track Bounty · TBA" when null */
+  bounty: string | null;
   summary: string;
   lore: string;
   problemThemes: string[];
@@ -39,7 +49,7 @@ export interface HouseTrack {
 export interface TimelinePhase {
   id: string;
   numeral: string;
-  dateLabel: string;
+  dayLabel: string;
   timeWindow: string;
   title: string;
   subtitle: string;
@@ -52,7 +62,8 @@ export interface PrizeTier {
   rank: '1st' | '2nd' | '3rd';
   title: string;
   epithet: string;
-  reward: string;
+  /** Optional configurable amount; displays "To Be Announced" when null */
+  reward: string | null;
   perks: string[];
 }
 
@@ -60,7 +71,7 @@ export interface SpecialBounty {
   id: string;
   title: string;
   houseTag: string;
-  reward: string;
+  reward: string | null;
   description: string;
 }
 
@@ -78,7 +89,8 @@ export interface SponsorItem {
   monogram: string;
   descriptor: string;
   tier: 'crown' | 'high-house' | 'guild';
-  website: string;
+  logoUrl?: string;
+  website?: string;
 }
 
 export type FaqCategory = 'All' | 'Participation' | 'Logistics' | 'Judging & IP';

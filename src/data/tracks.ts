@@ -9,7 +9,7 @@ export const HOUSE_TRACKS: HouseTrack[] = [
     motto: 'Insight Pierces Every Shadow.',
     emblemName: 'The Silver Owl',
     accentHex: '#D6B26B',
-    bounty: '₹60,000 Track Bounty',
+    bounty: null,
     summary:
       'Architect agentic workflows, multimodal reasoning engines, and local-first intelligence built for reliability.',
     lore:
@@ -29,7 +29,7 @@ export const HOUSE_TRACKS: HouseTrack[] = [
     motto: 'Trust Nothing Unproven.',
     emblemName: 'The Obsidian Serpent',
     accentHex: '#C43138',
-    bounty: '₹60,000 Track Bounty',
+    bounty: null,
     summary:
       'Forge zero-knowledge proofs, defensive security tooling, and tamper-evident decentralized protocols.',
     lore:
@@ -49,7 +49,7 @@ export const HOUSE_TRACKS: HouseTrack[] = [
     motto: 'Endure Every Siege.',
     emblemName: 'The Forged Anvil',
     accentHex: '#C8A45D',
-    bounty: '₹60,000 Track Bounty',
+    bounty: null,
     summary:
       'Engineer high-throughput distributed engines, observability platforms, and craft-obsessed developer tools.',
     lore:
@@ -69,17 +69,17 @@ export const HOUSE_TRACKS: HouseTrack[] = [
     motto: 'Gold Follows Discipline.',
     emblemName: 'The Gilded Phoenix',
     accentHex: '#E3C580',
-    bounty: '₹50,000 Track Bounty',
+    bounty: null,
     summary:
       'Reinvent real-time payments, fraud detection, personal treasury intelligence, and transparent credit rails.',
     lore:
       'Stewards of the Royal Treasury, House Solarix demands mathematical clarity and ironclad compliance. Design financial infrastructure that empowers underserved merchants, prevents fraud in milliseconds, and simplifies complex commerce.',
     problemThemes: [
       'Real-time transaction anomaly & synthetic-identity fraud prevention systems',
-      'Automated micro-merchant bookkeeping, GST/tax forecasting, and cash-flow ledgers',
+      'Automated micro-merchant bookkeeping, tax forecasting, and cash-flow ledgers',
       'Cross-border settlement bridges and programmable subscription/revenue orchestration',
     ],
-    recommendedStack: ['TypeScript', 'PostgreSQL', 'Kafka', 'UPI / Open Banking', 'Python'],
+    recommendedStack: ['TypeScript', 'PostgreSQL', 'Kafka', 'Open Banking', 'Python'],
   },
   {
     id: 'verdant',
@@ -89,7 +89,7 @@ export const HOUSE_TRACKS: HouseTrack[] = [
     motto: 'Protect the Living Realm.',
     emblemName: 'The Crowned Stag',
     accentHex: '#B69A64',
-    bounty: '₹50,000 Track Bounty',
+    bounty: null,
     summary:
       'Build resilient civic systems, environmental intelligence, and accessible healthcare tools for real communities.',
     lore:

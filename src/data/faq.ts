@@ -9,59 +9,59 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    id: 'when-and-how-long',
+    category: 'Logistics',
+    question: 'When is Recursion 8.0 taking place, and how long is it?',
+    answer:
+      'Recursion 8.0 (Game of Codes) is a 24-hour hackathon taking place across 5–6 March, organized by RGIT CodeCell & CESS at Rajiv Gandhi Institute of Technology, Mumbai. Detailed reporting times and room allocations will be shared with shortlisted teams.',
+  },
+  {
     id: 'who-can-participate',
     category: 'Participation',
-    question: 'Who is eligible to enter Recursion 8.0?',
+    question: 'Who is eligible to participate?',
     answer:
-      'Recursion 8.0 welcomes undergraduate and postgraduate students, recent graduates, and independent builders. Whether you specialize in systems engineering, machine learning, security, or product design, you are invited to apply.',
+      'Student developers, designers, and engineers passionate about building working prototypes in 24 hours are welcome to apply. Detailed eligibility guidelines are confirmed in the official participant briefing.',
   },
   {
     id: 'team-size-solo',
     category: 'Participation',
-    question: 'What is the guild size limit, and can I register solo?',
+    question: 'What is the guild size, and can I apply solo?',
     answer:
-      'Guilds consist of 2 to 4 builders. If you do not yet have a full squad, select "Solo Builder" during registration—you will be invited to our pre-event Guild Matching Assembly inside Discord to unite with complementary teammates before check-in.',
-  },
-  {
-    id: 'cost-provisions',
-    category: 'Logistics',
-    question: 'Is there a registration fee, and what is provided on-site?',
-    answer:
-      'Entry is completely free for all shortlisted builders. Inside the Citadel, you receive all meals, midnight coffee & snacks, high-speed redundant Wi-Fi, dedicated power strips, quiet rest zones, and partner cloud compute credits.',
+      'Guilds typically consist of 2 to 4 members. If you do not yet have a full team, you can indicate Solo Builder during registration to connect with fellow participants ahead of kickoff.',
   },
   {
     id: 'switch-houses',
     category: 'Participation',
-    question: 'Can our guild change its Fantasy House track after registering?',
+    question: 'Can our team refine its House track selection?',
     answer:
-      'Yes. Your registration House indicates your primary interest so we can allocate mentors and cloud grants accurately. You may finalize or pivot your House allegiance up until Hour 6 of the hackathon.',
+      'Yes. Your registration House indicates your primary area of interest so mentors can prepare accordingly. Final problem-statement alignment is confirmed at event kickoff.',
   },
   {
     id: 'what-to-bring',
     category: 'Logistics',
-    question: 'What should our team bring to the Citadel?',
+    question: 'What should participants bring on 5–6 March?',
     answer:
-      'Bring a valid government or university photo ID, your laptop, chargers, any specialty microcontrollers or hardware peripherals your build requires, and a light layer for late-night hacking sessions.',
+      'Bring a valid college/government photo ID, your laptop, chargers, any specialty hardware components your prototype requires, and essentials for an overnight 24-hour build.',
   },
   {
     id: 'judging-criteria',
     category: 'Judging & IP',
-    question: 'How does Trial by Demo judging work?',
+    question: 'How are projects evaluated during Trial by Demo?',
     answer:
-      'Projects are evaluated strictly on live working demonstrations—not slide decks. House Judges score across four weighted pillars: Technical Execution (35%), Originality & Problem Depth (25%), Resilience & Architecture (20%), and User Experience & Craft (20%).',
+      'Guilds are judged on working live prototypes rather than slide decks alone—evaluating technical execution, originality, system resilience, and user experience.',
   },
   {
     id: 'code-originality-ip',
     category: 'Judging & IP',
-    question: 'Who owns the code and intellectual property we build?',
+    question: 'Who owns the code built during the 24-hour hackathon?',
     answer:
-      'Your guild retains 100% ownership of everything you create. Open-source libraries, public APIs, and boilerplate CLIs are welcome, provided all core project code and design work are written fresh during the 36-hour hackathon window.',
+      'Your guild retains ownership of the project you create. Open-source packages and public APIs are permitted, provided all core application code and designs are built fresh during the 24-hour window.',
   },
   {
-    id: 'code-of-conduct',
+    id: 'contact-organizers',
     category: 'Logistics',
-    question: 'What standards of conduct govern the event?',
+    question: 'How can we contact the Recursion 8.0 organizing team?',
     answer:
-      'Recursion 8.0 enforces a strict Code of Conduct ensuring a respectful, harassment-free, and inclusive engineering environment across all physical halls and online channels. Dedicated Citadel stewards are reachable 24/7 on-site.',
+      'You can reach the RGIT CodeCell & CESS leads listed on the official event banner and in the support card beside this FAQ for any team, logistics, or partnership questions.',
   },
 ];

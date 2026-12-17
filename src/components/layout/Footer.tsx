@@ -1,7 +1,7 @@
-import { ArrowUp, Github, Globe, Linkedin, Mail, MapPin, Shield } from 'lucide-react';
+import { ArrowUp, MapPin, Phone, Shield } from 'lucide-react';
 import { BrandCrest } from '../../assets/sigils/BrandCrest';
 import { Container } from '../ui/Container';
-import { EVENT_META, NAV_LINKS } from '../../data/event';
+import { EVENT_CONFIG, NAV_LINKS, ORGANIZER_CONTACTS } from '../../data/event';
 import { HOUSE_TRACKS } from '../../data/tracks';
 import type { HouseSigilId } from '../../types/hackathon';
 
@@ -23,7 +23,7 @@ export function Footer({ onOpenRegister }: FooterProps) {
 
       <Container className="py-14 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Column 1: Brand & Motto */}
+          {/* Column 1: Brand & Official Institution */}
           <div className="lg:col-span-4">
             <a href="#top" className="inline-flex items-center gap-3">
               <BrandCrest size={38} />
@@ -32,18 +32,20 @@ export function Footer({ onOpenRegister }: FooterProps) {
                   Recursion <span className="text-[#C8A45D]">8.0</span>
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#857F75]">
-                  {EVENT_META.edition} · {EVENT_META.datesDisplay}
+                  {EVENT_CONFIG.datesDisplay} · {EVENT_CONFIG.durationDisplay}
                 </div>
               </div>
             </a>
 
             <p className="mt-4 font-editorial italic text-base leading-relaxed text-[#E3C580]">
-              &ldquo;{EVENT_META.tagline}&rdquo;
+              &ldquo;{EVENT_CONFIG.tagline}&rdquo;
             </p>
 
             <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-[#857F75]">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8A45D]" aria-hidden="true" />
-              <span>{EVENT_META.venue}</span>
+              <span>
+                {EVENT_CONFIG.organizersDisplay} · {EVENT_CONFIG.institutionName}
+              </span>
             </p>
           </div>
 
@@ -97,42 +99,32 @@ export function Footer({ onOpenRegister }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 4: Council Contact & Social */}
+          {/* Column 4: Official Organizing Leads (from Banner) */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-6">
             <div>
               <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
-                Council Dispatch
+                Council Leads
               </h2>
-              <p className="mt-4 text-xs leading-relaxed text-[#857F75]">
-                Questions regarding guild vetting, sponsorship tiers, or press credentials?
-              </p>
-              <a
-                href={`mailto:${EVENT_META.contactEmail}`}
-                className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-[#E3C580] hover:underline"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
-                {EVENT_META.contactEmail}
-              </a>
-
-              <div className="mt-5 flex items-center gap-2.5">
-                {[
-                  { label: 'GitHub', href: '#top', icon: Github },
-                  { label: 'LinkedIn', href: '#top', icon: Linkedin },
-                  { label: 'Official Portal', href: '#top', icon: Globe },
-                ].map((social) => {
-                  const Icon = social.icon;
-                  return (
+              <ul className="mt-4 space-y-2 text-xs">
+                {ORGANIZER_CONTACTS.map((contact) => (
+                  <li
+                    key={contact.phone}
+                    className="flex items-center justify-between gap-2"
+                  >
+                    <span className="text-[#BEB6A7] truncate">
+                      {contact.name}{' '}
+                      <span className="text-[#857F75]">· {contact.role}</span>
+                    </span>
                     <a
-                      key={social.label}
-                      href={social.href}
-                      aria-label={`${EVENT_META.name} on ${social.label}`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#C8A45D]/20 bg-[#0E0F14] text-[#BEB6A7] transition-colors hover:border-[#E3C580]/60 hover:text-[#E3C580]"
+                      href={`tel:${contact.phone}`}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E3C580] hover:underline shrink-0"
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Phone className="h-3 w-3 text-[#C8A45D]" aria-hidden="true" />
+                      {contact.phone}
                     </a>
-                  );
-                })}
-              </div>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="flex items-center justify-between gap-3 border-t border-[#C8A45D]/12 pt-4">
@@ -160,10 +152,10 @@ export function Footer({ onOpenRegister }: FooterProps) {
         {/* Bottom Legal & Original IP Notice */}
         <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#C8A45D]/14 pt-6 text-[11px] leading-relaxed text-[#857F75]">
           <p>
-            © {new Date().getFullYear()} {EVENT_META.name} Organizing Council. All rights reserved.
+            {EVENT_CONFIG.name} · {EVENT_CONFIG.organizersDisplay}, {EVENT_CONFIG.institutionName}.
           </p>
           <p className="max-w-lg sm:text-right">
-            Original medieval-fantasy creative direction crafted exclusively for {EVENT_META.name}. Not affiliated with or endorsed by any television series or entertainment franchise.
+            Original medieval-fantasy creative direction crafted for {EVENT_CONFIG.name}. Not affiliated with or endorsed by any television series or entertainment franchise.
           </p>
         </div>
       </Container>

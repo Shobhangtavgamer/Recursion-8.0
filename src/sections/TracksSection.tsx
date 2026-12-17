@@ -170,7 +170,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
 
                 <div className="relative z-10 mt-4 flex w-full items-center justify-between border-t border-[#C8A45D]/12 pt-3">
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#BEB6A7]">
-                    {house.bounty}
+                    {house.bounty ?? 'Track Honors · TBA'}
                   </span>
                   <ChevronRight
                     className={`h-3.5 w-3.5 transition-transform duration-300 ${
@@ -240,7 +240,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
                     <div className="flex items-center gap-2.5">
                       <Award className="h-4 w-4 text-[#C8A45D]" aria-hidden="true" />
                       <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#F2ECE1]">
-                        {activeHouse.bounty}
+                        {activeHouse.bounty ?? 'Track Bounty · To Be Announced'}
                       </span>
                     </div>
                     <Button

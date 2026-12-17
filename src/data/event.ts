@@ -1,23 +1,54 @@
-import type { EventStat, EventVital, NavLinkItem } from '../types/hackathon';
+import heroCitadelImg from '../assets/images/hero-citadel.jpg';
+import type {
+  EventVital,
+  HeroVideoConfig,
+  InstitutionalAffiliate,
+  NavLinkItem,
+  OrganizerContact,
+} from '../types/hackathon';
 
-export const EVENT_META = {
+/**
+ * Single-source configurable event metadata for Recursion 8.0.
+ * Confirmed details are populated directly from event instructions & official assets.
+ * Unconfirmed fields remain `null` so no dates, years, venues, or sponsors are invented.
+ */
+export const EVENT_CONFIG = {
   name: 'Recursion 8.0',
-  edition: 'VIII Edition',
+  romanTitle: 'Recursion VIII',
+  subtitleBadge: 'Game of Codes',
   tagline: 'When Kingdoms Compete, Only the Strongest Ideas Survive.',
-  subtitle:
-    'A 36-hour flagship engineering trial where five Houses of technology forge resilient software, defend their architecture before industry masters, and vie for the Sovereign Crown.',
-  datesDisplay: 'Feb 19 – 20, 2027',
-  startIso: '2027-02-19T09:00:00+05:30',
-  registrationDeadlineDisplay: 'Feb 10, 2027 · 23:59 IST',
-  venue: 'The Grand Innovation Citadel · Main Auditorium',
-  format: 'In-Person · 36 Hours Continuous',
-  prizePoolDisplay: '₹5,00,000+',
-  contactEmail: 'council@recursionhackathon.org',
-  discordUrl: '#register',
+  description:
+    'A 24-hour flagship hackathon presented by RGIT CodeCell & CESS, where builders unite under five realms of technology to architect enduring software.',
+
+  // Confirmed dates & duration (Section 9)
+  datesDisplay: '5–6 March',
+  durationDisplay: '24-Hour Hackathon',
+  durationHours: 24,
+
+  // Official branding details extracted directly from banner (8x15).webp & invitation.webp
+  trustName: 'Manjara Charitable Trust',
+  institutionName: 'Rajiv Gandhi Institute of Technology, Mumbai',
+  organizersDisplay: 'RGIT CodeCell & CESS',
+  prizePoolDisplay: '₹3,00,000',
+
+  // Configurable optional fields (set when officially announced)
+  year: null as string | null,
+  venueDetail: null as string | null,
+  registrationDeadlineDisplay: null as string | null,
+  countdownTargetIso: null as string | null,
+  contactEmail: null as string | null,
+  externalRegistrationUrl: null as string | null,
+
+  // Video-ready hero backdrop configuration (supply licensed/original .webm/.mp4 when available)
+  videoBackdrop: {
+    mp4: null,
+    webm: null,
+    poster: heroCitadelImg,
+  } satisfies HeroVideoConfig,
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { id: 'about', label: 'Chronicle', href: '#about' },
+  { id: 'about', label: 'Proclamation', href: '#about' },
   { id: 'tracks', label: 'Houses', href: '#tracks' },
   { id: 'timeline', label: 'Timeline', href: '#timeline' },
   { id: 'prizes', label: 'Bounties', href: '#prizes' },
@@ -27,54 +58,47 @@ export const NAV_LINKS: NavLinkItem[] = [
 
 export const HERO_VITALS: EventVital[] = [
   {
-    label: 'The Summoning',
-    value: 'Feb 19 – 20, 2027',
-    detail: '36 Hours Non-Stop',
+    label: 'Event Dates',
+    value: EVENT_CONFIG.datesDisplay,
+    detail: EVENT_CONFIG.year ? `${EVENT_CONFIG.year} Edition` : 'Official Schedule',
   },
   {
-    label: 'The Stronghold',
-    value: 'Grand Citadel Hall',
-    detail: 'In-Person Engineering Arena',
+    label: 'Duration',
+    value: EVENT_CONFIG.durationDisplay,
+    detail: 'Non-Stop Engineering Trial',
   },
   {
-    label: 'The Treasury',
-    value: '₹5,00,000+',
-    detail: 'Cash, Bounties & Credits',
+    label: 'Prize Pool',
+    value: EVENT_CONFIG.prizePoolDisplay,
+    detail: 'As Announced on Official Banner',
   },
   {
-    label: 'Guild Size',
-    value: '2 – 4 Builders',
-    detail: '500+ Expected Contenders',
+    label: 'Presented By',
+    value: EVENT_CONFIG.organizersDisplay,
+    detail: 'RGIT, Mumbai',
   },
 ];
 
-export const ABOUT_STATS: EventStat[] = [
-  {
-    id: 'hours',
-    value: 36,
-    suffix: 'h',
-    label: 'Unbroken Trial',
-    caption: 'Continuous engineering from opening horn to final lock.',
-  },
-  {
-    id: 'builders',
-    value: 450,
-    suffix: '+',
-    label: 'Chosen Builders',
-    caption: 'Engineers, designers, and researchers selected across guilds.',
-  },
-  {
-    id: 'realms',
-    value: 5,
-    label: 'Great Houses',
-    caption: 'Specialized problem domains with dedicated mentors & bounties.',
-  },
-  {
-    id: 'treasury',
-    value: 5,
-    prefix: '₹',
-    suffix: 'L+',
-    label: 'Sovereign Pool',
-    caption: 'Direct cash grants, hardware awards, and cloud infrastructure.',
-  },
+/**
+ * Organizer contacts extracted directly from official banner (8x15).webp.
+ */
+export const ORGANIZER_CONTACTS: OrganizerContact[] = [
+  { name: 'Yug Chapherkar', role: 'Lead, CodeCell', phone: '7020277889' },
+  { name: 'Krutika Bhere', role: 'Lead, CodeCell', phone: '9321781063' },
+  { name: 'Vedant Paranjape', role: 'President, CESS', phone: '9607055655' },
+  { name: 'Sarthak Avhad', role: 'M.D, CESS', phone: '9028717334' },
+  { name: 'Janhavi', role: 'VP, CESS', phone: '7021878136' },
+];
+
+/**
+ * Institutional & academic bodies featured directly on official banner (8x15).webp.
+ */
+export const INSTITUTIONAL_AFFILIATES: InstitutionalAffiliate[] = [
+  { id: 'rgit', name: 'Rajiv Gandhi Institute of Technology, Mumbai', shortLabel: 'MCT · RGIT' },
+  { id: 'codecell', name: 'RGIT CodeCell', shortLabel: 'CODECELL' },
+  { id: 'cess', name: 'Computer Engineering Students Society', shortLabel: 'CESS' },
+  { id: 'iic', name: "Institution's Innovation Council", shortLabel: 'IIC' },
+  { id: 'moe', name: 'Ministry of Education Innovation Cell', shortLabel: "MoE's MIC" },
+  { id: 'csi', name: 'Computer Society of India', shortLabel: 'CSI' },
+  { id: 'aicte', name: 'All India Council for Technical Education', shortLabel: 'AICTE' },
 ];

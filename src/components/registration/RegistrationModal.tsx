@@ -511,7 +511,7 @@ export function RegistrationModal({
                         className="mt-1 h-4 w-4 shrink-0 accent-[#C8A45D] rounded-[2px]"
                       />
                       <span className="text-xs leading-relaxed text-[#BEB6A7]">
-                        I affirm the Recursion 8.0 Citadel Charter: all project code will be built fresh during the 36-hour window, and our guild will uphold the Code of Conduct.
+                        I affirm the Recursion 8.0 Citadel Charter: all core project code will be built fresh during the 24-hour window, and our guild will uphold the Code of Conduct.
                       </span>
                     </label>
                     {errors.agreedToRules && (

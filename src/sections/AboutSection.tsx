@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Cpu, Scale, Users } from 'lucide-react';
-import warTableImg from '../assets/images/about-war-table.jpg';
+import officialInvitationImg from '../assets/images/invitation.webp';
 import { Container } from '../components/ui/Container';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { ABOUT_STATS } from '../data/event';
+import { EVENT_CONFIG } from '../data/event';
 import {
   GSAP_EASE,
   SCROLL_DEFAULTS,
@@ -16,26 +16,50 @@ import { useReducedMotion } from '../lib/animations/useReducedMotion';
 const CHRONICLE_PILLARS = [
   {
     icon: Cpu,
-    title: 'Shipped Systems Over Slides',
+    title: 'Shipped Code Over Pitch Decks',
     description:
-      'Every guild is judged on live architecture, engineering depth, and real user craft—never vaporware pitch decks.',
+      'Every guild is evaluated on live working prototypes, technical architecture, and real execution within the 24-hour trial.',
   },
   {
     icon: Users,
-    title: 'Council of Industry Masters',
+    title: 'Guided by Faculty & Industry Mentors',
     description:
-      'Principal engineers, founders, and security architects walk the floor through the night to sharpen your design.',
+      'Faculty council members, alumni engineers, and domain specialists mentor teams throughout the hackathon.',
   },
   {
     icon: Scale,
-    title: 'Transparent Trial by Demo',
+    title: 'Fair Trial by Live Demonstration',
     description:
-      'Multi-stage technical evaluation with standardized rubrics across innovation, execution, resilience, and presentation.',
+      'Transparent multi-criteria judging across engineering depth, originality, resilience, and user craft.',
+  },
+] as const;
+
+const CONFIRMED_HIGHLIGHTS = [
+  {
+    value: '24h',
+    label: 'Hackathon Duration',
+    caption: 'Continuous round-the-clock engineering sprint.',
+  },
+  {
+    value: '5–6',
+    label: 'March Schedule',
+    caption: 'Two days of building, mentorship, and live demos.',
+  },
+  {
+    value: '5',
+    label: 'Fantasy Houses',
+    caption: 'Distinct technology domains to pledge your guild.',
+  },
+  {
+    value: EVENT_CONFIG.prizePoolDisplay,
+    label: 'Official Prize Pool',
+    caption: 'Total prize pool featured on the Recursion VIII banner.',
   },
 ] as const;
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const invitationFrameRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -60,25 +84,47 @@ export function AboutSection() {
         }
       );
 
-      // Subtle number count-up on stat monoliths
-      const statNodes = sectionRef.current?.querySelectorAll<HTMLElement>('[data-stat-value]');
-      statNodes?.forEach((node) => {
-        const target = Number(node.dataset.statValue ?? '0');
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: target,
-          duration: 1.25,
-          ease: 'power2.out',
+      // Animated golden ornamental scroll borders drawing outward
+      gsap.fromTo(
+        '[data-proclamation-rule]',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.95,
+          ease: GSAP_EASE.sovereign,
+          stagger: 0.12,
           scrollTrigger: {
-            trigger: node,
-            start: 'top 90%',
+            trigger: invitationFrameRef.current,
+            start: 'top 82%',
             once: true,
           },
-          onUpdate: () => {
-            node.textContent = String(Math.round(counter.value));
+        }
+      );
+
+      // Subtle parchment unroll reveal for the official invitation artwork
+      if (invitationFrameRef.current) {
+        gsap.fromTo(
+          invitationFrameRef.current,
+          {
+            clipPath: 'inset(10% 0% 10% 0%)',
+            opacity: 0,
+            y: 22,
           },
-        });
-      });
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            y: 0,
+            duration: 1.05,
+            ease: GSAP_EASE.ceremonial,
+            clearProps: 'transform,clipPath',
+            scrollTrigger: {
+              trigger: invitationFrameRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -93,14 +139,14 @@ export function AboutSection() {
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Editorial Narrative Column */}
+          {/* Left Editorial Chronicle Column */}
           <div className="lg:col-span-6">
             <div data-about-reveal>
               <SectionHeader
                 headingId="about-heading"
-                eyebrow="I · The Chronicle"
-                title="Built for Builders Who Refuse Ordinary"
-                subtitle="Recursion 8.0 convenes the sharpest collegiate and independent technologists for thirty-six relentless hours inside the Citadel—where raw prototypes are tempered into enduring software."
+                eyebrow="I · Royal Proclamation"
+                title="Twenty-Four Hours of Relentless Engineering"
+                subtitle={`Presented by ${EVENT_CONFIG.organizersDisplay} at ${EVENT_CONFIG.institutionName}, ${EVENT_CONFIG.name} (${EVENT_CONFIG.subtitleBadge}) unites ambitious builders on ${EVENT_CONFIG.datesDisplay} to forge working software under pressure.`}
               />
             </div>
 
@@ -108,7 +154,7 @@ export function AboutSection() {
               data-about-reveal
               className="mt-5 text-sm sm:text-[15px] leading-[1.8] text-[#BEB6A7]"
             >
-              Unlike sprawling generic hackathons, Recursion 8.0 is structured as an alliance of five distinct Houses. Each House carries its own technical frontier, dedicated domain mentors, and sovereign bounty—culminating in a live grand hall defense before our final Council.
+              Structured around five competing realms of technology, every guild enters with an idea, builds from scratch across 24 unbroken hours, and defends its architecture live before judges and mentors.
             </p>
 
             {/* Three Core Pillars */}
@@ -138,64 +184,82 @@ export function AboutSection() {
             </ul>
           </div>
 
-          {/* Framed War-Table Visual Plate */}
-          <div data-about-reveal className="lg:col-span-6">
-            <div className="relative rounded-[4px] border border-[#C8A45D]/28 bg-[#12141B] p-2.5 sm:p-3 shadow-[0_28px_70px_rgba(0,0,0,0.72)]">
-              {/* Architectural Corner Brackets */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-px -left-px h-5 w-5 border-t-2 border-l-2 border-[#E3C580]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-px -right-px h-5 w-5 border-t-2 border-r-2 border-[#E3C580]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-px -left-px h-5 w-5 border-b-2 border-l-2 border-[#E3C580]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-[#E3C580]"
-              />
-
-              <figure className="relative overflow-hidden rounded-[2px]">
-                <img
-                  src={warTableImg}
-                  alt="Obsidian strategy table inside a vaulted stone chamber featuring a gilded brass astrolabe and geometric map lines"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-                />
-                <div
+          {/* Right Column: Official Event Invitation (Uncropped Native 760x1088 Ratio) */}
+          <div className="lg:col-span-6 flex flex-col items-center">
+            <div className="w-full max-w-[440px]">
+              {/* Top Animated Golden Ornamental Rule */}
+              <div className="mb-3 flex items-center gap-3">
+                <span
+                  data-proclamation-rule
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/88 via-transparent to-[#070709]/20"
+                  className="h-px flex-1 origin-right bg-gradient-to-l from-[#C8A45D]/70 to-transparent"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 border-t border-[#C8A45D]/20 bg-[#070709]/78 px-4 py-3 backdrop-blur-sm">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E3C580]">
-                    The Strategy Chamber
-                  </span>
-                  <span className="font-editorial italic text-xs sm:text-sm text-[#BEB6A7]">
-                    Precision forged under pressure
-                  </span>
-                </figcaption>
-              </figure>
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8A45D]">
+                  Official Invitation Scroll
+                </span>
+                <span
+                  data-proclamation-rule
+                  aria-hidden="true"
+                  className="h-px flex-1 origin-left bg-gradient-to-r from-[#C8A45D]/70 to-transparent"
+                />
+              </div>
+
+              {/* Parchment Reveal Frame */}
+              <div
+                ref={invitationFrameRef}
+                className="relative rounded-[4px] border border-[#C8A45D]/36 bg-[#0B0B0D] p-2.5 sm:p-3 shadow-[0_30px_75px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(227,197,128,0.18)]"
+              >
+                {/* Forged Corner Brackets */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -left-px h-5 w-5 border-t-2 border-l-2 border-[#E3C580]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -right-px h-5 w-5 border-t-2 border-r-2 border-[#E3C580]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -left-px h-5 w-5 border-b-2 border-l-2 border-[#E3C580]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-[#E3C580]"
+                />
+
+                <figure className="relative overflow-hidden rounded-[2px] bg-[#08080A] aspect-[760/1088]">
+                  <img
+                    src={officialInvitationImg}
+                    alt="Official Recursion 8.0 Game of Codes Royal Proclamation invitation from CESS and RGIT CodeCell team for 5–6 March"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
+                </figure>
+              </div>
+
+              {/* Bottom Animated Golden Ornamental Rule */}
+              <div className="mt-3 flex items-center justify-center">
+                <span
+                  data-proclamation-rule
+                  aria-hidden="true"
+                  className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#C8A45D]/50 to-transparent"
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Stat Monoliths */}
+        {/* Confirmed Key Figures Grid */}
         <div className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {ABOUT_STATS.map((stat) => (
+          {CONFIRMED_HIGHLIGHTS.map((stat) => (
             <div
-              key={stat.id}
+              key={stat.label}
               data-about-reveal
               className="stone-panel rounded-[4px] p-5 sm:p-6 transition-colors duration-300 hover:border-[#C8A45D]/40"
             >
               <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.04em] text-gold-gradient tabular-nums">
-                {stat.prefix ?? ''}
-                <span data-stat-value={stat.value}>{stat.value}</span>
-                {stat.suffix ?? ''}
+                {stat.value}
               </div>
               <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2ECE1]">
                 {stat.label}

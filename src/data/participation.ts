@@ -4,40 +4,40 @@ export const PARTICIPATION_STEPS: ParticipationStep[] = [
   {
     numeral: 'I',
     title: 'Forge Your Guild',
-    subtitle: '2 – 4 Builders',
+    subtitle: 'Team Formation',
     description:
-      'Assemble a balanced squad of engineers, designers, and problem solvers—or register solo and join our pre-event Guild Matching Assembly.',
-    metric: 'Solo & Team Friendly',
+      'Assemble a balanced squad of engineers, designers, and problem solvers—or apply solo to connect with teammates ahead of check-in.',
+    metric: '2 – 4 Builders',
   },
   {
     numeral: 'II',
     title: 'Swear the Oath',
     subtitle: 'Online Application',
     description:
-      'Submit your guild roster, select your primary Fantasy House allegiance, and share GitHub profiles or past projects before the closing horn.',
-    metric: 'Free Entry · Zero Fee',
+      'Submit your guild roster, choose your primary Fantasy House domain, and link your GitHub or portfolio work for council review.',
+    metric: 'Shortlisting Phase',
   },
   {
     numeral: 'III',
     title: 'Enter the Citadel',
-    subtitle: '36-Hour Engineering',
+    subtitle: '5–6 March · 24 Hours',
     description:
-      'Check in on Feb 19, claim API & cloud grants, and architect an original working prototype from scratch with mentor guidance through the night.',
-    metric: 'Meals & Wi-Fi Included',
+      'Check in on 5 March and build a working, original prototype across 24 unbroken hours alongside mentors and faculty advisors.',
+    metric: '24-Hour Hackathon',
   },
   {
     numeral: 'IV',
     title: 'Defend Your Craft',
     subtitle: 'Live Trial by Demo',
     description:
-      'Demonstrate your live deployment to House Judges. Top guilds advance to the Grand Hall finale to claim House Bounties and the Sovereign Crown.',
+      'Demonstrate your live project before judges on 6 March and compete for honors from the ₹3,00,000 official prize pool.',
     metric: '100% Builder IP',
   },
 ];
 
 export const CHARTER_RULES: string[] = [
-  'Open to university students, recent graduates, and independent builders globally.',
-  'Zero participation fee—meals, refreshments, workspace, and cloud sandboxes provided.',
-  'All production code and design assets must be created fresh during the 36-hour window.',
-  'Builders retain 100% intellectual property and open-source rights to everything they forge.',
+  'Open to passionate student builders and technologists ready to ship in 24 hours.',
+  'All core project code and design assets must be created fresh during the 5–6 March hackathon window.',
+  'Teams present live working demonstrations directly to judges during Trial by Demo.',
+  'Builders retain full intellectual property rights to the projects they create.',
 ];

@@ -1,70 +1,74 @@
 import type { TimelinePhase } from '../types/hackathon';
 
+/**
+ * 24-Hour Hackathon timeline strictly anchored to confirmed 5–6 March dates.
+ * Specific clock times remain cleanly configurable without fabricating unconfirmed schedules.
+ */
 export const TIMELINE_PHASES: TimelinePhase[] = [
   {
     id: 'summoning',
     numeral: 'I',
-    dateLabel: 'Jan 15 – Feb 10',
-    timeWindow: 'Closes 23:59 IST',
+    dayLabel: 'Pre-Event',
+    timeWindow: 'Schedule Announced Soon',
     title: 'The Summoning',
     subtitle: 'Registration & Guild Formation',
     description:
-      'Form a guild of 2–4 builders (or apply solo for Guild Matching), choose your primary House allegiance, and submit your engineering dossier.',
+      'Assemble a guild of 2–4 builders (or register solo for matching), select your House allegiance, and submit your team profile.',
     status: 'upcoming',
   },
   {
     id: 'selection',
     numeral: 'II',
-    dateLabel: 'Feb 12, 2027',
-    timeWindow: '18:00 IST',
+    dayLabel: 'Pre-Event',
+    timeWindow: 'Shortlist Notification',
     title: 'Council Selection',
-    subtitle: 'Shortlist & Cloud Grants Issued',
+    subtitle: 'Shortlisted Guilds & Realm Briefings',
     description:
-      'Accepted guilds receive Citadel passes, private Discord House channels, API credits, and early technical briefing packs from mentors.',
+      'Selected guilds receive official confirmation, onboarding instructions, and pre-event technical briefings ahead of check-in.',
     status: 'upcoming',
   },
   {
     id: 'opening',
     numeral: 'III',
-    dateLabel: 'Feb 19, 2027',
-    timeWindow: '09:00 – 11:00 IST',
+    dayLabel: '5 March · Day I',
+    timeWindow: 'Opening Ceremony',
     title: 'Gates of the Citadel Open',
-    subtitle: 'Check-In & Opening Assembly',
+    subtitle: 'Check-In & Inauguration',
     description:
-      'On-site badge forging, keynote address from the High Council, official track briefings, and the sounding of the opening horn.',
+      'On-site verification, opening address by the Faculty Council and organizing leads, problem-track orientation, and kickoff of the 24-hour clock.',
     status: 'upcoming',
   },
   {
     id: 'long-night',
     numeral: 'IV',
-    dateLabel: 'Feb 19 – Feb 20',
-    timeWindow: '36 Hours Continuous',
-    title: 'The Long Night',
-    subtitle: 'Relentless Building & Mentor Audits',
+    dayLabel: '5–6 March',
+    timeWindow: '24 Hours Continuous',
+    title: 'The 24-Hour Forge',
+    subtitle: 'Unbroken Building & Mentor Audits',
     description:
-      'Thirty-six unbroken hours of systems design, architecture reviews, midnight hardware/cloud support, and checkpoint evaluations across all five Houses.',
+      'Twenty-four intense hours of architecture, coding, mentor checkpoint reviews, and rapid iteration across all five Fantasy Houses.',
     status: 'highlight',
   },
   {
     id: 'trial',
     numeral: 'V',
-    dateLabel: 'Feb 20, 2027',
-    timeWindow: '14:00 – 17:30 IST',
+    dayLabel: '6 March · Day II',
+    timeWindow: 'Code Freeze & Judging',
     title: 'Trial by Demo',
-    subtitle: 'Code Freeze & Technical Judging',
+    subtitle: 'Final Submissions & Technical Evaluation',
     description:
-      'Repositories lock. Guilds demonstrate live deployments directly to House Judges, who audit code quality, scalability, and UX craft to select the Top 10.',
+      'The 24-hour horn sounds and repositories lock. Guilds present live working prototypes directly before the judging panel.',
     status: 'upcoming',
   },
   {
     id: 'coronation',
     numeral: 'VI',
-    dateLabel: 'Feb 20, 2027',
-    timeWindow: '18:30 – 21:00 IST',
+    dayLabel: '6 March · Day II',
+    timeWindow: 'Closing Assembly',
     title: 'The Coronation',
-    subtitle: 'Grand Hall Finals & Sovereign Awards',
+    subtitle: 'Grand Finale & Prize Distribution',
     description:
-      'The Top 10 finalist guilds take the main stage before the full assembly. House Bounties, special honors, and the Sovereign Crown are awarded.',
+      'Top guilds pitch before the full assembly, culminating in awards from the ₹3,00,000 prize pool and closing honors.',
     status: 'finale',
   },
 ];

@@ -5,7 +5,7 @@ import { BrandCrest } from '../assets/sigils/BrandCrest';
 import { AtmosphericCanvas } from '../components/atmosphere/AtmosphericCanvas';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
-import { EVENT_META } from '../data/event';
+import { EVENT_CONFIG } from '../data/event';
 import {
   GSAP_EASE,
   SCROLL_DEFAULTS,
@@ -85,7 +85,7 @@ export function FinalCtaSection({ onOpenRegister }: FinalCtaSectionProps) {
           data-cta-reveal
           className="mt-6 font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#C8A45D]"
         >
-          Final Summons · Closes {EVENT_META.registrationDeadlineDisplay}
+          Final Summons · {EVENT_CONFIG.datesDisplay} · {EVENT_CONFIG.durationDisplay}
         </p>
 
         <h2
@@ -101,14 +101,14 @@ export function FinalCtaSection({ onOpenRegister }: FinalCtaSectionProps) {
           data-cta-reveal
           className="mx-auto mt-5 max-w-2xl font-editorial italic text-xl sm:text-2xl text-[#E8DFCE]"
         >
-          &ldquo;{EVENT_META.tagline}&rdquo;
+          &ldquo;{EVENT_CONFIG.tagline}&rdquo;
         </p>
 
         <p
           data-cta-reveal
           className="mx-auto mt-4 max-w-xl text-sm sm:text-base leading-[1.75] text-[#BEB6A7]"
         >
-          Gather your guild, choose your House, and claim your place among 450+ engineers for thirty-six hours of high-stakes creation.
+          Gather your guild, choose your House, and join {EVENT_CONFIG.organizersDisplay} for twenty-four hours of relentless engineering and live competition.
         </p>
 
         <div

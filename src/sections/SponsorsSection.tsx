@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { Mail } from 'lucide-react';
+import { Phone, Shield } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { EVENT_META } from '../data/event';
+import {
+  EVENT_CONFIG,
+  INSTITUTIONAL_AFFILIATES,
+  ORGANIZER_CONTACTS,
+} from '../data/event';
 import { SPONSORS } from '../data/sponsors';
 import {
   GSAP_EASE,
@@ -15,27 +19,15 @@ import {
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 import type { SponsorItem } from '../types/hackathon';
 
-function PatronMonogram({ monogram, large = false }: { monogram: string; large?: boolean }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`relative flex shrink-0 items-center justify-center rounded-[3px] border border-[#C8A45D]/35 bg-[#070709] font-display font-semibold tracking-[0.08em] text-[#E3C580] transition-colors duration-300 group-hover:border-[#E3C580]/75 ${
-        large ? 'h-12 w-12 text-base' : 'h-9 w-9 text-xs'
-      }`}
-    >
-      <span className="pointer-events-none absolute inset-[3px] border border-[#C8A45D]/15 rounded-[1px]" />
-      {monogram}
-    </div>
-  );
-}
-
 export function SponsorsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
+  const hasConfirmedSponsors = SPONSORS.length > 0;
   const crownPatrons = SPONSORS.filter((s) => s.tier === 'crown');
   const highHousePartners = SPONSORS.filter((s) => s.tier === 'high-house');
   const guildAllies = SPONSORS.filter((s) => s.tier === 'guild');
+  const primaryContact = ORGANIZER_CONTACTS[0];
 
   useEffect(() => {
     ensureGsapRegistered();
@@ -73,65 +65,23 @@ export function SponsorsSection() {
     </div>
   );
 
-  const renderTile = (sponsor: SponsorItem, size: 'crown' | 'high' | 'guild') => {
-    if (size === 'crown') {
-      return (
-        <div
-          key={sponsor.id}
-          data-sponsor-reveal
-          className="group stone-panel flex items-center gap-5 rounded-[4px] p-6 sm:p-7 transition-all duration-300 hover:border-[#E3C580]/55 hover:bg-[#161822]"
-        >
-          <PatronMonogram monogram={sponsor.monogram} large />
-          <div className="min-w-0">
-            <div className="font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.08em] text-[#F2ECE1] transition-colors group-hover:text-[#E3C580]">
-              {sponsor.name}
-            </div>
-            <p className="mt-1 text-xs sm:text-sm text-[#857F75] group-hover:text-[#BEB6A7] transition-colors">
-              {sponsor.descriptor}
-            </p>
-          </div>
-        </div>
-      );
-    }
-
-    if (size === 'high') {
-      return (
-        <div
-          key={sponsor.id}
-          data-sponsor-reveal
-          className="group stone-panel flex items-center gap-4 rounded-[4px] p-5 transition-all duration-300 hover:border-[#C8A45D]/50 hover:bg-[#151721]"
-        >
-          <PatronMonogram monogram={sponsor.monogram} />
-          <div className="min-w-0">
-            <div className="font-display text-sm sm:text-base font-semibold uppercase tracking-[0.07em] text-[#F2ECE1] transition-colors group-hover:text-[#E3C580] truncate">
-              {sponsor.name}
-            </div>
-            <p className="mt-0.5 text-xs text-[#857F75] truncate">
-              {sponsor.descriptor}
-            </p>
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div
-        key={sponsor.id}
-        data-sponsor-reveal
-        className="group flex items-center justify-center gap-2.5 rounded-[4px] border border-[#C8A45D]/14 bg-[#0D0E13] px-4 py-3.5 transition-all duration-300 hover:border-[#C8A45D]/40 hover:bg-[#14161F]"
-      >
-        <span
-          aria-hidden="true"
-          className="font-mono text-[10px] tracking-[0.14em] text-[#C8A45D]/75 group-hover:text-[#E3C580]"
-        >
-          [{sponsor.monogram}]
-        </span>
-        <span className="font-display text-xs sm:text-[13px] font-medium uppercase tracking-[0.09em] text-[#BEB6A7] group-hover:text-[#F2ECE1] transition-colors">
-          {sponsor.name}
-        </span>
+  const renderSponsorTile = (sponsor: SponsorItem) => (
+    <div
+      key={sponsor.id}
+      data-sponsor-reveal
+      className="group stone-panel flex items-center gap-4 rounded-[4px] p-5 transition-all duration-300 hover:border-[#E3C580]/55"
+    >
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-[#C8A45D]/35 bg-[#070709] font-display text-sm font-semibold text-[#E3C580]">
+        {sponsor.monogram}
       </div>
-    );
-  };
+      <div className="min-w-0">
+        <div className="font-display text-sm sm:text-base font-semibold uppercase tracking-[0.07em] text-[#F2ECE1] truncate">
+          {sponsor.name}
+        </div>
+        <p className="mt-0.5 text-xs text-[#857F75] truncate">{sponsor.descriptor}</p>
+      </div>
+    </div>
+  );
 
   return (
     <section
@@ -144,59 +94,93 @@ export function SponsorsSection() {
         <div data-sponsor-reveal>
           <SectionHeader
             headingId="sponsors-heading"
-            eyebrow="VI · Patrons of the Realm"
-            title="Backed by Engineering Houses"
-            subtitle="Visionary infrastructure, hardware, and developer-first organizations powering our cloud grants, hardware benches, and Sovereign Treasury."
+            eyebrow="VI · Organizing Bodies & Patrons"
+            title="Backed by Academic & Technical Councils"
+            subtitle={`Hosted under ${EVENT_CONFIG.trustName} at ${EVENT_CONFIG.institutionName}. Official industry sponsors for this edition will be unveiled as partnerships are finalized.`}
             align="center"
           />
         </div>
 
-        {/* Tier 1: Crown Patrons */}
+        {/* Institutional & Organizing Bodies Verified on Official Banner */}
         <div className="mt-12 sm:mt-14">
-          {renderTierHeading('Crown Patrons')}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-            {crownPatrons.map((sponsor) => renderTile(sponsor, 'crown'))}
+          {renderTierHeading('Institutional & Organizing Chapters')}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            {INSTITUTIONAL_AFFILIATES.map((org) => (
+              <div
+                key={org.id}
+                data-sponsor-reveal
+                className="group stone-panel flex flex-col justify-between rounded-[4px] p-5 transition-all duration-300 hover:border-[#C8A45D]/48"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8A45D]">
+                  {org.shortLabel}
+                </span>
+                <p className="mt-2.5 font-display text-xs sm:text-sm font-medium uppercase tracking-[0.05em] leading-snug text-[#F2ECE1] group-hover:text-[#E3C580] transition-colors">
+                  {org.name}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Tier 2: High House Partners */}
-        <div className="mt-10 sm:mt-12">
-          {renderTierHeading('High House Partners')}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {highHousePartners.map((sponsor) => renderTile(sponsor, 'high'))}
-          </div>
-        </div>
+        {/* Configurable Industry Sponsors Slot */}
+        <div className="mt-12 sm:mt-14">
+          {renderTierHeading('Industry Sponsors & Partners')}
 
-        {/* Tier 3: Guild & Ecosystem Allies */}
-        <div className="mt-10 sm:mt-12">
-          {renderTierHeading('Guild & Ecosystem Allies')}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {guildAllies.map((sponsor) => renderTile(sponsor, 'guild'))}
-          </div>
-        </div>
+          {hasConfirmedSponsors ? (
+            <div className="space-y-8">
+              {crownPatrons.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+                  {crownPatrons.map(renderSponsorTile)}
+                </div>
+              )}
+              {highHousePartners.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {highHousePartners.map(renderSponsorTile)}
+                </div>
+              )}
+              {guildAllies.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                  {guildAllies.map(renderSponsorTile)}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              data-sponsor-reveal
+              className="stone-panel mx-auto max-w-3xl rounded-[4px] p-7 sm:p-9 text-center"
+            >
+              <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[#C8A45D]/40 bg-[#070709] text-[#E3C580]">
+                <Shield className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h4 className="mt-4 font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.07em] text-[#F2ECE1]">
+                Sponsor Lineup Announcement Incoming
+              </h4>
+              <p className="mx-auto mt-2.5 max-w-xl text-xs sm:text-sm leading-relaxed text-[#BEB6A7]">
+                Official partner houses and industry patrons for {EVENT_CONFIG.name} ({EVENT_CONFIG.datesDisplay}) are currently being onboarded. Want your brand featured at RGIT&apos;s flagship 24-hour hackathon?
+              </p>
 
-        {/* Become a Patron Bar */}
-        <div
-          data-sponsor-reveal
-          className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-5 rounded-[4px] border border-[#C8A45D]/20 bg-[#0E0F14]/85 px-6 py-5"
-        >
-          <div className="text-center sm:text-left">
-            <p className="font-display text-sm sm:text-base font-semibold uppercase tracking-[0.07em] text-[#F2ECE1]">
-              Want Your Organization Represented at Recursion 8.0?
-            </p>
-            <p className="mt-1 text-xs sm:text-sm text-[#BEB6A7]">
-              Sponsor a Fantasy House bounty, host a technical workshop, or recruit top engineering talent.
-            </p>
-          </div>
-          <Button
-            variant="secondary"
-            size="sm"
-            href={`mailto:${EVENT_META.contactEmail}?subject=Recursion%208.0%20Sponsorship%20Prospectus`}
-            className="shrink-0"
-          >
-            <Mail className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
-            Request Prospectus
-          </Button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {EVENT_CONFIG.contactEmail ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    href={`mailto:${EVENT_CONFIG.contactEmail}?subject=Recursion%208.0%20Sponsorship%20Inquiry`}
+                  >
+                    Request Sponsorship Deck
+                  </Button>
+                ) : (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    href={`tel:${primaryContact.phone}`}
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+                    Contact {primaryContact.name} ({primaryContact.role})
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         <OrnamentDivider className="mt-16 sm:mt-20" />

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ScrollText } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, ScrollText } from 'lucide-react';
 import { Container } from '../components/ui/Container';
-import { EVENT_META } from '../data/event';
+import { EVENT_CONFIG } from '../data/event';
 import {
   GSAP_EASE,
   SCROLL_DEFAULTS,
@@ -29,12 +29,13 @@ function calculateRemaining(targetIso: string): TimeRemaining {
   }
 
   const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return { days, hours, minutes, seconds, expired: false };
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+    expired: false,
+  };
 }
 
 function pad(value: number): string {
@@ -44,16 +45,19 @@ function pad(value: number): string {
 export function AnnouncementStrip({ onOpenRegister }: AnnouncementStripProps) {
   const stripRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
-  const [remaining, setRemaining] = useState<TimeRemaining>(() =>
-    calculateRemaining(EVENT_META.startIso)
+  const countdownIso = EVENT_CONFIG.countdownTargetIso;
+
+  const [remaining, setRemaining] = useState<TimeRemaining | null>(() =>
+    countdownIso ? calculateRemaining(countdownIso) : null
   );
 
   useEffect(() => {
+    if (!countdownIso) return;
     const timer = window.setInterval(() => {
-      setRemaining(calculateRemaining(EVENT_META.startIso));
+      setRemaining(calculateRemaining(countdownIso));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [countdownIso]);
 
   useEffect(() => {
     ensureGsapRegistered();
@@ -81,18 +85,11 @@ export function AnnouncementStrip({ onOpenRegister }: AnnouncementStripProps) {
     return () => ctx.revert();
   }, [prefersReduced]);
 
-  const timeUnits = [
-    { label: 'Days', value: pad(remaining.days) },
-    { label: 'Hrs', value: pad(remaining.hours) },
-    { label: 'Min', value: pad(remaining.minutes) },
-    { label: 'Sec', value: pad(remaining.seconds) },
-  ];
-
   return (
     <section
       id="announcement"
       ref={stripRef}
-      aria-label="Event announcement and countdown"
+      aria-label="Event announcement"
       className="relative overflow-hidden border-y border-[#C8A45D]/22 bg-[#0B0C10]"
     >
       {/* Subtle Royal Crimson Accent Wash */}
@@ -107,49 +104,54 @@ export function AnnouncementStrip({ onOpenRegister }: AnnouncementStripProps) {
 
       <Container className="relative py-5 sm:py-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
-          {/* Decree Notice */}
-          <div data-strip-item className="flex items-start sm:items-center gap-3.5 max-w-xl">
+          {/* Official Royal Decree */}
+          <div data-strip-item className="flex items-start sm:items-center gap-3.5 max-w-2xl">
             <span className="mt-0.5 sm:mt-0 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#8F1D24]/60 bg-[#8F1D24]/22 text-[#E3C580]">
               <ScrollText className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[#E3C580]">
-                  Royal Decree · Phase I Live
+                  Royal Decree · {EVENT_CONFIG.romanTitle}
                 </span>
                 <span className="text-[#7E6638]" aria-hidden="true">
                   •
                 </span>
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#BEB6A7]">
-                  Closes {EVENT_META.registrationDeadlineDisplay}
+                  {EVENT_CONFIG.registrationDeadlineDisplay
+                    ? `Closes ${EVENT_CONFIG.registrationDeadlineDisplay}`
+                    : `${EVENT_CONFIG.datesDisplay} · ${EVENT_CONFIG.durationDisplay}`}
                 </span>
               </div>
               <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#F2ECE1]">
-                Shortlisted Guilds gain early access to House problem briefs, cloud grants, and mentor council office hours.
+                {EVENT_CONFIG.organizersDisplay} invites builders across realms to compete for the{' '}
+                <span className="text-[#E3C580] font-medium">{EVENT_CONFIG.prizePoolDisplay}</span>{' '}
+                prize pool at {EVENT_CONFIG.institutionName}.
               </p>
             </div>
           </div>
 
-          {/* Live Countdown + Quick Action */}
+          {/* Right Slot: Optional Configured Countdown OR Confirmed Schedule Pills + CTA */}
           <div
             data-strip-item
-            className="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6"
+            className="flex flex-wrap items-center justify-between lg:justify-end gap-3.5 sm:gap-5"
           >
-            {remaining.expired ? (
-              <span className="rounded-[3px] border border-[#C8A45D]/40 bg-[#161820] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E3C580]">
-                The Citadel Gates Are Open
-              </span>
-            ) : (
+            {remaining && !remaining.expired ? (
               <div
-                aria-label={`Countdown to event start: ${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes`}
+                aria-label={`Countdown: ${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes`}
                 className="flex items-center gap-1.5 sm:gap-2"
               >
-                {timeUnits.map((unit) => (
+                {[
+                  { label: 'Days', value: pad(remaining.days) },
+                  { label: 'Hrs', value: pad(remaining.hours) },
+                  { label: 'Min', value: pad(remaining.minutes) },
+                  { label: 'Sec', value: pad(remaining.seconds) },
+                ].map((unit) => (
                   <div
                     key={unit.label}
-                    className="flex min-w-[52px] sm:min-w-[58px] flex-col items-center rounded-[3px] border border-[#C8A45D]/20 bg-[#13151D] px-2 py-1.5 shadow-[inset_0_1px_0_rgba(227,197,128,0.08)]"
+                    className="flex min-w-[52px] flex-col items-center rounded-[3px] border border-[#C8A45D]/20 bg-[#13151D] px-2 py-1.5"
                   >
-                    <span className="font-mono text-sm sm:text-base font-medium tabular-nums leading-none text-[#F2ECE1]">
+                    <span className="font-mono text-sm font-medium tabular-nums leading-none text-[#F2ECE1]">
                       {unit.value}
                     </span>
                     <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#857F75]">
@@ -157,6 +159,17 @@ export function AnnouncementStrip({ onOpenRegister }: AnnouncementStripProps) {
                     </span>
                   </div>
                 ))}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C8A45D]/24 bg-[#13151D] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2ECE1]">
+                  <Calendar className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+                  {EVENT_CONFIG.datesDisplay}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C8A45D]/24 bg-[#13151D] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E3C580]">
+                  <Clock className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+                  {EVENT_CONFIG.durationHours} Hours
+                </span>
               </div>
             )}
 

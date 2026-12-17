@@ -1,17 +1,20 @@
 import type { PrizeTier, SpecialBounty } from '../types/hackathon';
 
+/**
+ * Total prize pool (₹3,00,000) is sourced directly from official banner (8x15).webp.
+ * Individual rank splits & track bounties remain `null` (configurable) until officially published.
+ */
 export const SOVEREIGN_PRIZES: PrizeTier[] = [
   {
     id: 'sovereign-crown',
     rank: '1st',
     title: 'The Sovereign Crown',
     epithet: 'Grand Champion Guild',
-    reward: '₹1,50,000',
+    reward: null,
     perks: [
-      'Direct cash grant transferred to winning guild',
-      'Forged Obsidian & Brass Recursion VIII Trophy',
-      'Priority partner technical interviews & founder mentorship',
-      '₹75,000 in cloud compute & API infrastructure credits',
+      'Top share of the ₹3,00,000 official prize pool',
+      'Recursion VIII Champion Trophy & Certificates of Distinction',
+      'Featured spotlight by RGIT CodeCell & CESS',
     ],
   },
   {
@@ -19,12 +22,11 @@ export const SOVEREIGN_PRIZES: PrizeTier[] = [
     rank: '2nd',
     title: 'Hand of the Realm',
     epithet: 'First Runner-Up Guild',
-    reward: '₹90,000',
+    reward: null,
     perks: [
-      'Direct cash grant to runner-up guild',
-      'Engraved Silver Citadel Medallions for every member',
-      'Private architectural review session with Council Masters',
-      '₹45,000 in cloud compute & API credits',
+      'Runner-up share of the ₹3,00,000 official prize pool',
+      'Official Recursion VIII Honors & Certificates',
+      'Direct mentorship feedback from judging panel',
     ],
   },
   {
@@ -32,12 +34,11 @@ export const SOVEREIGN_PRIZES: PrizeTier[] = [
     rank: '3rd',
     title: 'Warden of the Forge',
     epithet: 'Second Runner-Up Guild',
-    reward: '₹50,000',
+    reward: null,
     perks: [
-      'Direct cash grant to third-place guild',
-      'Engraved Antique-Bronze Citadel Medallions',
-      'Annual developer tool suite licenses for the team',
-      '₹25,000 in cloud compute & API credits',
+      'Third-place share of the ₹3,00,000 official prize pool',
+      'Official Recursion VIII Honors & Certificates',
+      'Recognition across participating college chapters',
     ],
   },
 ];
@@ -45,34 +46,34 @@ export const SOVEREIGN_PRIZES: PrizeTier[] = [
 export const SPECIAL_BOUNTIES: SpecialBounty[] = [
   {
     id: 'house-bounties',
-    title: 'Five House Track Victors',
+    title: 'House Track Distinctions',
     houseTag: 'Houses I – V',
-    reward: '₹50k–₹60k Each',
+    reward: null,
     description:
-      'Top-ranked build in each Fantasy House claims its dedicated domain bounty and banner seal.',
+      'Standout solutions within each Fantasy House compete for dedicated domain recognition.',
   },
   {
     id: 'rookie-honor',
     title: 'Order of the New Flame',
-    houseTag: 'Best First-Timers',
-    reward: '₹20,000',
+    houseTag: 'Rising Builders',
+    reward: null,
     description:
-      'Awarded to the highest-scoring guild composed entirely of first-time hackathon builders.',
+      'Recognizing impressive technical execution and momentum from emerging student guilds.',
   },
   {
     id: 'design-craft',
     title: 'Artisan Interface Seal',
-    houseTag: 'Best Design & UX',
-    reward: '₹20,000',
+    houseTag: 'Design & UX Craft',
+    reward: null,
     description:
-      'Honoring extraordinary interaction design, accessibility, typography, and frontend craft.',
+      'Honoring refined interface architecture, accessibility, and cohesive product polish.',
   },
   {
     id: 'builder-provisions',
-    title: 'Citadel Provisions',
-    houseTag: 'All Finalists',
-    reward: 'Swag & Credits',
+    title: 'Certificates & Honors',
+    houseTag: 'All Shortlisted',
+    reward: 'Official Recognition',
     description:
-      'Limited-edition Recursion 8.0 apparel, hardware perks, meals, and partner sandbox credits.',
+      'Verified participation certificates from RGIT CodeCell & CESS for every competing builder.',
   },
 ];

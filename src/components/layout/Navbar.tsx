@@ -4,7 +4,7 @@ import { Menu, Shield, X } from 'lucide-react';
 import { BrandCrest } from '../../assets/sigils/BrandCrest';
 import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
-import { EVENT_META, NAV_LINKS } from '../../data/event';
+import { EVENT_CONFIG, NAV_LINKS } from '../../data/event';
 import { SOVEREIGN_EASE, drawerVariants } from '../../lib/animations/motionVariants';
 
 interface NavbarProps {
@@ -109,7 +109,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
           <a
             href="#top"
             className="group inline-flex items-center gap-3 rounded-[3px] py-1"
-            aria-label={`${EVENT_META.name} — Return to top`}
+            aria-label={`${EVENT_CONFIG.name} — Return to top`}
           >
             <BrandCrest
               size={34}
@@ -121,7 +121,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
                 <span className="text-[#C8A45D]">8.0</span>
               </span>
               <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#857F75]">
-                {EVENT_META.datesDisplay}
+                {EVENT_CONFIG.datesDisplay} · {EVENT_CONFIG.durationHours}H
               </span>
             </div>
           </a>
@@ -247,7 +247,7 @@ export function Navbar({ onOpenRegister }: NavbarProps) {
             {/* Drawer Footer CTA */}
             <div className="border-t border-[#C8A45D]/16 bg-[#0E0F14]/80 px-6 py-6 sm:px-10">
               <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#857F75]">
-                {EVENT_META.datesDisplay} · {EVENT_META.format}
+                {EVENT_CONFIG.datesDisplay} · {EVENT_CONFIG.durationDisplay}
               </p>
               <Button
                 variant="primary"
