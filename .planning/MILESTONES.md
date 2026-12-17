@@ -16,7 +16,7 @@ Each milestone must pass:
 | M4 — About Section | Done | Asymmetric chronicle narrative, corner-framed war-table showcase, animated stat monoliths |
 | M5 — Fantasy House Tracks | Done | 5 bespoke SVG sigils, keyboard-accessible tablist, Motion dossier panel with pre-selected registration |
 | M6 — Event Timeline | Done | Scroll-scrubbed GSAP gold spine, 6 phases, responsive desktop alternating & mobile left-rail layout |
-| M7 — Prizes & Rewards | Pending | — |
+| M7 — Prizes & Rewards | Done | Sovereign 3-tier podium with mobile-first ordering, 4 special honors & track bounties |
 | M8 — How to Participate | Pending | — |
 | M9 — Sponsors & Partners | Pending | — |
 | M10 — FAQ Accordion | Pending | — |

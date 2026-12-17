@@ -6,6 +6,7 @@ import { AnnouncementStrip } from './sections/AnnouncementStrip';
 import { AboutSection } from './sections/AboutSection';
 import { TracksSection } from './sections/TracksSection';
 import { TimelineSection } from './sections/TimelineSection';
+import { PrizesSection } from './sections/PrizesSection';
 import type { HouseSigilId } from './types/hackathon';
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <AboutSection />
         <TracksSection onSelectHouseRegister={(houseId) => handleOpenRegister(houseId)} />
         <TimelineSection />
+        <PrizesSection />
       </main>
 
       {registerNotice && (

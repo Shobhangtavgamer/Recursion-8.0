@@ -15,7 +15,7 @@
 - [x] **M4:** Section 4 — About the Hackathon
 - [x] **M5:** Section 5 — Interactive Fantasy House Tracks
 - [x] **M6:** Section 6 — Animated Event Timeline
-- [ ] **M7:** Section 7 — Prizes & Rewards
+- [x] **M7:** Section 7 — Prizes & Rewards
 - [ ] **M8:** Section 8 — How to Participate
 - [ ] **M9:** Section 9 — Sponsors & Partners
 - [ ] **M10:** Section 10 — FAQ Accordion
