@@ -17,7 +17,7 @@ Each milestone must pass:
 | M5 — Fantasy House Tracks | Done | 5 bespoke SVG sigils, keyboard-accessible tablist, Motion dossier panel with pre-selected registration |
 | M6 — Event Timeline | Done | Scroll-scrubbed GSAP gold spine, 6 phases, responsive desktop alternating & mobile left-rail layout |
 | M7 — Prizes & Rewards | Done | Sovereign 3-tier podium with mobile-first ordering, 4 special honors & track bounties |
-| M8 — How to Participate | Pending | — |
+| M8 — How to Participate | Done | 4-step Roman-numeral journey with GSAP progress rule & Citadel Charter eligibility card |
 | M9 — Sponsors & Partners | Pending | — |
 | M10 — FAQ Accordion | Pending | — |
 | M11 — Final CTA & Registration Modal | Pending | — |
