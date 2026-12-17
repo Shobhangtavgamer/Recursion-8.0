@@ -9,7 +9,7 @@
 
 ## Milestone Sequence
 - [x] **M0:** Foundation, Design Tokens, UI Primitives, Animation Utilities, Asset Pipeline
-- [ ] **M1:** Section 1 — Sticky Navigation Bar
+- [x] **M1:** Section 1 — Sticky Navigation Bar
 - [ ] **M2:** Section 2 — Cinematic Hero Section & Atmospheric Canvas
 - [ ] **M3:** Section 3 — Event Announcement Strip
 - [ ] **M4:** Section 4 — About the Hackathon

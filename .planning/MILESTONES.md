@@ -10,7 +10,7 @@ Each milestone must pass:
 | Milestone | Status | Notes |
 | :--- | :--- | :--- |
 | M0 — Foundation & Assets | Done | Vite + React 19 + TS + Tailwind v4 + tokens + generated art verified |
-| M1 — Sticky Navigation | Pending | — |
+| M1 — Sticky Navigation | Done | Glassmorphic scroll header, active scroll-spy, accessible mobile drawer, skip link |
 | M2 — Cinematic Hero | Pending | — |
 | M3 — Announcement Strip | Pending | — |
 | M4 — About Section | Pending | — |
