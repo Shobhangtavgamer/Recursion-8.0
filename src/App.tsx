@@ -9,6 +9,7 @@ import { TimelineSection } from './sections/TimelineSection';
 import { PrizesSection } from './sections/PrizesSection';
 import { ParticipationSection } from './sections/ParticipationSection';
 import { SponsorsSection } from './sections/SponsorsSection';
+import { FaqSection } from './sections/FaqSection';
 import type { HouseSigilId } from './types/hackathon';
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
         <PrizesSection />
         <ParticipationSection onOpenRegister={() => handleOpenRegister()} />
         <SponsorsSection />
+        <FaqSection />
       </main>
 
       {registerNotice && (
