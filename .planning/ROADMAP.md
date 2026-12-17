@@ -14,7 +14,7 @@
 - [x] **M3:** Section 3 — Event Announcement Strip
 - [x] **M4:** Section 4 — About the Hackathon
 - [x] **M5:** Section 5 — Interactive Fantasy House Tracks
-- [ ] **M6:** Section 6 — Animated Event Timeline
+- [x] **M6:** Section 6 — Animated Event Timeline
 - [ ] **M7:** Section 7 — Prizes & Rewards
 - [ ] **M8:** Section 8 — How to Participate
 - [ ] **M9:** Section 9 — Sponsors & Partners
