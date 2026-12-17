@@ -23,3 +23,4 @@ Each milestone must pass:
 | M11 — Final CTA & Registration Modal | Done | Battlements CTA banner, accessible RegistrationModal with sanitization, honeypot, loading/error/receipt states |
 | M12 — Footer & Full-Site Audit | Done | 4-column Footer, lazy-loaded RegistrationModal, full typecheck & production build verified |
 | M13 — Official Assets & 24h Alignment | Done | Integrated uncropped banner (8x15).webp in video-ready Hero, invitation.webp parchment reveal in About, aligned all copy to 5–6 March & 24-Hour Hackathon with zero fabricated data |
+| M14 — Official Institutional Logos | Done | Added calibrated antique-parchment medallion framing for RGIT college emblem, CodeCell, CESS, CSI, and IIC across Hero, About, Sponsors, and Footer |

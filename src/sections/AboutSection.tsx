@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Cpu, Scale, Users } from 'lucide-react';
 import officialInvitationImg from '../assets/images/invitation.webp';
 import { Container } from '../components/ui/Container';
+import { InstitutionLogoBadge } from '../components/ui/InstitutionLogoBadge';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { EVENT_CONFIG } from '../data/event';
@@ -182,6 +183,21 @@ export function AboutSection() {
                 );
               })}
             </ul>
+
+            {/* Official Host & Organizing Chapter Crests */}
+            <div
+              data-about-reveal
+              className="mt-8 rounded-[4px] border border-[#C8A45D]/22 bg-[#0E0F14]/90 p-4 sm:p-5"
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C8A45D]">
+                Officially Presented By
+              </p>
+              <div className="mt-3.5 flex flex-wrap items-center gap-3.5">
+                <InstitutionLogoBadge logoId="rgit" size="sm" shape="square" />
+                <InstitutionLogoBadge logoId="codecell" size="sm" shape="wide" />
+                <InstitutionLogoBadge logoId="cess" size="sm" shape="wide" />
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Official Event Invitation (Uncropped Native 760x1088 Ratio) */}

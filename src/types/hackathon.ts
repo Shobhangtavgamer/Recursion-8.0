@@ -22,10 +22,15 @@ export interface HeroVideoConfig {
   poster: string;
 }
 
+export type OfficialLogoId = 'rgit' | 'codecell' | 'cess' | 'csi' | 'iic';
+
 export interface InstitutionalAffiliate {
   id: string;
   name: string;
   shortLabel: string;
+  role: string;
+  category: 'host' | 'organizer' | 'council';
+  logoId?: OfficialLogoId;
 }
 
 export type HouseSigilId = 'aethelgard' | 'vaelor' | 'ironspire' | 'solarix' | 'verdant';

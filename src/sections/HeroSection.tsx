@@ -5,6 +5,7 @@ import officialBannerImg from '../assets/images/banner (8x15).webp';
 import { HeroMediaBackdrop } from '../components/atmosphere/HeroMediaBackdrop';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
+import { InstitutionLogoBadge } from '../components/ui/InstitutionLogoBadge';
 import { EVENT_CONFIG, HERO_VITALS } from '../data/event';
 import {
   GSAP_EASE,
@@ -209,24 +210,26 @@ export function HeroSection({ onOpenRegister }: HeroSectionProps) {
           <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
             {/* Left Editorial Column */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              {/* Institutional Eyebrow */}
+              {/* Host Institution Crest & Organizing Chapter Lockup */}
               <div
                 data-hero-title
-                className="inline-flex flex-wrap items-center gap-2.5 rounded-[2px] border border-[#C8A45D]/30 bg-[#0E0F14]/86 px-3.5 py-1.5 backdrop-blur-sm"
+                className="inline-flex items-center gap-3.5 rounded-[4px] border border-[#C8A45D]/32 bg-[#0E0F14]/88 p-2 pr-4 backdrop-blur-sm shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
               >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-[#C43138]" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C43138]" />
-                </span>
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E3C580]">
-                  {EVENT_CONFIG.organizersDisplay}
-                </span>
-                <span className="hidden sm:inline text-[#7E6638]" aria-hidden="true">
-                  ·
-                </span>
-                <span className="hidden sm:inline font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#BEB6A7]">
-                  RGIT, Mumbai
-                </span>
+                <InstitutionLogoBadge logoId="rgit" size="sm" shape="square" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                      <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-[#C43138]" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C43138]" />
+                    </span>
+                    <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E3C580]">
+                      {EVENT_CONFIG.organizersDisplay}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-display text-[11px] sm:text-xs font-medium uppercase tracking-[0.07em] text-[#F2ECE1] leading-snug">
+                    {EVENT_CONFIG.institutionName}
+                  </p>
+                </div>
               </div>
 
               {/* Monumental Title */}

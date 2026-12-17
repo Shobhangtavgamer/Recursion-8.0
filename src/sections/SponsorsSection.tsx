@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { Phone, Shield } from 'lucide-react';
+import { Award, Phone, Shield } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
+import { InstitutionLogoBadge } from '../components/ui/InstitutionLogoBadge';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import {
@@ -23,6 +24,10 @@ export function SponsorsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
+  const hostInstitution = INSTITUTIONAL_AFFILIATES.find((item) => item.category === 'host');
+  const organizers = INSTITUTIONAL_AFFILIATES.filter((item) => item.category === 'organizer');
+  const councils = INSTITUTIONAL_AFFILIATES.filter((item) => item.category === 'council');
+
   const hasConfirmedSponsors = SPONSORS.length > 0;
   const crownPatrons = SPONSORS.filter((s) => s.tier === 'crown');
   const highHousePartners = SPONSORS.filter((s) => s.tier === 'high-house');
@@ -40,8 +45,8 @@ export function SponsorsSection() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.06,
+          duration: 0.72,
+          stagger: 0.07,
           ease: GSAP_EASE.sovereign,
           clearProps: 'transform',
           scrollTrigger: {
@@ -56,12 +61,12 @@ export function SponsorsSection() {
   }, [prefersReduced]);
 
   const renderTierHeading = (label: string) => (
-    <div data-sponsor-reveal className="flex items-center gap-4 mb-5">
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C8A45D]/25" />
-      <h3 className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#C8A45D]">
+    <div data-sponsor-reveal className="flex items-center gap-4 mb-6">
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C8A45D]/28" />
+      <h3 className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#C8A45D] text-center">
         {label}
       </h3>
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#C8A45D]/25" />
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#C8A45D]/28" />
     </div>
   );
 
@@ -96,33 +101,125 @@ export function SponsorsSection() {
             headingId="sponsors-heading"
             eyebrow="VI · Organizing Bodies & Patrons"
             title="Backed by Academic & Technical Councils"
-            subtitle={`Hosted under ${EVENT_CONFIG.trustName} at ${EVENT_CONFIG.institutionName}. Official industry sponsors for this edition will be unveiled as partnerships are finalized.`}
+            subtitle={`Hosted under ${EVENT_CONFIG.trustName} at ${EVENT_CONFIG.institutionName}, uniting student technical chapters and national innovation bodies.`}
             align="center"
           />
         </div>
 
-        {/* Institutional & Organizing Bodies Verified on Official Banner */}
-        <div className="mt-12 sm:mt-14">
-          {renderTierHeading('Institutional & Organizing Chapters')}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            {INSTITUTIONAL_AFFILIATES.map((org) => (
+        {/* Tier 1: Host Institution Featured Crest Card */}
+        {hostInstitution && (
+          <div className="mt-12 sm:mt-14">
+            {renderTierHeading('Host Institution')}
+            <div
+              data-sponsor-reveal
+              className="stone-panel relative mx-auto max-w-3xl rounded-[4px] border-[#C8A45D]/38 p-6 sm:p-8"
+            >
+              {/* Architectural Corner Accents */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#E3C580]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#E3C580]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#E3C580]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#E3C580]"
+              />
+
+              <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
+                <InstitutionLogoBadge logoId="rgit" size="lg" shape="square" />
+                <div>
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#C8A45D]">
+                    {EVENT_CONFIG.trustName}
+                  </span>
+                  <h4 className="mt-1.5 font-display text-lg sm:text-2xl font-semibold uppercase tracking-[0.06em] text-[#F2ECE1]">
+                    {hostInstitution.name}
+                  </h4>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#BEB6A7]">
+                    Official host campus of {EVENT_CONFIG.name} ({EVENT_CONFIG.subtitleBadge}) — empowering engineering innovation and student-led technical excellence in Mumbai.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tier 2: Organizing Technical Chapters (RGIT CodeCell & CESS) */}
+        <div className="mt-11 sm:mt-13">
+          {renderTierHeading('Presented By · Organizing Chapters')}
+          <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-5">
+            {organizers.map((chapter) => (
               <div
-                key={org.id}
+                key={chapter.id}
                 data-sponsor-reveal
-                className="group stone-panel flex flex-col justify-between rounded-[4px] p-5 transition-all duration-300 hover:border-[#C8A45D]/48"
+                className="group stone-panel flex flex-col sm:flex-row items-center gap-5 rounded-[4px] p-6 text-center sm:text-left transition-all duration-300 hover:border-[#E3C580]/55"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8A45D]">
-                  {org.shortLabel}
-                </span>
-                <p className="mt-2.5 font-display text-xs sm:text-sm font-medium uppercase tracking-[0.05em] leading-snug text-[#F2ECE1] group-hover:text-[#E3C580] transition-colors">
-                  {org.name}
-                </p>
+                {chapter.logoId && (
+                  <InstitutionLogoBadge
+                    logoId={chapter.logoId}
+                    size="md"
+                    shape="wide"
+                  />
+                )}
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8A45D]">
+                    {chapter.shortLabel}
+                  </span>
+                  <h4 className="mt-1 font-display text-base sm:text-lg font-semibold uppercase tracking-[0.06em] text-[#F2ECE1] group-hover:text-[#E3C580] transition-colors">
+                    {chapter.name}
+                  </h4>
+                  <p className="mt-1 text-xs text-[#857F75]">{chapter.role}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Configurable Industry Sponsors Slot */}
+        {/* Tier 3: Institutional & National Innovation Councils */}
+        <div className="mt-11 sm:mt-13">
+          {renderTierHeading('Institutional & Technical Affiliations')}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {councils.map((council) => (
+              <div
+                key={council.id}
+                data-sponsor-reveal
+                className="group stone-panel flex flex-col items-center justify-between rounded-[4px] p-5 text-center transition-all duration-300 hover:border-[#C8A45D]/50"
+              >
+                <div className="flex h-[76px] items-center justify-center">
+                  {council.logoId ? (
+                    <InstitutionLogoBadge
+                      logoId={council.logoId}
+                      size="md"
+                      shape={council.logoId === 'iic' ? 'wide' : 'square'}
+                    />
+                  ) : (
+                    <div className="flex h-14 w-14 items-center justify-center rounded-[4px] border border-[#C8A45D]/32 bg-[#070709] text-[#C8A45D]">
+                      <Award className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8A45D]">
+                    {council.shortLabel}
+                  </span>
+                  <h4 className="mt-1 font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.05em] leading-snug text-[#F2ECE1] group-hover:text-[#E3C580] transition-colors">
+                    {council.name}
+                  </h4>
+                  <p className="mt-1 text-[11px] text-[#857F75]">{council.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Tier 4: Configurable Industry Sponsors Slot */}
         <div className="mt-12 sm:mt-14">
           {renderTierHeading('Industry Sponsors & Partners')}
 
