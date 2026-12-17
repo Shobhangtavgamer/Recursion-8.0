@@ -11,7 +11,7 @@
 - [x] **M0:** Foundation, Design Tokens, UI Primitives, Animation Utilities, Asset Pipeline
 - [x] **M1:** Section 1 — Sticky Navigation Bar
 - [x] **M2:** Section 2 — Cinematic Hero Section & Atmospheric Canvas
-- [ ] **M3:** Section 3 — Event Announcement Strip
+- [x] **M3:** Section 3 — Event Announcement Strip
 - [ ] **M4:** Section 4 — About the Hackathon
 - [ ] **M5:** Section 5 — Interactive Fantasy House Tracks
 - [ ] **M6:** Section 6 — Animated Event Timeline

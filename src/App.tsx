@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SkipToContent } from './components/layout/SkipToContent';
 import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './sections/HeroSection';
+import { AnnouncementStrip } from './sections/AnnouncementStrip';
 
 export default function App() {
   const [registerNotice, setRegisterNotice] = useState(false);
@@ -18,6 +19,7 @@ export default function App() {
 
       <main id="main-content">
         <HeroSection onOpenRegister={handleOpenRegister} />
+        <AnnouncementStrip onOpenRegister={handleOpenRegister} />
       </main>
 
       {registerNotice && (
