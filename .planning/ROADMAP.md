@@ -19,5 +19,5 @@
 - [x] **M8:** Section 8 — How to Participate
 - [x] **M9:** Section 9 — Sponsors & Partners
 - [x] **M10:** Section 10 — FAQ Accordion
-- [ ] **M11:** Section 11 — Final Registration CTA & Registration Modal
+- [x] **M11:** Section 11 — Final Registration CTA & Registration Modal
 - [ ] **M12:** Section 12 — Footer & Final Full-Site Audit

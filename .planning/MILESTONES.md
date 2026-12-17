@@ -20,5 +20,5 @@ Each milestone must pass:
 | M8 — How to Participate | Done | 4-step Roman-numeral journey with GSAP progress rule & Citadel Charter eligibility card |
 | M9 — Sponsors & Partners | Done | 3-tier patron grid (Crown, High House, Guild Allies) & Prospectus CTA |
 | M10 — FAQ Accordion | Done | Sticky sidebar with category filters, accessible Motion accordion, support envoy card |
-| M11 — Final CTA & Registration Modal | Pending | — |
+| M11 — Final CTA & Registration Modal | Done | Battlements CTA banner, accessible RegistrationModal with sanitization, honeypot, loading/error/receipt states |
 | M12 — Footer & Full-Site Audit | Pending | — |
