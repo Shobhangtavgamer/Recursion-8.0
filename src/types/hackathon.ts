@@ -1,0 +1,105 @@
+export interface NavLinkItem {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface EventVital {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface EventStat {
+  id: string;
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  caption: string;
+}
+
+export type HouseSigilId = 'aethelgard' | 'vaelor' | 'ironspire' | 'solarix' | 'verdant';
+
+export interface HouseTrack {
+  id: HouseSigilId;
+  code: string;
+  houseName: string;
+  realmTitle: string;
+  motto: string;
+  emblemName: string;
+  accentHex: string;
+  bounty: string;
+  summary: string;
+  lore: string;
+  problemThemes: string[];
+  recommendedStack: string[];
+}
+
+export interface TimelinePhase {
+  id: string;
+  numeral: string;
+  dateLabel: string;
+  timeWindow: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  status: 'upcoming' | 'highlight' | 'finale';
+}
+
+export interface PrizeTier {
+  id: string;
+  rank: '1st' | '2nd' | '3rd';
+  title: string;
+  epithet: string;
+  reward: string;
+  perks: string[];
+}
+
+export interface SpecialBounty {
+  id: string;
+  title: string;
+  houseTag: string;
+  reward: string;
+  description: string;
+}
+
+export interface ParticipationStep {
+  numeral: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  metric: string;
+}
+
+export interface SponsorItem {
+  id: string;
+  name: string;
+  monogram: string;
+  descriptor: string;
+  tier: 'crown' | 'high-house' | 'guild';
+  website: string;
+}
+
+export type FaqCategory = 'All' | 'Participation' | 'Logistics' | 'Judging & IP';
+
+export interface FaqItem {
+  id: string;
+  category: Exclude<FaqCategory, 'All'>;
+  question: string;
+  answer: string;
+}
+
+export interface RegistrationPayload {
+  fullName: string;
+  email: string;
+  organization: string;
+  participationType: 'guild' | 'solo';
+  teamName: string;
+  teamSize: '1' | '2' | '3' | '4';
+  preferredHouse: HouseSigilId;
+  portfolioUrl: string;
+  agreedToRules: boolean;
+  /** Anti-bot honeypot field (must remain empty) */
+  websiteSeal: string;
+}

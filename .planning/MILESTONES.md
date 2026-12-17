@@ -1,0 +1,24 @@
+# Milestone Verification Log
+
+Each milestone must pass:
+1. `npm run typecheck` & `npm run build`
+2. Desktop (`1440x900`), Tablet (`768x1024`), Mobile (`390x844`) browser check
+3. Animation & `prefers-reduced-motion` check
+4. Accessibility & zero console error verification
+5. Atomic Git commit
+
+| Milestone | Status | Notes |
+| :--- | :--- | :--- |
+| M0 — Foundation & Assets | Done | Vite + React 19 + TS + Tailwind v4 + tokens + generated art verified |
+| M1 — Sticky Navigation | Pending | — |
+| M2 — Cinematic Hero | Pending | — |
+| M3 — Announcement Strip | Pending | — |
+| M4 — About Section | Pending | — |
+| M5 — Fantasy House Tracks | Pending | — |
+| M6 — Event Timeline | Pending | — |
+| M7 — Prizes & Rewards | Pending | — |
+| M8 — How to Participate | Pending | — |
+| M9 — Sponsors & Partners | Pending | — |
+| M10 — FAQ Accordion | Pending | — |
+| M11 — Final CTA & Registration Modal | Pending | — |
+| M12 — Footer & Full-Site Audit | Pending | — |
