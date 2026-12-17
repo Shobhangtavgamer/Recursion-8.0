@@ -13,7 +13,7 @@ Each milestone must pass:
 | M1 — Sticky Navigation | Done | Glassmorphic scroll header, active scroll-spy, accessible mobile drawer, skip link |
 | M2 — Cinematic Hero | Done | Citadel artwork, GSAP entrance & parallax, Canvas 2D embers/ash, dual CTAs, vitals ledger |
 | M3 — Announcement Strip | Done | Royal decree bar, live tabular-nums countdown, quick guild registration CTA |
-| M4 — About Section | Pending | — |
+| M4 — About Section | Done | Asymmetric chronicle narrative, corner-framed war-table showcase, animated stat monoliths |
 | M5 — Fantasy House Tracks | Pending | — |
 | M6 — Event Timeline | Pending | — |
 | M7 — Prizes & Rewards | Pending | — |

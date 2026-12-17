@@ -12,7 +12,7 @@
 - [x] **M1:** Section 1 — Sticky Navigation Bar
 - [x] **M2:** Section 2 — Cinematic Hero Section & Atmospheric Canvas
 - [x] **M3:** Section 3 — Event Announcement Strip
-- [ ] **M4:** Section 4 — About the Hackathon
+- [x] **M4:** Section 4 — About the Hackathon
 - [ ] **M5:** Section 5 — Interactive Fantasy House Tracks
 - [ ] **M6:** Section 6 — Animated Event Timeline
 - [ ] **M7:** Section 7 — Prizes & Rewards
