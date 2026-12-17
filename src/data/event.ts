@@ -91,14 +91,13 @@ export const ORGANIZER_CONTACTS: OrganizerContact[] = [
 ];
 
 /**
- * Institutional & academic bodies featured directly on official banner (8x15).webp,
- * paired with their official provided logo assets where available.
+ * Host institution and organizing chapters featured in the unified 3-column showcase.
  */
 export const INSTITUTIONAL_AFFILIATES: InstitutionalAffiliate[] = [
   {
     id: 'rgit',
-    name: 'Rajiv Gandhi Institute of Technology, Mumbai',
-    shortLabel: 'MCT · Host Institution',
+    name: 'Rajiv Gandhi Institute of Technology',
+    shortLabel: 'Host Institution',
     role: 'Manjara Charitable Trust · Mumbai',
     category: 'host',
     logoId: 'rgit',
@@ -113,40 +112,10 @@ export const INSTITUTIONAL_AFFILIATES: InstitutionalAffiliate[] = [
   },
   {
     id: 'cess',
-    name: 'CESS — Computer Engineering Students Society',
+    name: 'CESS',
     shortLabel: 'Organizing Chapter',
-    role: 'Department of Computer Engineering',
+    role: 'Computer Engineering Students Society',
     category: 'organizer',
     logoId: 'cess',
-  },
-  {
-    id: 'iic',
-    name: "Institution's Innovation Council",
-    shortLabel: 'IIC · MoE Initiative',
-    role: 'Ministry of Education Initiative',
-    category: 'council',
-    logoId: 'iic',
-  },
-  {
-    id: 'csi',
-    name: 'Computer Society of India',
-    shortLabel: 'CSI · Estd. 1965',
-    role: 'National Technical Student Chapter',
-    category: 'council',
-    logoId: 'csi',
-  },
-  {
-    id: 'moe',
-    name: "MoE's Innovation Cell",
-    shortLabel: 'Government of India',
-    role: 'Ministry of Education',
-    category: 'council',
-  },
-  {
-    id: 'aicte',
-    name: 'All India Council for Technical Education',
-    shortLabel: 'AICTE',
-    role: 'National Technical Accreditation',
-    category: 'council',
   },
 ];

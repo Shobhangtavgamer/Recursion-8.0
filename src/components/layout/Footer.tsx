@@ -1,7 +1,6 @@
 import { ArrowUp, MapPin, Phone, Shield } from 'lucide-react';
 import { BrandCrest } from '../../assets/sigils/BrandCrest';
 import { Container } from '../ui/Container';
-import { InstitutionLogoBadge } from '../ui/InstitutionLogoBadge';
 import { EVENT_CONFIG, NAV_LINKS, ORGANIZER_CONTACTS } from '../../data/event';
 import { HOUSE_TRACKS } from '../../data/tracks';
 import type { HouseSigilId } from '../../types/hackathon';
@@ -48,15 +47,6 @@ export function Footer({ onOpenRegister }: FooterProps) {
                 {EVENT_CONFIG.organizersDisplay} · {EVENT_CONFIG.institutionName}
               </span>
             </p>
-
-            {/* Compact Institutional Crest Strip */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <InstitutionLogoBadge logoId="rgit" size="xs" shape="square" />
-              <InstitutionLogoBadge logoId="codecell" size="xs" shape="wide" />
-              <InstitutionLogoBadge logoId="cess" size="xs" shape="wide" />
-              <InstitutionLogoBadge logoId="csi" size="xs" shape="square" />
-              <InstitutionLogoBadge logoId="iic" size="xs" shape="wide" />
-            </div>
           </div>
 
           {/* Column 2: Navigation */}
