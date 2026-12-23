@@ -45,7 +45,12 @@ export interface InstitutionalAffiliate {
   logoId: OfficialLogoId;
 }
 
-export type HouseSigilId = 'aethelgard' | 'vaelor' | 'ironspire' | 'solarix' | 'verdant';
+export type HouseSigilId =
+  | 'agentic-ai'
+  | 'smart-mumbai'
+  | 'fintech'
+  | 'healthtech'
+  | 'open-innovation';
 
 export interface HouseTrack {
   id: HouseSigilId;

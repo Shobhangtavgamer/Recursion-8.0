@@ -52,7 +52,7 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
       id="participate"
       ref={sectionRef}
       aria-labelledby="participate-heading"
-      className="relative z-10 bg-[#040406]/48 py-[var(--section-py)]"
+      className="relative z-10 bg-[#080808]/84 py-[var(--section-py)]"
     >
       <Container>
         <div data-participate-reveal>
@@ -66,14 +66,14 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
 
         {/* 4-Step Progressive Journey */}
         <div className="relative mt-12 sm:mt-14">
-          {/* Desktop Connecting Gold Rule */}
+          {/* Desktop Connecting Silver Rule */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-[34px] left-[8%] right-[8%] h-px bg-[#C8A45D]/14"
+            className="hidden lg:block absolute top-[34px] left-[8%] right-[8%] h-px bg-white/14"
           >
             <div
               ref={connectorRef}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#C8A45D]/70 via-[#E3C580] to-[#8F1D24]/80 will-change-transform"
+              className="h-full w-full origin-left bg-gradient-to-r from-white/75 via-[#BDBDBD] to-white/40 will-change-transform"
             />
           </div>
 
@@ -82,28 +82,28 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
               <li
                 key={step.numeral}
                 data-participate-reveal
-                className="stone-panel relative flex flex-col justify-between rounded-[4px] p-6 transition-all duration-300 hover:border-[#C8A45D]/45 hover:-translate-y-0.5"
+                className="stone-panel relative flex flex-col justify-between rounded-[4px] p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[#C8A45D]/50 bg-[#070709] font-display text-lg font-semibold text-[#E3C580] shadow-[0_0_20px_rgba(200,164,93,0.12)]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/25 bg-[#080808] font-display text-lg font-semibold text-[#F5F5F5] shadow-[0_0_20px_rgba(0,0,0,0.65)]">
                       {step.numeral}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#857F75]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A8A8A]">
                       {step.subtitle}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-lg font-semibold uppercase tracking-[0.06em] text-[#F2ECE1]">
+                  <h3 className="mt-5 font-display text-lg font-semibold uppercase tracking-[0.06em] text-[#F5F5F5]">
                     {step.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs sm:text-sm leading-[1.7] text-[#BEB6A7]">
+                  <p className="mt-2.5 text-xs sm:text-sm leading-[1.7] text-[#A3A3A3]">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-[#C8A45D]/14 pt-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C8A45D]">
+                <div className="mt-5 border-t border-white/12 pt-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D4]">
                   {step.metric}
                 </div>
               </li>
@@ -114,12 +114,12 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
         {/* Charter & Eligibility Callout */}
         <div
           data-participate-reveal
-          className="mt-8 sm:mt-10 rounded-[4px] border border-[#C8A45D]/26 bg-gradient-to-r from-[#13151D] via-[#0F1117] to-[#141013] p-6 sm:p-8"
+          className="mt-8 sm:mt-10 rounded-[4px] border border-white/18 bg-gradient-to-r from-[#141414] via-[#0C0C0C] to-[#161616] p-6 sm:p-8"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E3C580]">
-                <Scroll className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5E5E5]">
+                <Scroll className="h-3.5 w-3.5 text-[#D4D4D4]" aria-hidden="true" />
                 <span>The Citadel Charter & Eligibility</span>
               </div>
 
@@ -127,10 +127,10 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
                 {CHARTER_RULES.map((rule) => (
                   <li
                     key={rule}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[#BEB6A7]"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[#B8B8B8]"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A45D]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#D4D4D4]"
                       aria-hidden="true"
                     />
                     <span>{rule}</span>

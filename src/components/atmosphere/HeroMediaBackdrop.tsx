@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useReducedMotion } from '../../lib/animations/useReducedMotion';
 import type { HeroVideoConfig } from '../../types/hackathon';
 
@@ -10,14 +10,11 @@ interface HeroMediaBackdropProps {
 }
 
 /**
- * Video-ready 3D atmospheric hero background engineered for immersion & performance:
- * - Full-bleed `object-cover` video blended seamlessly into the obsidian 3D environment
- * - Instant static poster image underneath prevents black flash & layout shift
- * - Smooth opacity crossfade once the video buffer is ready (`onCanPlay`)
- * - Subtle mouse-movement parallax on an isolated wrapper (zero GSAP conflict)
- * - Automatic mobile static-image fallback (< 768px) & prefers-reduced-motion fallback
- * - IntersectionObserver auto-pause when Chapter I scrolls out of view
- * - Three.js 3D embers & drifting fog depth via <AtmosphericStage />
+ * Video-ready 3D atmospheric hero background engineered for reliable autoplay & midnight palette:
+ * - Synchronously enforces `defaultMuted = true` & `muted = true` when the video element attaches
+ * - Uses `preload="auto"` and marks `videoReady` on `onLoadedData`, `onCanPlay`, `onPlaying`, or `readyState >= 2`
+ * - Explicitly invokes `.play()` on mount and whenever Chapter I is visible
+ * - Instant static poster underneath prevents black flash & layout shift
  */
 export function HeroMediaBackdrop({
   videoConfig,
@@ -28,7 +25,7 @@ export function HeroMediaBackdrop({
   const prefersReduced = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseParallaxRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -50,11 +47,48 @@ export function HeroMediaBackdrop({
   const shouldPlayVideo =
     hasVideoSource && !isMobileViewport && !prefersReduced && !videoFailed;
 
-  // Expose live video ref to parent audio controller cleanly
+  const markReady = useCallback(() => {
+    setVideoReady(true);
+  }, []);
+
+  // Synchronous ref attachment: enforce muted/defaultMuted, check readyState >= 2, and trigger play immediately
+  const attachVideoRef = useCallback(
+    (el: HTMLVideoElement | null) => {
+      videoRef.current = el;
+      if (el) {
+        el.defaultMuted = true;
+        el.muted = true;
+        if (el.readyState >= 2) {
+          setVideoReady(true);
+        }
+        void el.play().catch(() => {
+          // Poster remains visible underneath if autoplay is temporarily deferred
+        });
+      }
+      onVideoRef?.(el && shouldPlayVideo ? el : null);
+    },
+    [onVideoRef, shouldPlayVideo]
+  );
+
+  // Ensure live video ref & explicit play attempt on mount/update
   useEffect(() => {
-    if (!onVideoRef) return;
-    onVideoRef(shouldPlayVideo ? videoRef.current : null);
-    return () => onVideoRef(null);
+    const el = videoRef.current;
+    if (!shouldPlayVideo || !el) {
+      onVideoRef?.(null);
+      return;
+    }
+
+    el.defaultMuted = true;
+    el.muted = true;
+    if (el.readyState >= 2) {
+      setVideoReady(true);
+    }
+    onVideoRef?.(el);
+    void el.play().catch(() => {});
+
+    return () => {
+      onVideoRef?.(null);
+    };
   }, [onVideoRef, shouldPlayVideo]);
 
   // Subtle mouse-movement parallax on isolated wrapper (no GSAP conflict)
@@ -97,7 +131,7 @@ export function HeroMediaBackdrop({
     };
   }, [isMobileViewport, prefersReduced]);
 
-  // Pause video automatically when scrolled outside Chapter I viewport
+  // Pause video automatically when scrolled outside Chapter I viewport and resume on re-entry
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -111,9 +145,10 @@ export function HeroMediaBackdrop({
         if (!video || !shouldPlayVideo) return;
 
         if (visible) {
-          void video.play().catch(() => {
-            // Ignore autoplay interruption; poster remains visible underneath
-          });
+          if (video.readyState >= 2) {
+            setVideoReady(true);
+          }
+          void video.play().catch(() => {});
         } else {
           video.pause();
         }
@@ -147,25 +182,27 @@ export function HeroMediaBackdrop({
             fetchPriority="high"
             decoding="async"
             className={`h-full w-full object-cover object-[70%_35%] md:object-center transition-opacity duration-1000 ${
-              shouldPlayVideo && videoReady ? 'opacity-20' : 'opacity-60'
+              shouldPlayVideo && videoReady ? 'opacity-15' : 'opacity-78'
             }`}
           />
 
-          {/* Desktop Cinematic Castle Video (fades in smoothly over poster) */}
+          {/* Desktop Cinematic Castle Video (brought forward with crisp contrast & balanced scrim) */}
           {shouldPlayVideo && (
             <video
-              ref={videoRef}
+              ref={attachVideoRef}
               autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               poster={videoConfig.poster}
-              onCanPlay={() => setVideoReady(true)}
+              onLoadedData={markReady}
+              onCanPlay={markReady}
+              onPlaying={markReady}
               onError={() => setVideoFailed(true)}
               aria-hidden="true"
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 [filter:contrast(1.06)_saturate(0.88)_brightness(0.94)] ${
-                videoReady ? 'opacity-74' : 'opacity-0'
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 [filter:contrast(1.1)_saturate(1.06)_brightness(1.04)] ${
+                videoReady ? 'opacity-95' : 'opacity-0'
               }`}
             >
               {videoConfig.webm && <source src={videoConfig.webm} type="video/webm" />}
@@ -175,31 +212,31 @@ export function HeroMediaBackdrop({
         </div>
       </div>
 
-      {/* Layered Cinematic Dark Overlays Blending Seamlessly Into Global 3D Space */}
+      {/* Balanced Obsidian Overlays — keeps text crisp while letting the video shine through */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#040406]/92 via-[#040406]/64 to-[#040406]/48"
+        className="absolute inset-0 bg-gradient-to-r from-[#050505]/74 via-[#0A0A0A]/38 to-[#050505]/18"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#040406] via-transparent to-[#040406]/70"
-      />
-
-      {/* Subtle Cinematic Film Grain & Edge Vignette */}
-      <div
-        aria-hidden="true"
-        className="grain-overlay absolute inset-0 opacity-65"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 shadow-[inset_0_0_130px_rgba(4,4,6,0.85)]"
+        className="absolute inset-0 bg-gradient-to-t from-[#050505]/88 via-transparent to-[#050505]/42"
       />
 
-      {/* Linear Horizon Twilight Wash (Zero Circular Blobs) */}
+      {/* Subtle Architectural Texture & Soft Edge Vignette */}
+      <div
+        aria-hidden="true"
+        className="grain-overlay absolute inset-0 opacity-35"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 shadow-[inset_0_0_90px_rgba(0,0,0,0.62)]"
+      />
+
+      {/* Subtle Obsidian Horizon Wash */}
       <div
         data-hero-atmosphere
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#762B32]/18 via-[#C9A45C]/05 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505]/72 via-[#121212]/20 to-transparent"
       />
     </div>
   );

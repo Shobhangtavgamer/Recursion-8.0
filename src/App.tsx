@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { useLenisScroll } from './lib/animations/useLenisScroll';
 import { GlobalThreeStage } from './components/three/GlobalThreeStage';
 import { SkipToContent } from './components/layout/SkipToContent';
@@ -8,6 +8,7 @@ import { ViewportHud } from './components/layout/ViewportHud';
 import { Footer } from './components/layout/Footer';
 import { SoundControl } from './components/audio/SoundControl';
 import { CinematicPreloader } from './components/motion/CinematicPreloader';
+import { ExplorerPortalModal } from './components/explorer/ExplorerPortalModal';
 import { HeroSection } from './sections/HeroSection';
 import { AnnouncementStrip } from './sections/AnnouncementStrip';
 import { AboutSection } from './sections/AboutSection';
@@ -19,6 +20,7 @@ import { SponsorsSection } from './sections/SponsorsSection';
 import { FaqSection } from './sections/FaqSection';
 import { FinalCtaSection } from './sections/FinalCtaSection';
 import { LocationSection } from './sections/LocationSection';
+import { resolveTrackToHouseId } from './data/tracks';
 import type { HouseSigilId } from './types/hackathon';
 
 const RegistrationModal = lazy(() =>
@@ -30,18 +32,40 @@ const RegistrationModal = lazy(() =>
 export default function App() {
   const [introReady, setIntroReady] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedHouse, setSelectedHouse] = useState<HouseSigilId>('aethelgard');
+  const [explorerOpen, setExplorerOpen] = useState(false);
+  const [selectedHouse, setSelectedHouse] = useState<HouseSigilId>('agentic-ai');
   const [heroVideo, setHeroVideo] = useState<HTMLVideoElement | null>(null);
   const [heroVisible, setHeroVisible] = useState(true);
 
-  useLenisScroll(modalOpen);
+  useLenisScroll(modalOpen || explorerOpen);
 
-  const handleOpenRegister = (preferredHouse?: HouseSigilId) => {
+  // Support `?register=<trackId>` URL param when navigating from standalone `/explore.html`
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const registerParam = params.get('register');
+    if (registerParam) {
+      setSelectedHouse(resolveTrackToHouseId(registerParam));
+      setModalOpen(true);
+      setIntroReady(true);
+      // Clean URL query without losing hash or reloading
+      params.delete('register');
+      const nextSearch = params.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+    }
+  }, []);
+
+  const handleOpenRegister = useCallback((preferredHouse?: HouseSigilId) => {
     if (preferredHouse) {
       setSelectedHouse(preferredHouse);
     }
     setModalOpen(true);
-  };
+  }, []);
+
+  const handleOpenExplorer = useCallback(() => {
+    setExplorerOpen(true);
+  }, []);
 
   const handlePreloaderComplete = useCallback(() => {
     setIntroReady(true);
@@ -56,18 +80,21 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" className="relative min-h-screen bg-[#040406] text-[#F5F2EB]">
-      {/* Global Continuous Three.js "One Thread" 3D World ("No Cuts" across all 8 chapters) */}
+    <div id="top" className="relative min-h-screen bg-[#050505] text-[#F5F5F5]">
+      {/* Global Continuous Three.js 3D World */}
       <GlobalThreeStage />
 
-      {/* Minimalist Technical HUD Frame, Grid Guides & Live Scroll Telemetry */}
+      {/* Minimalist Technical HUD Frame & Live Scroll Telemetry */}
       <ViewportHud />
 
       {/* Theatrical Filmic Preloader + Split Curtain Wipe */}
       <CinematicPreloader onComplete={handlePreloaderComplete} />
 
       <SkipToContent />
-      <Navbar onOpenRegister={() => handleOpenRegister()} />
+      <Navbar
+        onOpenRegister={() => handleOpenRegister()}
+        onOpenExplorer={handleOpenExplorer}
+      />
       <ChapterRail />
 
       <main id="main-content" className="relative z-10">
@@ -75,6 +102,7 @@ export default function App() {
         <HeroSection
           introReady={introReady}
           onOpenRegister={() => handleOpenRegister()}
+          onOpenExplorer={handleOpenExplorer}
           onVideoRef={handleVideoRef}
           onHeroVisibilityChange={handleHeroVisibility}
         />
@@ -83,8 +111,11 @@ export default function App() {
         {/* Chapter II — The Royal Proclamation */}
         <AboutSection />
 
-        {/* Chapter III — The Great Houses */}
-        <TracksSection onSelectHouseRegister={(houseId) => handleOpenRegister(houseId)} />
+        {/* Chapter III — The Five Kingdoms */}
+        <TracksSection
+          onSelectHouseRegister={(houseId) => handleOpenRegister(houseId)}
+          onOpenExplorer={handleOpenExplorer}
+        />
 
         {/* Chapter IV — The Royal Chronicles */}
         <TimelineSection />
@@ -106,8 +137,15 @@ export default function App() {
 
       <Footer onOpenRegister={(houseId) => handleOpenRegister(houseId)} />
 
-      {/* Opt-In Atmospheric Sound Control (Muted by Default) */}
+      {/* Opt-In Atmospheric Sound Control (Muted by Default, Synchronous Gesture Unlock) */}
       <SoundControl heroVideo={heroVideo} heroVisible={heroVisible} />
+
+      {/* Full-Screen Playable 3D Five Kingdoms Portal */}
+      <ExplorerPortalModal
+        isOpen={explorerOpen}
+        onClose={() => setExplorerOpen(false)}
+        onRequestRegisterTrack={(houseId) => handleOpenRegister(houseId)}
+      />
 
       <Suspense fallback={null}>
         {modalOpen && (

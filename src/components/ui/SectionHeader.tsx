@@ -36,45 +36,44 @@ export function SectionHeader({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: headerRef.current,
-          start: 'top 93%',
-          end: 'top 52%',
-          scrub: 0.5,
+          start: 'top 92%',
+          once: true,
         },
       });
 
       tl.fromTo(
         '[data-header-rule]',
         { scaleX: 0 },
-        { scaleX: 1, duration: 0.4, ease: 'none' },
+        { scaleX: 1, duration: 0.55, ease: 'power2.out', clearProps: 'transform' },
         0
       );
 
       tl.fromTo(
         '[data-header-eyebrow]',
-        { opacity: 0, y: 14, letterSpacing: '0.34em' },
-        { opacity: 1, y: 0, letterSpacing: '0.24em', duration: 0.45, ease: 'power2.out' },
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', clearProps: 'transform,opacity' },
         0.04
       );
 
       tl.fromTo(
         '[data-header-word]',
-        { yPercent: 115, rotateZ: 2, opacity: 0 },
+        { yPercent: 105, opacity: 0 },
         {
           yPercent: 0,
-          rotateZ: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.05,
+          duration: 0.65,
+          stagger: 0.04,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
         },
-        0.1
+        0.08
       );
 
       tl.fromTo(
         '[data-header-subtitle]',
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' },
-        0.28
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', clearProps: 'transform,opacity' },
+        0.2
       );
     }, headerRef);
 
@@ -92,19 +91,19 @@ export function SectionHeader({
       <div className="inline-flex items-center gap-3 mb-4">
         <span
           data-header-rule
-          className="h-px w-6 origin-right bg-[#C9A45C]/75 will-change-transform"
+          className="h-px w-6 origin-right bg-white/45 will-change-transform"
           aria-hidden="true"
         />
         <span
           data-header-eyebrow
-          className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#C9A45C] will-change-transform"
+          className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#BDBDBD] will-change-transform"
         >
           {eyebrow}
         </span>
         {align === 'center' && (
           <span
             data-header-rule
-            className="h-px w-6 origin-left bg-[#C9A45C]/75 will-change-transform"
+            className="h-px w-6 origin-left bg-white/45 will-change-transform"
             aria-hidden="true"
           />
         )}
@@ -112,7 +111,7 @@ export function SectionHeader({
 
       <h2
         id={headingId}
-        className="font-display font-semibold uppercase tracking-[0.06em] text-[#F5F2EB] leading-[1.12] text-[clamp(1.75rem,3.4vw,3rem)]"
+        className="font-display font-semibold uppercase tracking-[0.06em] text-[#F5F5F5] leading-[1.12] text-[clamp(1.75rem,3.4vw,3rem)]"
       >
         <SplitRevealText text={title} wordAttr="data-header-word" />
       </h2>
@@ -120,7 +119,7 @@ export function SectionHeader({
       {subtitle && (
         <p
           data-header-subtitle
-          className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#D6C9AC] max-w-2xl will-change-transform"
+          className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#A3A3A3] max-w-2xl will-change-transform"
         >
           {subtitle}
         </p>

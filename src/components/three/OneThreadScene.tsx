@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useReducedMotion } from '../../lib/animations/useReducedMotion';
 
@@ -49,7 +49,7 @@ export function OneThreadScene() {
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x040406, 0.03);
+    scene.fog = new THREE.FogExp2(0x050505, 0.03);
 
     const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
     camera.position.set(0, 0, 11);
@@ -60,27 +60,27 @@ export function OneThreadScene() {
 
     const outerGeo = new THREE.IcosahedronGeometry(2.8, 0);
     const outerMat = new THREE.MeshBasicMaterial({
-      color: 0xc9a45c,
+      color: 0xd4d4d4,
       wireframe: true,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.14,
     });
     const outer = new THREE.Mesh(outerGeo, outerMat);
     world.add(outer);
 
     const midGeo = new THREE.IcosahedronGeometry(1.9, 0);
     const midMat = new THREE.MeshBasicMaterial({
-      color: 0xe3c580,
+      color: 0x8a8a8a,
       wireframe: true,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.2,
     });
     const mid = new THREE.Mesh(midGeo, midMat);
     world.add(mid);
 
     const innerGeo = new THREE.OctahedronGeometry(1.05, 0);
     const innerMat = new THREE.MeshBasicMaterial({
-      color: 0xd8c08a,
+      color: 0xf5f5f5,
       wireframe: true,
       transparent: true,
       opacity: 0.18,
@@ -92,9 +92,9 @@ export function OneThreadScene() {
     const particleCount = 140;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const colGold = new THREE.Color('#E3C580');
-    const colCream = new THREE.Color('#F5F2EB');
-    const colCrimson = new THREE.Color('#C43138');
+    const colCyan = new THREE.Color('#E5E5E5');
+    const colViolet = new THREE.Color('#9E9E9E');
+    const colCrimson = new THREE.Color('#6B6B6B');
     for (let i = 0; i < particleCount; i += 1) {
       const i3 = i * 3;
       const radius = 5.5 + Math.random() * 9;
@@ -104,7 +104,7 @@ export function OneThreadScene() {
       positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.65;
       positions[i3 + 2] = radius * Math.cos(phi) * 0.55;
       const pick = Math.random();
-      const c = pick < 0.62 ? colGold : pick < 0.88 ? colCream : colCrimson;
+      const c = pick < 0.58 ? colCyan : pick < 0.86 ? colViolet : colCrimson;
       colors[i3] = c.r;
       colors[i3 + 1] = c.g;
       colors[i3 + 2] = c.b;

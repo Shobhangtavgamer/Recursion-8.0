@@ -9,6 +9,7 @@ import { STORY_CHAPTERS } from '../../data/event';
 export function ChapterRail() {
   const [activeId, setActiveId] = useState<string>(STORY_CHAPTERS[0].id);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [hiddenAtBottom, setHiddenAtBottom] = useState<boolean>(false);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -16,9 +17,18 @@ export function ChapterRail() {
         document.documentElement.scrollHeight - window.innerHeight;
       if (scrollable <= 0) {
         setScrollProgress(0);
+        setHiddenAtBottom(false);
         return;
       }
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / scrollable)));
+      const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      setScrollProgress(progress);
+
+      // Smoothly hide when user reaches the footer or bottom of the page
+      const footerEl = document.getElementById('site-footer');
+      const footerVisible = footerEl
+        ? footerEl.getBoundingClientRect().top < window.innerHeight * 0.88
+        : false;
+      setHiddenAtBottom(footerVisible || progress >= 0.92);
     };
 
     updateProgress();
@@ -58,16 +68,21 @@ export function ChapterRail() {
   return (
     <nav
       aria-label="Story chapters"
-      className="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3.5"
+      aria-hidden={hiddenAtBottom}
+      className={`hidden 2xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3.5 transition-all duration-400 ease-out ${
+        hiddenAtBottom
+          ? 'opacity-0 translate-x-6 pointer-events-none'
+          : 'opacity-100 translate-x-0'
+      }`}
     >
       {/* Continuous Vertical Thread Track */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[5px] top-2 bottom-2 w-px bg-[#C9A45C]/18"
+        className="pointer-events-none absolute right-[5px] top-2 bottom-2 w-px bg-white/15"
       >
         <div
           style={{ transform: `scaleY(${scrollProgress})` }}
-          className="h-full w-full origin-top bg-gradient-to-b from-[#E3C580] via-[#C9A45C] to-[#762B32] transition-transform duration-150"
+          className="h-full w-full origin-top bg-gradient-to-b from-white via-[#BDBDBD] to-[#525252] transition-transform duration-150"
         />
       </div>
 
@@ -83,8 +98,8 @@ export function ChapterRail() {
             <span
               className={`font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
                 isActive
-                  ? 'opacity-100 translate-x-0 text-[#E3C580]'
-                  : 'opacity-0 translate-x-2 text-[#8C959E] group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0'
+                  ? 'opacity-100 translate-x-0 text-white'
+                  : 'opacity-0 translate-x-2 text-[#8A8A8A] group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0'
               }`}
             >
               {chapter.numeral} · {chapter.label}
@@ -94,8 +109,8 @@ export function ChapterRail() {
               aria-hidden="true"
               className={`relative z-10 flex h-[11px] w-[11px] rotate-45 items-center justify-center border transition-all duration-300 ${
                 isActive
-                  ? 'border-[#E3C580] bg-[#C9A45C] shadow-[0_0_14px_rgba(201,164,92,0.75)] scale-110'
-                  : 'border-[#C9A45C]/45 bg-[#090A0D] group-hover:border-[#E3C580]'
+                  ? 'border-white bg-white shadow-[0_0_12px_rgba(255,255,255,0.55)] scale-110'
+                  : 'border-white/35 bg-[#080808] group-hover:border-white/80'
               }`}
             />
           </a>

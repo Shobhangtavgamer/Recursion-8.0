@@ -31,13 +31,13 @@ export type ButtonProps = ActionButtonProps | LinkButtonProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'btn-sheen bg-gradient-to-b from-[#E5C880] via-[#C9A45C] to-[#9E7D3E] text-[#090A0D] border border-[#E3C580]/65 shadow-[0_10px_28px_rgba(201,164,92,0.24),inset_0_1px_0_rgba(255,248,225,0.48)] hover:brightness-105 hover:shadow-[0_14px_34px_rgba(201,164,92,0.34),inset_0_1px_0_rgba(255,248,225,0.55)]',
+    'btn-sheen bg-gradient-to-b from-[#F5F5F5] to-[#D4D4D4] text-[#050505] border border-white/80 shadow-[0_10px_30px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.8)] hover:brightness-105 hover:shadow-[0_14px_36px_rgba(255,255,255,0.16)]',
   secondary:
-    'bg-[#13151D]/88 text-[#F2ECE1] border border-[#C9A45C]/38 shadow-[inset_0_1px_0_rgba(227,197,128,0.12)] hover:border-[#E3C580]/78 hover:bg-[#1B1E29]',
+    'bg-[#121212]/94 text-[#F5F5F5] border border-white/24 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-white/55 hover:bg-[#1C1C1C]',
   crimson:
-    'btn-sheen bg-gradient-to-b from-[#96333C] to-[#682127] text-[#F2ECE1] border border-[#B63842]/55 shadow-[0_10px_28px_rgba(118,43,50,0.36),inset_0_1px_0_rgba(255,210,210,0.18)] hover:brightness-110',
+    'btn-sheen bg-gradient-to-b from-[#262626] to-[#111111] text-[#F5F5F5] border border-white/35 shadow-[0_10px_28px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-white/65 hover:bg-[#2A2A2A]',
   ghost:
-    'bg-transparent text-[#D6C9AC] border border-transparent hover:text-[#F2ECE1] hover:border-[#C9A45C]/25 hover:bg-[#17191F]/60',
+    'bg-transparent text-[#A3A3A3] border border-transparent hover:text-[#F5F5F5] hover:border-white/22 hover:bg-[#171717]/80',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

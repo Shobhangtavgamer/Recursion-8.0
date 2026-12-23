@@ -49,11 +49,11 @@ export function InstitutionLogoBadge({
 
   return (
     <div
-      className={`relative flex h-[76px] w-[176px] sm:h-[82px] sm:w-[196px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-[#C8A45D]/40 bg-gradient-to-b from-[#F7F2E8] to-[#EDE5D6] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_10px_26px_rgba(0,0,0,0.48)] ${spec.paddingClass} ${className}`.trim()}
+      className={`relative flex h-[76px] w-[176px] sm:h-[82px] sm:w-[196px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-white/25 bg-gradient-to-b from-[#F5F5F5] to-[#E2E2E2] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_26px_rgba(0,0,0,0.65)] ${spec.paddingClass} ${className}`.trim()}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[2px] rounded-[2px] border border-[#C8A45D]/22"
+        className="pointer-events-none absolute inset-[2px] rounded-[2px] border border-black/10"
       />
       <img
         src={spec.src}

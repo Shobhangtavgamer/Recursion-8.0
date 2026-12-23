@@ -72,91 +72,56 @@ export function AboutSection() {
       items.forEach((item, idx) => {
         gsap.fromTo(
           item,
-          {
-            y: 48,
-            x: idx < 5 ? -24 : 0,
-            opacity: 0.08,
-            scale: 0.94,
-            rotateX: 6,
-            transformPerspective: 1200,
-          },
+          { y: 24, opacity: 0 },
           {
             y: 0,
-            x: 0,
             opacity: 1,
-            scale: 1,
-            rotateX: 0,
-            transformPerspective: 1200,
-            ease: 'power2.out',
+            duration: 0.65,
+            delay: Math.min(idx * 0.05, 0.2),
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: item,
               start: 'top 94%',
-              end: 'top 58%',
-              scrub: 0.55,
+              once: true,
             },
           }
         );
       });
 
-      // Live scroll-scrubbed golden ornamental borders
       gsap.fromTo(
         '[data-proclamation-rule]',
         { scaleX: 0 },
         {
           scaleX: 1,
-          ease: 'none',
-          stagger: 0.1,
+          duration: 0.75,
+          ease: 'power2.out',
+          stagger: 0.08,
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: invitationFrameRef.current,
-            start: 'top 90%',
-            end: 'top 52%',
-            scrub: 0.5,
+            start: 'top 92%',
+            once: true,
           },
         }
       );
 
-      // Live scroll-scrubbed 3D parchment unroll on official invitation.webp
+      // Clean parchment reveal on official invitation.webp (never stuck clipped)
       if (invitationFrameRef.current) {
         gsap.fromTo(
           invitationFrameRef.current,
+          { opacity: 0, y: 28, scale: 0.97 },
           {
-            clipPath: 'inset(88% 0% 0% 0%)',
-            opacity: 0.25,
-            y: 56,
-            rotateX: 10,
-            scale: 0.92,
-            transformPerspective: 1300,
-          },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
             opacity: 1,
             y: 0,
-            rotateX: 0,
             scale: 1,
-            transformPerspective: 1300,
-            ease: 'power2.out',
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: invitationFrameRef.current,
               start: 'top 92%',
-              end: 'top 38%',
-              scrub: 0.65,
-            },
-          }
-        );
-      }
-
-      if (invitationImgRef.current) {
-        gsap.fromTo(
-          invitationImgRef.current,
-          { scale: 1.12 },
-          {
-            scale: 1.0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: invitationFrameRef.current,
-              start: 'top 92%',
-              end: 'top 35%',
-              scrub: 0.65,
+              once: true,
             },
           }
         );
@@ -171,7 +136,7 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative z-10 bg-[#040406]/50 py-[var(--section-py)]"
+      className="relative z-10 bg-[#070707]/82 py-[var(--section-py)]"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
@@ -188,9 +153,9 @@ export function AboutSection() {
 
             <p
               data-about-reveal
-              className="mt-5 text-sm sm:text-[15px] leading-[1.8] text-[#BEB6A7]"
+              className="mt-5 text-sm sm:text-[15px] leading-[1.8] text-[#B8B8B8]"
             >
-              Structured around five competing realms of technology, every guild enters with an idea, builds from scratch across 24 unbroken hours, and defends its architecture live before judges and mentors.
+              Structured around five competing Kingdoms of technology, every guild enters with an idea, builds from scratch across 24 unbroken hours, and defends its architecture live before judges and mentors.
             </p>
 
             {/* Three Core Pillars */}
@@ -201,16 +166,16 @@ export function AboutSection() {
                   <li
                     key={pillar.title}
                     data-about-reveal
-                    className="flex items-start gap-4 border-l border-[#C8A45D]/25 pl-4"
+                    className="flex items-start gap-4 border-l border-white/20 pl-4"
                   >
-                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#C8A45D]/30 bg-[#14161E] text-[#C8A45D]">
+                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-white/20 bg-[#141414] text-[#E5E5E5]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-display text-sm sm:text-[15px] font-semibold uppercase tracking-[0.08em] text-[#F2ECE1]">
+                      <h3 className="font-display text-sm sm:text-[15px] font-semibold uppercase tracking-[0.08em] text-[#F5F5F5]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#BEB6A7]">
+                      <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#A3A3A3]">
                         {pillar.description}
                       </p>
                     </div>
@@ -223,47 +188,47 @@ export function AboutSection() {
           {/* Right Column: Official Event Invitation (Uncropped Native 760x1088 Ratio) */}
           <div className="lg:col-span-6 flex flex-col items-center">
             <div className="w-full max-w-[440px]">
-              {/* Top Animated Golden Ornamental Rule */}
+              {/* Top Animated Silver Ornamental Rule */}
               <div className="mb-3 flex items-center gap-3">
                 <span
                   data-proclamation-rule
                   aria-hidden="true"
-                  className="h-px flex-1 origin-right bg-gradient-to-l from-[#C8A45D]/70 to-transparent"
+                  className="h-px flex-1 origin-right bg-gradient-to-l from-white/50 to-transparent"
                 />
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8A45D]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4D4D4]">
                   Official Invitation Scroll
                 </span>
                 <span
                   data-proclamation-rule
                   aria-hidden="true"
-                  className="h-px flex-1 origin-left bg-gradient-to-r from-[#C8A45D]/70 to-transparent"
+                  className="h-px flex-1 origin-left bg-gradient-to-r from-white/50 to-transparent"
                 />
               </div>
 
-              {/* Parchment Reveal Frame */}
+              {/* Invitation Reveal Frame */}
               <div
                 ref={invitationFrameRef}
-                className="relative rounded-[4px] border border-[#C8A45D]/36 bg-[#0B0B0D] p-2.5 sm:p-3 shadow-[0_30px_75px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(227,197,128,0.18)]"
+                className="relative rounded-[4px] border border-white/24 bg-[#0A0A0A] p-2.5 sm:p-3 shadow-[0_30px_75px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.12)]"
               >
                 {/* Forged Corner Brackets */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-px -left-px h-5 w-5 border-t-2 border-l-2 border-[#E3C580]"
+                  className="pointer-events-none absolute -top-px -left-px h-5 w-5 border-t-2 border-l-2 border-white/70"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-px -right-px h-5 w-5 border-t-2 border-r-2 border-[#E3C580]"
+                  className="pointer-events-none absolute -top-px -right-px h-5 w-5 border-t-2 border-r-2 border-white/70"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-px -left-px h-5 w-5 border-b-2 border-l-2 border-[#E3C580]"
+                  className="pointer-events-none absolute -bottom-px -left-px h-5 w-5 border-b-2 border-l-2 border-white/45"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-[#E3C580]"
+                  className="pointer-events-none absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-white/45"
                 />
 
-                <figure className="relative overflow-hidden rounded-[2px] bg-[#08080A] aspect-[760/1088]">
+                <figure className="relative overflow-hidden rounded-[2px] bg-[#050505] aspect-[760/1088]">
                   <img
                     ref={invitationImgRef}
                     src={officialInvitationImg}
@@ -275,12 +240,12 @@ export function AboutSection() {
                 </figure>
               </div>
 
-              {/* Bottom Animated Golden Ornamental Rule */}
+              {/* Bottom Animated Ornamental Rule */}
               <div className="mt-3 flex items-center justify-center">
                 <span
                   data-proclamation-rule
                   aria-hidden="true"
-                  className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#C8A45D]/50 to-transparent"
+                  className="h-px w-full origin-center bg-gradient-to-r from-transparent via-white/35 to-transparent"
                 />
               </div>
             </div>
@@ -293,15 +258,15 @@ export function AboutSection() {
             <div
               key={stat.label}
               data-about-reveal
-              className="stone-panel rounded-[4px] p-5 sm:p-6 transition-colors duration-300 hover:border-[#C8A45D]/40"
+              className="stone-panel rounded-[4px] p-5 sm:p-6 transition-colors duration-300 hover:border-white/30"
             >
-              <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.04em] text-gold-gradient tabular-nums">
+              <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.04em] text-cyan-gradient tabular-nums">
                 {stat.value}
               </div>
-              <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2ECE1]">
+              <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F5F5F5]">
                 {stat.label}
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#857F75]">
+              <p className="mt-2 text-xs leading-relaxed text-[#8A8A8A]">
                 {stat.caption}
               </p>
             </div>

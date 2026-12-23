@@ -7,12 +7,12 @@ interface HouseSigilProps {
 }
 
 /**
- * 100% original geometric heraldic House emblems crafted for Recursion 8.0.
+ * 100% original angular geometric heraldic Kingdom sigils for Recursion 8.0 (Zero circles).
  */
 export function HouseSigil({ id, size = 44, className = '' }: HouseSigilProps) {
   switch (id) {
-    case 'aethelgard':
-      // The Silver Owl — AI & Autonomous Systems
+    case 'agentic-ai':
+      // Kingdom 01 — The Realm of Intelligence (Angular Astrolabe Owl)
       return (
         <svg
           width={size}
@@ -25,7 +25,7 @@ export function HouseSigil({ id, size = 44, className = '' }: HouseSigilProps) {
           <polygon
             points="32,4 56,18 56,46 32,60 8,46 8,18"
             stroke="currentColor"
-            strokeOpacity="0.4"
+            strokeOpacity="0.45"
             strokeWidth="1.3"
           />
           <path
@@ -34,15 +34,15 @@ export function HouseSigil({ id, size = 44, className = '' }: HouseSigilProps) {
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
-          <circle cx="26.5" cy="29.5" r="2.6" stroke="currentColor" strokeWidth="1.4" />
-          <circle cx="37.5" cy="29.5" r="2.6" stroke="currentColor" strokeWidth="1.4" />
+          <polygon points="26.5,27 29.5,29.5 26.5,32 23.5,29.5" stroke="currentColor" strokeWidth="1.3" />
+          <polygon points="37.5,27 40.5,29.5 37.5,32 34.5,29.5" stroke="currentColor" strokeWidth="1.3" />
           <path d="M32 32.5L34.5 36L32 39.5L29.5 36L32 32.5Z" fill="currentColor" />
           <path d="M24 41H40M28 45H36" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.2" />
         </svg>
       );
 
-    case 'vaelor':
-      // The Obsidian Serpent — Security, Cryptography & Web3
+    case 'smart-mumbai':
+      // Kingdom 02 — The Green Metropolis (Cable-Stayed Sea-Link & Verdant Spire)
       return (
         <svg
           width={size}
@@ -52,37 +52,31 @@ export function HouseSigil({ id, size = 44, className = '' }: HouseSigilProps) {
           aria-hidden="true"
           className={className}
         >
-          <circle
-            cx="32"
-            cy="32"
-            r="25"
+          <polygon
+            points="32,5 55,18 55,46 32,59 9,46 9,18"
             stroke="currentColor"
-            strokeOpacity="0.35"
+            strokeOpacity="0.38"
             strokeWidth="1.3"
           />
           <path
-            d="M32 13C42.5 13 49 20 49 29C49 38.5 41.5 45 32 45C24.5 45 19.5 40.5 19.5 34C19.5 28.5 24 24.5 29.5 24.5C34.5 24.5 38 27.8 38 32C38 35.5 35.4 38 32 38"
+            d="M32 11L37 42H27L32 11Z"
             stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-          <path
-            d="M32 13L26 16.5L32 19.5L35 16L32 13Z"
-            fill="currentColor"
-          />
-          <path
-            d="M32 45V54M26 50L32 54L38 50"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
+            strokeWidth="1.6"
             strokeLinejoin="round"
           />
-          <circle cx="32" cy="32" r="2.2" fill="currentColor" />
+          <path
+            d="M32 15L14 42M32 21L18 42M32 15L50 42M32 21L46 42"
+            stroke="currentColor"
+            strokeOpacity="0.7"
+            strokeWidth="1.2"
+          />
+          <path d="M12 42H52" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
+          <path d="M18 47L25 45L32 48L39 45L46 47" stroke="currentColor" strokeOpacity="0.75" strokeWidth="1.3" />
         </svg>
       );
 
-    case 'ironspire':
-      // The Forged Anvil — Systems, Cloud & DevTools
+    case 'fintech':
+      // Kingdom 03 — The Citadel of Value (Angular Vault Monolith & Ledger Axis)
       return (
         <svg
           width={size}
@@ -95,34 +89,61 @@ export function HouseSigil({ id, size = 44, className = '' }: HouseSigilProps) {
           <path
             d="M32 6L54 16V34C54 45.5 44.8 54 32 58C19.2 54 10 45.5 10 34V16L32 6Z"
             stroke="currentColor"
-            strokeOpacity="0.38"
+            strokeOpacity="0.42"
             strokeWidth="1.3"
           />
           <path
-            d="M32 14V31M25 22L32 14L39 22"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M17 31H47L43 37H23L17 31Z"
+            d="M32 13L46 25L32 51L18 25L32 13Z"
             stroke="currentColor"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
           <path
-            d="M26 37L23 47H41L38 37"
+            d="M32 20L39 27L32 38L25 27L32 20Z"
+            fill="currentColor"
+            fillOpacity="0.22"
             stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
+            strokeWidth="1.3"
           />
-          <path d="M19 47H45" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M32 13V51M18 25H46" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.2" />
         </svg>
       );
 
-    case 'solarix':
-      // The Gilded Phoenix — FinTech & Digital Commerce
+    case 'healthtech':
+      // Kingdom 04 — The Sanctuary of Life (Crystalline Alpine Pulse & Diamond Cross)
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 64 64"
+          fill="none"
+          aria-hidden="true"
+          className={className}
+        >
+          <polygon
+            points="32,6 56,32 32,58 8,32"
+            stroke="currentColor"
+            strokeOpacity="0.4"
+            strokeWidth="1.3"
+          />
+          <path
+            d="M28 17H36V28H47V36H36V47H28V36H17V28H28V17Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="miter"
+          />
+          <path
+            d="M21 32H27L30 26L34 38L37 32H43"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+          />
+        </svg>
+      );
+
+    case 'open-innovation':
+      // Kingdom 05 — The Frontier of Ideas (Suspended Horizon Spire & Shards)
       return (
         <svg
           width={size}
@@ -133,70 +154,26 @@ export function HouseSigil({ id, size = 44, className = '' }: HouseSigilProps) {
           className={className}
         >
           <path
-            d="M32 8L37 16L32 23L27 16L32 8Z"
+            d="M32 8L38 17L32 24L26 17L32 8Z"
             stroke="currentColor"
             strokeWidth="1.5"
             fill="currentColor"
-            fillOpacity="0.2"
+            fillOpacity="0.22"
           />
           <path
-            d="M32 23L53 16L45 30L51 35L32 45L13 35L19 30L11 16L32 23Z"
+            d="M32 24L53 17L45 31L51 36L32 46L13 36L19 31L11 17L32 24Z"
             stroke="currentColor"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
           <path
-            d="M23 39L32 56L41 39"
+            d="M23 40L32 56L41 40"
             stroke="currentColor"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
           <path
-            d="M32 23V56"
-            stroke="currentColor"
-            strokeOpacity="0.6"
-            strokeWidth="1.2"
-          />
-        </svg>
-      );
-
-    case 'verdant':
-      // The Crowned Stag — Climate, Health & Civic Tech
-      return (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 64 64"
-          fill="none"
-          aria-hidden="true"
-          className={className}
-        >
-          <path
-            d="M26 28L18 20L14 11M18 20L12 20M22 24L21 15"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M38 28L46 20L50 11M46 20L52 20M42 24L43 15"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M24 28H40L43 37L32 54L21 37L24 28Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M32 10L34.5 16L32 20L29.5 16L32 10Z"
-            fill="currentColor"
-          />
-          <path
-            d="M26 36L32 40L38 36"
+            d="M32 24V56"
             stroke="currentColor"
             strokeOpacity="0.65"
             strokeWidth="1.2"

@@ -39,33 +39,25 @@ export function TimelineSection() {
         );
       }
 
-      // Live scroll-scrubbed 3D lateral & depth choreography for every phase card
+      // Clean one-shot entrance for every phase card (zero horizontal overflow on mobile)
       const cards = sectionRef.current?.querySelectorAll<HTMLElement>('[data-timeline-card]');
-      cards?.forEach((card, idx) => {
-        const fromRight = idx % 2 === 1;
+      cards?.forEach((card) => {
         gsap.fromTo(
           card,
           {
-            y: 52,
-            x: fromRight ? 44 : -44,
-            opacity: 0.1,
-            scale: 0.91,
-            rotateX: 7,
-            transformPerspective: 1200,
+            y: 26,
+            opacity: 0,
           },
           {
             y: 0,
-            x: 0,
             opacity: 1,
-            scale: 1,
-            rotateX: 0,
-            transformPerspective: 1200,
-            ease: 'power2.out',
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: card,
-              start: 'top 94%',
-              end: 'top 56%',
-              scrub: 0.55,
+              start: 'top 92%',
+              once: true,
             },
           }
         );
@@ -80,7 +72,7 @@ export function TimelineSection() {
       id="timeline"
       ref={sectionRef}
       aria-labelledby="timeline-heading"
-      className="relative z-10 bg-[#040406]/48 py-[var(--section-py)]"
+      className="relative z-10 bg-[#080808]/84 py-[var(--section-py)]"
     >
       <Container>
         <div data-timeline-header>
@@ -98,14 +90,14 @@ export function TimelineSection() {
           {/* Background Rail (left on mobile, center on lg+) */}
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[19px] lg:left-1/2 lg:-translate-x-1/2 w-[2px] bg-[#C8A45D]/14"
+            className="absolute top-0 bottom-0 left-[19px] lg:left-1/2 lg:-translate-x-1/2 w-[2px] bg-white/14"
           />
 
-          {/* Scroll-Scrubbed Animated Gold Spine */}
+          {/* Scroll-Scrubbed Animated Silver-Platinum Spine */}
           <div
             ref={progressSpineRef}
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[19px] lg:left-1/2 lg:-translate-x-1/2 w-[2px] origin-top bg-gradient-to-b from-[#E3C580] via-[#C8A45D] to-[#8F1D24] shadow-[0_0_16px_rgba(200,164,93,0.45)] will-change-transform"
+            className="absolute top-0 bottom-0 left-[19px] lg:left-1/2 lg:-translate-x-1/2 w-[2px] origin-top bg-gradient-to-b from-white via-[#BDBDBD] to-[#525252] shadow-[0_0_16px_rgba(255,255,255,0.25)] will-change-transform"
           />
 
           <ol className="relative space-y-8 sm:space-y-10 lg:space-y-12">
@@ -125,15 +117,15 @@ export function TimelineSection() {
                     aria-hidden="true"
                     className={`absolute left-[11px] lg:left-1/2 top-7 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-10 flex h-[18px] w-[18px] rotate-45 items-center justify-center border transition-colors ${
                       isHighlight
-                        ? 'border-[#C43138] bg-[#8F1D24] shadow-[0_0_18px_rgba(196,49,56,0.6)]'
+                        ? 'border-white bg-[#262626] shadow-[0_0_16px_rgba(255,255,255,0.3)]'
                         : isFinale
-                          ? 'border-[#E3C580] bg-[#C8A45D] shadow-[0_0_20px_rgba(227,197,128,0.65)]'
-                          : 'border-[#C8A45D] bg-[#070709]'
+                          ? 'border-white bg-white shadow-[0_0_18px_rgba(255,255,255,0.45)]'
+                          : 'border-white/60 bg-[#050505]'
                     }`}
                   >
                     <span
                       className={`h-1.5 w-1.5 ${
-                        isHighlight || isFinale ? 'bg-[#F2ECE1]' : 'bg-[#C8A45D]'
+                        isFinale ? 'bg-[#050505]' : 'bg-white'
                       }`}
                     />
                   </div>
@@ -147,47 +139,45 @@ export function TimelineSection() {
                     }`}
                   >
                     <article
-                      className={`stone-panel relative rounded-[4px] p-5 sm:p-6 lg:p-7 transition-all duration-300 hover:border-[#C8A45D]/45 ${
+                      className={`stone-panel relative rounded-[4px] p-5 sm:p-6 lg:p-7 transition-all duration-300 hover:border-white/32 ${
                         isHighlight
-                          ? 'border-[#8F1D24]/60 shadow-[inset_0_1px_0_rgba(196,49,56,0.22),0_20px_48px_rgba(0,0,0,0.6)]'
+                          ? 'border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_48px_rgba(0,0,0,0.78)]'
                           : isFinale
-                            ? 'border-[#E3C580]/45 shadow-[inset_0_1px_0_rgba(227,197,128,0.22),0_20px_48px_rgba(0,0,0,0.6)]'
+                            ? 'border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_20px_48px_rgba(0,0,0,0.78)]'
                             : ''
                       }`}
                     >
                       {/* Top Meta Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C8A45D]/14 pb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-3">
                         <div className="inline-flex items-center gap-2.5">
                           <span
                             className={`inline-flex h-6 min-w-6 items-center justify-center rounded-[2px] px-1.5 font-display text-xs font-semibold ${
-                              isHighlight
-                                ? 'bg-[#8F1D24]/35 text-[#F2ECE1] border border-[#C43138]/50'
-                                : isFinale
-                                  ? 'bg-[#C8A45D]/20 text-[#E3C580] border border-[#E3C580]/50'
-                                  : 'bg-[#161820] text-[#C8A45D] border border-[#C8A45D]/25'
+                              isHighlight || isFinale
+                                ? 'bg-white/14 text-white border border-white/35'
+                                : 'bg-[#141414] text-[#E5E5E5] border border-white/18'
                             }`}
                           >
                             {phase.numeral}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E3C580]">
-                            <Calendar className="h-3 w-3 text-[#C8A45D]" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D4]">
+                            <Calendar className="h-3 w-3 text-[#A3A3A3]" aria-hidden="true" />
                             {phase.dayLabel}
                           </span>
                         </div>
 
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#857F75]">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#8A8A8A]">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           {phase.timeWindow}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.05em] text-[#F2ECE1]">
+                      <h3 className="mt-4 font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.05em] text-[#F5F5F5]">
                         {phase.title}
                       </h3>
-                      <p className="mt-1 font-editorial italic text-base text-[#C8A45D]">
+                      <p className="mt-1 font-editorial italic text-base text-[#D4D4D4]">
                         {phase.subtitle}
                       </p>
-                      <p className="mt-3 text-xs sm:text-sm leading-[1.7] text-[#BEB6A7]">
+                      <p className="mt-3 text-xs sm:text-sm leading-[1.7] text-[#A3A3A3]">
                         {phase.description}
                       </p>
                     </article>
@@ -198,7 +188,7 @@ export function TimelineSection() {
           </ol>
         </div>
 
-        <OrnamentDivider className="mt-16 sm:mt-20" accent="crimson" />
+        <OrnamentDivider className="mt-16 sm:mt-20" />
       </Container>
     </section>
   );

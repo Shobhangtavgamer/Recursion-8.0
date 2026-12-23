@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Recursion 8.0 — The Five Kingdoms | Playable 3D Explorer</title>
+    <meta
+      name="description"
+      content="Explore the Five Kingdoms of Recursion 8.0 in real-time 3D. Traverse five connected realms of technology for the 24-hour hackathon on 5–6 March presented by RGIT CodeCell & CESS."
+    />
+    <meta name="theme-color" content="#040914" />
+
+    <!-- Inline Midnight-Navy, Ice-Cyan & Violet Angular Crest Favicon (Zero Gold, Zero Circles) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='4' fill='%23040914'/%3E%3Crect x='2' y='2' width='60' height='60' rx='3' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M32 8L50 18V34.5C50 45.2 42.3 52.8 32 56C21.7 52.8 14 45.2 14 34.5V18L32 8Z' fill='%230A1428' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpath d='M32 15L43 21.5V33.5C43 40.5 38.2 45.7 32 48C25.8 45.7 21 40.5 21 33.5V21.5L32 15Z' stroke='%238B5CF6' stroke-opacity='0.65' stroke-width='1.2'/%3E%3Cpath d='M24 26L32 19.5L40 26L32 32.5L24 26Z' fill='%231E1B4B' stroke='%2322D3EE' stroke-width='1.4'/%3E%3Cpath d='M29 26L32 23.5L35 26L32 28.5L29 26Z' fill='%2338BDF8'/%3E%3Cpath d='M32 32.5V44M27 38.2H37' stroke='%2338BDF8' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E"
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Native ES Module Import Map for Three.js 0.170.0 (Zero Bundler Required) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-midnight: #040914;
+        --bg-navy: #060e20;
+        --bg-navy-elevated: #0a1630;
+        --bg-indigo: #121f3d;
+        --text-icy: #e6f1ff;
+        --text-mist: #9bb4d4;
+        --text-muted: #6e89ad;
+        --accent-cyan: #38bdf8;
+        --accent-ice: #22d3ee;
+        --accent-electric: #3b82f6;
+        --accent-violet: #8b5cf6;
+        --accent-emerald: #10b981;
+        --accent-crimson: #e11d48;
+        --kingdom-primary: #38bdf8;
+        --kingdom-secondary: #8b5cf6;
+        --font-display: "Cinzel", Georgia, serif;
+        --font-editorial: "Cormorant Garamond", Georgia, serif;
+        --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--bg-midnight);
+        color: var(--text-icy);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      button,
+      a {
+        font-family: inherit;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 2px;
+      }
+
+      /* Full-Viewport 3D Stage */
+      #explorer-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, #040914 0%, #09152b 60%, #040914 100%);
+        touch-action: none;
+      }
+
+      #explorer-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Architectural Dark-Navy Glass Surface (Strictly Rectangular / Chamfered — Zero Circles) */
+      .navy-glass {
+        background: linear-gradient(180deg, rgba(10, 22, 48, 0.86) 0%, rgba(6, 14, 32, 0.93) 100%);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(56, 189, 248, 0.24);
+        border-radius: 3px;
+        box-shadow:
+          inset 0 1px 0 rgba(230, 241, 255, 0.08),
+          0 16px 44px rgba(2, 6, 18, 0.78);
+      }
+
+      .diamond-pip {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        transform: rotate(45deg);
+        background: rgba(110, 137, 173, 0.35);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        transition: background-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 240ms var(--ease-out);
+      }
+
+      .diamond-pip.collected {
+        background: var(--pip-color, #38bdf8);
+        border-color: #e6f1ff;
+        box-shadow: 0 0 10px var(--pip-color, #38bdf8);
+      }
+
+      /* ==========================================================================
+         CINEMATIC STORM INTRODUCTION OVERLAY
+         ========================================================================== */
+      #intro-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        background-color: var(--bg-midnight);
+        transition: opacity 720ms var(--ease-out), visibility 720ms var(--ease-out);
+      }
+
+      #intro-overlay.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .intro-media-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .intro-poster {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 38%;
+        opacity: 0.62;
+        filter: saturate(0.85) hue-rotate(195deg) brightness(0.72) contrast(1.14);
+        transform: scale(1.04);
+      }
+
+      #intro-castle-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0;
+        filter: contrast(1.1) saturate(0.88) brightness(0.78);
+        transition: opacity 900ms var(--ease-out);
+      }
+
+      #intro-castle-video.is-ready {
+        opacity: 0.76;
+      }
+
+      /* Linear Storm Cloud & Midnight Atmospheric Layers (Zero Circular Blobs) */
+      .intro-storm-wash {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(4, 9, 20, 0.86) 0%, rgba(10, 22, 48, 0.42) 45%, rgba(4, 9, 20, 0.94) 100%),
+          linear-gradient(90deg, rgba(4, 9, 20, 0.88) 0%, rgba(18, 31, 61, 0.34) 52%, rgba(4, 9, 20, 0.84) 100%);
+      }
+
+      .intro-storm-clouds {
+        position: absolute;
+        inset: -8% -12%;
+        background:
+          linear-gradient(112deg, transparent 15%, rgba(56, 189, 248, 0.08) 38%, rgba(139, 92, 246, 0.09) 56%, transparent 78%),
+          linear-gradient(248deg, transparent 20%, rgba(18, 31, 61, 0.48) 48%, rgba(6, 14, 32, 0.65) 70%, transparent 90%);
+        animation: storm-sweep 18s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      .intro-lightning-layer {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(165deg, rgba(230, 241, 255, 0.22) 0%, rgba(56, 189, 248, 0.12) 38%, transparent 72%);
+        opacity: 0;
+        animation: storm-lightning 9.5s infinite;
+        pointer-events: none;
+      }
+
+      @keyframes storm-sweep {
+        0% {
+          transform: translate3d(-3%, -1%, 0) scale(1.02);
+        }
+        100% {
+          transform: translate3d(3%, 1.5%, 0) scale(1.07);
+        }
+      }
+
+      @keyframes storm-lightning {
+        0%, 86%, 90%, 94%, 100% {
+          opacity: 0;
+        }
+        87.5% {
+          opacity: 0.55;
+        }
+        88.5% {
+          opacity: 0.12;
+        }
+        91.5% {
+          opacity: 0.82;
+        }
+      }
+
+      .intro-topbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 28px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        background: linear-gradient(180deg, rgba(4, 9, 20, 0.82) 0%, transparent 100%);
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+      }
+
+      .brand-title span {
+        color: var(--accent-cyan);
+      }
+
+      .brand-sub {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-mist);
+      }
+
+      .intro-center {
+        position: relative;
+        z-index: 2;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px 28px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .intro-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border: 1px solid rgba(56, 189, 248, 0.34);
+        border-radius: 2px;
+        background: rgba(10, 22, 48, 0.78);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+      }
+
+      .intro-headline {
+        margin-top: 20px;
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6.6vw, 5.4rem);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+        text-shadow: 0 18px 48px rgba(2, 6, 18, 0.92);
+      }
+
+      .intro-headline .cyan-gradient {
+        background: linear-gradient(135deg, #e6f1ff 0%, #38bdf8 46%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .intro-frontier {
+        margin-top: 14px;
+        font-family: var(--font-display);
+        font-size: clamp(1rem, 2.2vw, 1.48rem);
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #bae6fd;
+      }
+
+      .intro-divider {
+        margin-top: 18px;
+        width: min(420px, 78vw);
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.75) 50%, transparent 100%);
+      }
+
+      .intro-copy {
+        margin-top: 18px;
+        max-width: 620px;
+        font-size: 14px;
+        line-height: 1.72;
+        color: var(--text-mist);
+      }
+
+      .intro-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .btn-primary-cyan {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: 3px;
+        border: 1px solid rgba(125, 211, 252, 0.75);
+        background: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #6d28d9 100%);
+        color: #f0f7ff;
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow:
+          0 12px 34px rgba(37, 99, 235, 0.42),
+          inset 0 1px 0 rgba(230, 241, 255, 0.35);
+        transition: transform 200ms var(--ease-out), filter 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+      }
+
+      .btn-primary-cyan:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+        box-shadow:
+          0 16px 42px rgba(56, 189, 248, 0.48),
+          inset 0 1px 0 rgba(230, 241, 255, 0.5);
+      }
+
+      .btn-ghost-navy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 20px;
+        border-radius: 3px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        background: rgba(10, 22, 48, 0.82);
+        color: var(--text-icy);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+      }
+
+      .btn-ghost-navy:hover {
+        border-color: rgba(56, 189, 248, 0.78);
+        background: rgba(18, 31, 61, 0.92);
+        color: #ffffff;
+      }
+
+      .intro-Kingdom-strip {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px 18px;
+        padding: 16px 24px 22px;
+        border-top: 1px solid rgba(56, 189, 248, 0.15);
+        background: linear-gradient(0deg, rgba(4, 9, 20, 0.9) 0%, transparent 100%);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-mist);
+      }
+
+      .kingdom-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .kingdom-chip-diamond {
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+      }
+
+      /* ==========================================================================
+         MINIMAL DARK-NAVY GLASS HUD
+         ========================================================================== */
+      #hud-root {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 14px 16px;
+      }
+
+      .hud-interactive {
+        pointer-events: auto;
+      }
+
+      .hud-top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .hud-left-cluster,
+      .hud-right-cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .hud-brand-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+      }
+
+      .hud-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+        cursor: pointer;
+        transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+      }
+
+      .hud-btn:hover {
+        border-color: rgba(56, 189, 248, 0.72);
+        background: rgba(18, 31, 61, 0.94);
+      }
+
+      .hud-btn.is-active {
+        border-color: rgba(34, 211, 238, 0.85);
+        color: #22d3ee;
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+      }
+
+      .hud-keycap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1px 5px;
+        border-radius: 2px;
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        background: rgba(4, 9, 20, 0.75);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--accent-cyan);
+      }
+
+      /* Territory Badge */
+      #hud-territory-badge {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 16px;
+        border-top: 2px solid var(--territory-accent, #38bdf8);
+        text-align: center;
+        min-width: 230px;
+        transition: border-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+      }
+
+      .territory-kicker {
+        font-family: var(--font-mono);
+        font-size: 9px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--territory-accent, #38bdf8);
+      }
+
+      .territory-name {
+        margin-top: 2px;
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+      }
+
+      /* Relics Counter */
+      .hud-relics-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .relic-pips {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* Sound Bars */
+      .sound-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 12px;
+      }
+
+      .sound-bars span {
+        width: 2px;
+        background: var(--accent-ice);
+        animation: eq-wave 1s ease-in-out infinite;
+      }
+
+      .sound-bars span:nth-child(1) { height: 7px; animation-delay: 0ms; }
+      .sound-bars span:nth-child(2) { height: 12px; animation-delay: 180ms; }
+      .sound-bars span:nth-child(3) { height: 9px; animation-delay: 360ms; }
+
+      .sound-bars.is-muted span {
+        animation: none;
+        height: 3px;
+        background: var(--text-muted);
+      }
+
+      @keyframes eq-wave {
+        0%, 100% { transform: scaleY(0.4); }
+        50% { transform: scaleY(1); }
+      }
+
+      /* Discovery Toast */
+      #hud-discovery-toast {
+        position: fixed;
+        top: 82px;
+        left: 50%;
+        transform: translate3d(-50%, -16px, 0);
+        z-index: 26;
+        padding: 12px 20px;
+        border-left: 3px solid var(--toast-accent, #22d3ee);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), visibility 320ms;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      #hud-discovery-toast.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      .toast-kicker {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--toast-accent, #22d3ee);
+      }
+
+      .toast-title {
+        margin-top: 3px;
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+      }
+
+      /* Bottom Row */
+      .hud-bottom-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      /* Proximity Gateway Prompt */
+      #hud-gate-prompt {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate3d(-50%, 16px, 0);
+        z-index: 24;
+        width: min(500px, calc(100vw - 32px));
+        padding: 16px 20px;
+        border-top: 2px solid var(--gate-accent, #38bdf8);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 260ms;
+      }
+
+      #hud-gate-prompt.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      .gate-prompt-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .gate-kicker {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gate-accent, #38bdf8);
+      }
+
+      .gate-title {
+        margin-top: 4px;
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+      }
+
+      .gate-track {
+        margin-top: 2px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-mist);
+      }
+
+      .gate-actions {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(56, 189, 248, 0.16);
+      }
+
+      .gate-hint {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+      }
+
+      .btn-gate-explore {
+        padding: 8px 14px;
+        border-radius: 2px;
+        border: 1px solid var(--gate-accent, #38bdf8);
+        background: rgba(18, 31, 61, 0.92);
+        color: var(--text-icy);
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 180ms var(--ease-out), filter 180ms var(--ease-out);
+      }
+
+      .btn-gate-explore:hover {
+        background: var(--gate-accent, #38bdf8);
+        color: #040914;
+      }
+
+      /* Compact Controls Legend */
+      #hud-controls-legend {
+        padding: 10px 13px;
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 5px 14px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-mist);
+      }
+
+      .legend-item strong {
+        color: var(--accent-cyan);
+        font-weight: 600;
+      }
+
+      /* Mobile Touch Controls (Strictly Chamfered Rectangular / Diamond — Zero Circles) */
+      #hud-touch-controls {
+        display: none;
+        width: 100%;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      #touch-pad {
+        position: relative;
+        width: 116px;
+        height: 116px;
+        border-radius: 4px;
+        border: 1px solid rgba(56, 189, 248, 0.36);
+        background: rgba(6, 14, 32, 0.78);
+        backdrop-filter: blur(10px);
+        touch-action: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #touch-pad::before,
+      #touch-pad::after {
+        content: "";
+        position: absolute;
+        background: rgba(56, 189, 248, 0.15);
+        pointer-events: none;
+      }
+
+      #touch-pad::before {
+        width: 1px;
+        top: 12px;
+        bottom: 12px;
+      }
+
+      #touch-pad::after {
+        height: 1px;
+        left: 12px;
+        right: 12px;
+      }
+
+      #touch-puck {
+        width: 28px;
+        height: 28px;
+        transform: rotate(45deg);
+        border: 1.5px solid var(--accent-cyan);
+        background: rgba(37, 99, 235, 0.55);
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+        pointer-events: none;
+      }
+
+      .touch-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+
+      .touch-action-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-touch {
+        min-width: 78px;
+        padding: 11px 13px;
+        border-radius: 3px;
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        background: rgba(10, 22, 48, 0.88);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+        touch-action: manipulation;
+      }
+
+      .btn-touch.is-active {
+        border-color: var(--accent-ice);
+        background: rgba(37, 99, 235, 0.55);
+        color: #ffffff;
+      }
+
+      /* ==========================================================================
+         MODALS: ARCHITECTURAL KINGDOM DOSSIER & QUICK-TRAVEL REALMS MENU
+         ========================================================================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        background: rgba(4, 9, 20, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 240ms var(--ease-out), visibility 240ms;
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .dossier-panel {
+        position: relative;
+        width: min(860px, 100%);
+        max-height: calc(100vh - 36px);
+        overflow-y: auto;
+        border-radius: 4px;
+        border: 1px solid var(--kingdom-primary, #38bdf8);
+        background: linear-gradient(180deg, #0a1630 0%, #060e20 100%);
+        box-shadow:
+          0 30px 90px rgba(2, 6, 18, 0.94),
+          0 0 42px rgba(56, 189, 248, 0.15);
+        user-select: text;
+      }
+
+      .dossier-top-bar {
+        height: 3px;
+        width: 100%;
+        background: linear-gradient(90deg, var(--kingdom-primary, #38bdf8) 0%, var(--kingdom-secondary, #8b5cf6) 100%);
+      }
+
+      .dossier-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 26px 18px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      }
+
+      .dossier-code {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--kingdom-primary, #38bdf8);
+      }
+
+      .dossier-title {
+        margin-top: 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+      }
+
+      .dossier-track-badge {
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 11px;
+        border-radius: 2px;
+        border: 1px solid var(--kingdom-primary, #38bdf8);
+        background: rgba(4, 9, 20, 0.72);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+      }
+
+      .btn-close-square {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        border-radius: 3px;
+        border: 1px solid rgba(56, 189, 248, 0.32);
+        background: rgba(4, 9, 20, 0.75);
+        color: var(--text-mist);
+        font-family: var(--font-mono);
+        font-size: 15px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-close-square:hover {
+        border-color: var(--accent-cyan);
+        color: #ffffff;
+      }
+
+      .dossier-body {
+        padding: 22px 26px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      @media (min-width: 768px) {
+        .dossier-body {
+          grid-template-columns: 1.05fr 1.15fr;
+        }
+      }
+
+      .dossier-motto {
+        font-family: var(--font-editorial);
+        font-style: italic;
+        font-size: 22px;
+        line-height: 1.35;
+        color: #bae6fd;
+        border-left: 2px solid var(--kingdom-primary, #38bdf8);
+        padding-left: 14px;
+      }
+
+      .dossier-desc {
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--text-mist);
+      }
+
+      .dossier-relic-box {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 3px;
+        border: 1px solid rgba(56, 189, 248, 0.22);
+        background: rgba(4, 9, 20, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .section-kicker {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--kingdom-primary, #38bdf8);
+      }
+
+      .themes-list {
+        margin-top: 11px;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .themes-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text-icy);
+      }
+
+      .themes-list li::before {
+        content: "";
+        margin-top: 6px;
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        transform: rotate(45deg);
+        background: var(--kingdom-primary, #38bdf8);
+      }
+
+      .stack-tags {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .stack-tag {
+        padding: 5px 10px;
+        border-radius: 2px;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        background: rgba(4, 9, 20, 0.78);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-mist);
+      }
+
+      .dossier-facts-bar {
+        margin: 0 26px;
+        padding: 12px 16px;
+        border-radius: 3px;
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        background: rgba(4, 9, 20, 0.75);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-mist);
+        text-align: center;
+      }
+
+      .dossier-facts-bar strong {
+        color: var(--text-icy);
+      }
+
+      .dossier-footer {
+        padding: 18px 26px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      /* Quick-Travel & Pause Realms Grid */
+      .realms-panel {
+        width: min(920px, 100%);
+        max-height: calc(100vh - 36px);
+        overflow-y: auto;
+        border-radius: 4px;
+        border: 1px solid rgba(56, 189, 248, 0.36);
+        background: linear-gradient(180deg, #0a1630 0%, #060e20 100%);
+        box-shadow: 0 30px 90px rgba(2, 6, 18, 0.94);
+      }
+
+      .realms-grid {
+        padding: 20px 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 14px;
+      }
+
+      .realm-card {
+        padding: 16px;
+        border-radius: 3px;
+        border: 1px solid rgba(56, 189, 248, 0.22);
+        border-top: 2px solid var(--card-accent, #38bdf8);
+        background: rgba(4, 9, 20, 0.72);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .realm-card-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-card-small {
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 2px;
+        border: 1px solid rgba(56, 189, 248, 0.32);
+        background: rgba(18, 31, 61, 0.85);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-icy);
+        cursor: pointer;
+      }
+
+      .btn-card-small:hover {
+        border-color: var(--accent-cyan);
+        background: rgba(37, 99, 235, 0.45);
+      }
+
+      /* WebGL Error Fallback */
+      #webgl-fallback {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--bg-midnight);
+        text-align: center;
+      }
+
+      #webgl-fallback.is-visible {
+        display: flex;
+      }
+
+      @media (max-width: 900px), (pointer: coarse) {
+        #hud-controls-legend {
+          display: none;
+        }
+        #hud-touch-controls {
+          display: flex;
+        }
+        #hud-gate-prompt {
+          bottom: 148px;
+        }
+        #hud-territory-badge {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Full-Viewport 3D Mainland Stage -->
+    <div id="explorer-stage" aria-label="Recursion 8.0 Five Kingdoms interactive 3D world"></div>
+
+    <!-- Cinematic Storm Castle Introduction Overlay -->
+    <section id="intro-overlay" aria-labelledby="intro-title">
+      <div class="intro-media-wrap" aria-hidden="true">
+        <img
+          src="./src/assets/images/hero-citadel.jpg"
+          alt=""
+          class="intro-poster"
+        />
+        <video
+          id="intro-castle-video"
+          muted
+          autoplay
+          loop
+          playsinline
+          preload="auto"
+          poster="./src/assets/images/hero-citadel.jpg"
+        >
+          <source src="./src/assets/videos/realm-trailer-faststart.mp4" type="video/mp4" />
+          <source src="./src/assets/images/trailer.mp4" type="video/mp4" />
+        </video>
+        <div class="intro-storm-wash"></div>
+        <div class="intro-storm-clouds"></div>
+        <div class="intro-lightning-layer"></div>
+      </div>
+
+      <header class="intro-topbar">
+        <div class="brand-lockup">
+          <!-- Angular Shield Crest (Midnight Navy + Ice Cyan + Violet — Zero Gold, Zero Circles) -->
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path
+              d="M24 3L41 11.2V25.5C41 35.1 33.9 42.1 24 45C14.1 42.1 7 35.1 7 25.5V11.2L24 3Z"
+              fill="#0A1428"
+              stroke="#38BDF8"
+              stroke-width="1.6"
+            />
+            <path
+              d="M24 7.5L36.5 13.5V25C36.5 32.3 31.2 37.8 24 40.3C16.8 37.8 11.5 32.3 11.5 25V13.5L24 7.5Z"
+              stroke="#8B5CF6"
+              stroke-opacity="0.65"
+              stroke-width="1"
+            />
+            <path
+              d="M24 13.5L31.5 20.5L24 27.5L16.5 20.5L24 13.5Z"
+              fill="#1E1B4B"
+              stroke="#22D3EE"
+              stroke-width="1.2"
+            />
+            <path d="M24 17.5L27.2 20.5L24 23.5L20.8 20.5L24 17.5Z" fill="#38BDF8" />
+            <path d="M24 27.5V36.5M19.5 32.2H28.5" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="square" />
+          </svg>
+          <div>
+            <div class="brand-title">RECURSION <span>8.0</span></div>
+            <span class="brand-sub">5–6 March · 24-Hour Hackathon</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-skip-intro" class="btn-ghost-navy">
+          Skip Intro
+        </button>
+      </header>
+
+      <div class="intro-center">
+        <div class="intro-eyebrow">
+          <span>RGIT CodeCell &amp; CESS</span>
+          <span>·</span>
+          <span>Playable 3D Realm</span>
+        </div>
+
+        <h1 id="intro-title" class="intro-headline">
+          RECURSION <span class="cyan-gradient">8.0</span>
+        </h1>
+
+        <p class="intro-frontier">FIVE KINGDOMS. ONE FRONTIER.</p>
+        <div class="intro-divider" aria-hidden="true"></div>
+
+        <p class="intro-copy">
+          Step onto the Central Crossroads Overlook and journey by foot across bridges, valleys, and mountain passes into five monumental Kingdoms—each housing an official Recursion 8.0 problem track and a hidden Crystalline Relic.
+        </p>
+
+        <div class="intro-actions">
+          <button type="button" id="btn-enter-realm" class="btn-primary-cyan">
+            <span>ENTER THE REALM</span>
+          </button>
+          <button type="button" id="btn-intro-sound" class="btn-ghost-navy" aria-pressed="false">
+            <span>Enter With Sound</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="intro-Kingdom-strip" aria-label="The Five Kingdoms">
+        <span class="kingdom-chip">
+          <span class="kingdom-chip-diamond" style="background:#22D3EE"></span>
+          01 · Agentic AI &amp; Automation
+        </span>
+        <span class="kingdom-chip">
+          <span class="kingdom-chip-diamond" style="background:#10B981"></span>
+          02 · Smart Mumbai – Urban &amp; Climate
+        </span>
+        <span class="kingdom-chip">
+          <span class="kingdom-chip-diamond" style="background:#E11D48"></span>
+          03 · FinTech &amp; Digital Payments
+        </span>
+        <span class="kingdom-chip">
+          <span class="kingdom-chip-diamond" style="background:#38BDF8"></span>
+          04 · HealthTech
+        </span>
+        <span class="kingdom-chip">
+          <span class="kingdom-chip-diamond" style="background:#A855F7"></span>
+          05 · Open Innovation
+        </span>
+      </footer>
+    </section>
+
+    <!-- Synchronous Video Muting & Autoplay Guard -->
+    <script>
+      (function () {
+        var vid = document.getElementById('intro-castle-video');
+        if (!vid) return;
+        vid.defaultMuted = true;
+        vid.muted = true;
+        var markReady = function () {
+          vid.classList.add('is-ready');
+        };
+        if (vid.readyState >= 2) {
+          markReady();
+        }
+        vid.addEventListener('loadeddata', markReady);
+        vid.addEventListener('canplay', markReady);
+        vid.addEventListener('playing', markReady);
+        var playPromise = vid.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+      })();
+    </script>
+
+    <!-- Minimal Dark-Navy Glass HUD -->
+    <div id="hud-root">
+      <div class="hud-top-row">
+        <!-- Top-Left: Crest, Main Chronicle Return, Quick-Travel Realms -->
+        <div class="hud-left-cluster hud-interactive">
+          <div class="hud-brand-card navy-glass">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path
+                d="M24 3L41 11.2V25.5C41 35.1 33.9 42.1 24 45C14.1 42.1 7 35.1 7 25.5V11.2L24 3Z"
+                fill="#0A1428"
+                stroke="#38BDF8"
+                stroke-width="1.8"
+              />
+              <path d="M24 13.5L31.5 20.5L24 27.5L16.5 20.5L24 13.5Z" fill="#1E1B4B" stroke="#22D3EE" stroke-width="1.4" />
+              <path d="M24 17.5L27.2 20.5L24 23.5L20.8 20.5L24 17.5Z" fill="#38BDF8" />
+            </svg>
+            <div class="brand-title" style="font-size:12px">RECURSION <span>8.0</span></div>
+          </div>
+
+          <button type="button" id="btn-return-site" class="hud-btn navy-glass" title="Return to Main Recursion 8.0 Chronicle">
+            <span>← Main Chronicle</span>
+          </button>
+
+          <button type="button" id="btn-open-realms" class="hud-btn navy-glass" title="Open Five Kingdoms Quick-Travel">
+            <span class="hud-keycap">ESC</span>
+            <span>Kingdoms</span>
+          </button>
+        </div>
+
+        <!-- Top-Center: Active Territory & Official Track Indicator -->
+        <div id="hud-territory-badge" class="navy-glass" aria-live="polite">
+          <span id="hud-territory-kicker" class="territory-kicker">CENTRAL CROSSROADS · OVERLOOK</span>
+          <span id="hud-territory-name" class="territory-name">THE FIVE KINGDOMS FRONTIER</span>
+        </div>
+
+        <!-- Top-Right: Relics Counter, Sky Preset, Camera Mode, Tested Sound Toggle -->
+        <div class="hud-right-cluster hud-interactive">
+          <div class="hud-relics-card navy-glass" title="Crystalline Kingdom Relics Discovered">
+            <span style="color:var(--text-mist)">Relics</span>
+            <strong id="hud-relics-text" style="color:var(--accent-cyan)">0 / 5</strong>
+            <span id="hud-relic-pips" class="relic-pips" aria-hidden="true">
+              <span class="diamond-pip" data-pip-index="0" style="--pip-color:#22D3EE"></span>
+              <span class="diamond-pip" data-pip-index="1" style="--pip-color:#10B981"></span>
+              <span class="diamond-pip" data-pip-index="2" style="--pip-color:#E11D48"></span>
+              <span class="diamond-pip" data-pip-index="3" style="--pip-color:#38BDF8"></span>
+              <span class="diamond-pip" data-pip-index="4" style="--pip-color:#A855F7"></span>
+            </span>
+          </div>
+
+          <button type="button" id="btn-sky-preset" class="hud-btn navy-glass" title="Cycle Sky Atmosphere Preset (Key T)">
+            <span class="hud-keycap">T</span>
+            <span id="hud-sky-label">Starlight</span>
+          </button>
+
+          <button type="button" id="btn-camera-mode" class="hud-btn navy-glass" title="Toggle Follow / Orbit Camera (Key C)">
+            <span class="hud-keycap">C</span>
+            <span id="hud-camera-label">Follow</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-sound-toggle"
+            class="hud-btn navy-glass"
+            aria-pressed="false"
+            title="Toggle Web Audio Realm Atmosphere"
+          >
+            <span id="hud-sound-bars" class="sound-bars is-muted" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span id="hud-sound-label">Sound Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Relic Discovery Toast -->
+      <div id="hud-discovery-toast" class="navy-glass" role="status" aria-live="polite">
+        <div id="toast-kicker" class="toast-kicker">RELIC DISCOVERED · 1 / 5</div>
+        <div id="toast-title" class="toast-title">THE ASTROLABE OF AUTONOMY</div>
+      </div>
+
+      <!-- Bottom-Center Kingdom Gateway Proximity Reveal -->
+      <div id="hud-gate-prompt" class="navy-glass hud-interactive" role="region" aria-label="Kingdom Gateway Prompt">
+        <div class="gate-prompt-header">
+          <div>
+            <div id="gate-kicker" class="gate-kicker">KINGDOM 01 GATEWAY</div>
+            <div id="gate-title" class="gate-title">THE REALM OF INTELLIGENCE</div>
+            <div id="gate-track" class="gate-track">OFFICIAL TRACK · AGENTIC AI &amp; AUTOMATION</div>
+          </div>
+        </div>
+        <div class="gate-actions">
+          <span class="gate-hint">PRESS [E] TO EXPLORE KINGDOM</span>
+          <button type="button" id="btn-explore-kingdom" class="btn-gate-explore">
+            EXPLORE TRACK [E]
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Desktop Control Legend & Mobile Chamfered Touch Controls -->
+      <div class="hud-bottom-row">
+        <div id="hud-controls-legend" class="navy-glass" aria-label="Explorer controls">
+          <span class="legend-item"><strong>WASD / Arrows</strong> · Move</span>
+          <span class="legend-item"><strong>Shift</strong> · Sprint</span>
+          <span class="legend-item"><strong>Space</strong> · Jump</span>
+          <span class="legend-item"><strong>Drag</strong> · Look</span>
+          <span class="legend-item"><strong>E</strong> · Inspect</span>
+          <span class="legend-item"><strong>T</strong> · Sky</span>
+          <span class="legend-item"><strong>C</strong> · Camera</span>
+          <span class="legend-item"><strong>ESC</strong> · Realms</span>
+        </div>
+
+        <div id="hud-touch-controls" class="hud-interactive">
+          <div id="touch-pad" aria-label="Movement directional pad">
+            <div id="touch-puck"></div>
+          </div>
+          <div class="touch-buttons">
+            <button type="button" id="btn-touch-explore" class="btn-touch" style="display:none;border-color:#22d3ee;color:#22d3ee">
+              Explore [E]
+            </button>
+            <div class="touch-action-row">
+              <button type="button" id="btn-touch-sprint" class="btn-touch">Sprint</button>
+              <button type="button" id="btn-touch-jump" class="btn-touch">Jump</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rectangular Architectural Kingdom Dossier Modal -->
+    <div id="kingdom-dossier-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dossier-kingdom-title">
+      <div class="dossier-panel">
+        <div class="dossier-top-bar"></div>
+        <div class="dossier-header">
+          <div>
+            <div id="dossier-code" class="dossier-code">KINGDOM 01 // NORTHERN CITADEL</div>
+            <h2 id="dossier-kingdom-title" class="dossier-title">THE REALM OF INTELLIGENCE</h2>
+            <div id="dossier-track-label" class="dossier-track-badge">
+              OFFICIAL TRACK · AGENTIC AI &amp; AUTOMATION
+            </div>
+          </div>
+          <button type="button" id="btn-close-dossier" class="btn-close-square" aria-label="Close Kingdom dossier">
+            ✕
+          </button>
+        </div>
+
+        <div class="dossier-body">
+          <div>
+            <blockquote id="dossier-motto" class="dossier-motto">
+              “Autonomous cognition forged in verifiable logic.”
+            </blockquote>
+            <p id="dossier-description" class="dossier-desc"></p>
+
+            <div class="dossier-relic-box">
+              <div>
+                <div class="section-kicker">KINGDOM RELIC</div>
+                <div id="dossier-relic-name" style="margin-top:4px;font-family:var(--font-display);font-size:13px;letter-spacing:0.08em;text-transform:uppercase">
+                  Crystalline Relic
+                </div>
+              </div>
+              <span id="dossier-relic-status" class="hud-keycap">UNDISCOVERED</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-kicker">PROBLEM FRONTIERS</div>
+            <ul id="dossier-themes" class="themes-list"></ul>
+
+            <div class="section-kicker" style="margin-top:20px">RECOMMENDED TECH ARSENAL</div>
+            <div id="dossier-stack" class="stack-tags"></div>
+          </div>
+        </div>
+
+        <div class="dossier-facts-bar">
+          <strong>5–6 March</strong> · <strong>24-Hour Hackathon</strong> · <strong>RGIT CodeCell &amp; CESS</strong> · <strong>₹3,00,000 Official Banner Prize Pool</strong>
+        </div>
+
+        <div class="dossier-footer">
+          <button type="button" id="btn-dossier-resume" class="btn-ghost-navy">
+            Return to Realm [ESC]
+          </button>
+          <button type="button" id="btn-dossier-register" class="btn-primary-cyan">
+            <span>REGISTER FOR THIS TRACK</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Five Kingdoms Quick-Travel & Pause Menu (ESC) -->
+    <div id="realms-drawer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="realms-modal-title">
+      <div class="realms-panel">
+        <div class="dossier-top-bar"></div>
+        <div class="dossier-header">
+          <div>
+            <div class="dossier-code">RECURSION 8.0 · WORLD ATLAS &amp; WAYPOINTS</div>
+            <h2 id="realms-modal-title" class="dossier-title">THE FIVE KINGDOMS</h2>
+          </div>
+          <button type="button" id="btn-close-realms" class="btn-close-square" aria-label="Resume exploration">
+            ✕
+          </button>
+        </div>
+
+        <div id="realms-cards-container" class="realms-grid"></div>
+
+        <div class="dossier-footer" style="border-top:1px solid rgba(56,189,248,0.16);justify-content:space-between">
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" id="btn-teleport-spawn" class="btn-ghost-navy">
+              Central Overlook Spawn
+            </button>
+            <button type="button" id="btn-reset-relics" class="btn-ghost-navy">
+              Reset Relics
+            </button>
+          </div>
+          <button type="button" id="btn-resume-realms" class="btn-primary-cyan">
+            Resume Exploration [ESC]
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WebGL Fallback -->
+    <div id="webgl-fallback" role="alert">
+      <div class="navy-glass" style="max-width:480px;padding:28px">
+        <div class="dossier-code">WEBGL 3D CONTEXT UNAVAILABLE</div>
+        <h2 class="dossier-title" style="margin-top:8px;font-size:22px">3D Hardware Acceleration Required</h2>
+        <p class="dossier-desc">
+          Your browser could not initialize a WebGL 3D rendering context. Return to the main Recursion 8.0 chronicle to inspect all five tracks and register.
+        </p>
+        <div style="margin-top:22px">
+          <a href="./index.html" class="btn-primary-cyan">Return to Main Chronicle</a>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./explorer/src/main.js"></script>
+  </body>
+</html>

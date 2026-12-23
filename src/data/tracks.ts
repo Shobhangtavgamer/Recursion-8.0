@@ -1,104 +1,167 @@
-import type { HouseTrack } from '../types/hackathon';
+import type { HouseSigilId, HouseTrack } from '../types/hackathon';
 
 export const HOUSE_TRACKS: HouseTrack[] = [
   {
-    id: 'aethelgard',
-    code: 'HOUSE // I',
-    houseName: 'House Aethelgard',
-    realmTitle: 'AI & Autonomous Systems',
-    motto: 'Insight Pierces Every Shadow.',
-    emblemName: 'The Silver Owl',
-    accentHex: '#D6B26B',
+    id: 'agentic-ai',
+    code: 'KINGDOM // 01',
+    houseName: 'The Realm of Intelligence',
+    realmTitle: 'Agentic AI & Automation',
+    motto: 'Autonomous Reason Forged in Living Stone.',
+    emblemName: 'The Astrolabe Spire',
+    accentHex: '#22D3EE',
     bounty: null,
     summary:
-      'Architect agentic workflows, multimodal reasoning engines, and local-first intelligence built for reliability.',
+      'Architect multi-agent workflows, verifiable automation pipelines, and real-time reasoning engines built for reliability.',
     lore:
-      'Keepers of the Astrolabe Archive, House Aethelgard values precision over spectacle. Build verifiable AI systems that reason across complex workflows, respect latency budgets, and solve tangible human bottlenecks.',
+      'Rising from the northern glacial crags, the Realm of Intelligence fuses gothic obsidian stone towers with luminous neural conduits and counter-rotating astrolabe spires. Build verifiable AI systems that reason across complex workflows, respect latency budgets, and act reliably in the real world.',
     problemThemes: [
-      'Multi-agent developer, research, or incident-response copilots with verifiable audit trails',
-      'Edge & on-device inference tools that operate offline with strict privacy guarantees',
-      'Multimodal accessibility, clinical triage, or scientific literature synthesis engines',
+      'Multi-agent orchestration workflows with verifiable tool execution and audit trails',
+      'Autonomous engineering, operations, and research copilots with strict latency guardrails',
+      'Multimodal perception-to-action automation and privacy-first on-device intelligence',
     ],
-    recommendedStack: ['TypeScript', 'Python', 'WebGPU', 'RAG / Eval', 'Local LLMs'],
+    recommendedStack: ['Python', 'TypeScript', 'Agent SDKs', 'RAG & Eval', 'WebGPU / Local LLMs'],
   },
   {
-    id: 'vaelor',
-    code: 'HOUSE // II',
-    houseName: 'House Vaelor',
-    realmTitle: 'Security, Cryptography & Web3',
-    motto: 'Trust Nothing Unproven.',
-    emblemName: 'The Obsidian Serpent',
-    accentHex: '#C43138',
+    id: 'smart-mumbai',
+    code: 'KINGDOM // 02',
+    houseName: 'The Green Metropolis',
+    realmTitle: 'Smart Mumbai – Urban & Climate',
+    motto: 'Resilient Tides, Living Infrastructure.',
+    emblemName: 'The Emerald Sea-Link',
+    accentHex: '#10B981',
     bounty: null,
     summary:
-      'Forge zero-knowledge proofs, defensive security tooling, and tamper-evident decentralized protocols.',
+      'Engineer coastal climate resilience, monsoon intelligence, sustainable urban transit, and civic systems for Mumbai.',
     lore:
-      'Watchers of the Perimeter Wall, House Vaelor tests every assumption under adversarial conditions. Construct cryptographic primitives, real-time threat detectors, and resilient trustless infrastructure.',
+      'Anchored along the eastern tidal bay behind cable-stayed sea-link pylons, the Green Metropolis reimagines coastal Mumbai as a thriving ecological fortress. Vertical sky-garden towers, offshore wind turbines, and mangrove seawalls inspire civic and climate platforms built for millions.',
     problemThemes: [
-      'Zero-knowledge identity verification and privacy-preserving credential vaults',
-      'Automated vulnerability scanning, supply-chain attestation, and runtime defense',
-      'Transparent public-goods coordination, programmable escrow, or verifiable provenance',
+      'Monsoon flood intelligence, coastal resilience mapping, and micro-climate early warning',
+      'Multimodal transit optimization, smart grid load balancing, and zero-waste civic logistics',
+      'Air-quality, water-network, and citizen infrastructure platforms grounded in real Mumbai workflows',
     ],
-    recommendedStack: ['Rust', 'Solidity', 'ZK-SNARKs', 'Go', 'eBPF'],
+    recommendedStack: ['React / Next.js', 'PostGIS', 'IoT / MQTT', 'Time-Series ML', 'FastAPI'],
   },
   {
-    id: 'ironspire',
-    code: 'HOUSE // III',
-    houseName: 'House Ironspire',
-    realmTitle: 'Systems, Cloud & DevTools',
-    motto: 'Endure Every Siege.',
-    emblemName: 'The Forged Anvil',
-    accentHex: '#C8A45D',
+    id: 'fintech',
+    code: 'KINGDOM // 03',
+    houseName: 'The Citadel of Value',
+    realmTitle: 'FinTech & Digital Payments',
+    motto: 'Immutable Ledgers, Instant Settlement.',
+    emblemName: 'The Crimson Monolith',
+    accentHex: '#E11D48',
     bounty: null,
     summary:
-      'Engineer high-throughput distributed engines, observability platforms, and craft-obsessed developer tools.',
+      'Forge real-time payment rails, millisecond fraud defense, micro-merchant treasury intelligence, and transparent credit.',
     lore:
-      'Master smiths of the Deep Foundry, House Ironspire builds the unseen steel that holds kingdoms upright. Ship compilers, edge runtimes, deployment pipelines, and diagnostic instrumentation that engineers love using.',
+      'Carved from dark midnight monoliths inlaid with glowing crimson and violet settlement conduits, the Citadel of Value safeguards high-velocity commerce. Design financial infrastructure that empowers underserved merchants, detects anomalies in milliseconds, and simplifies complex digital payments.',
     problemThemes: [
-      'Distributed job schedulers, deterministic replay debuggers, or low-latency sync engines',
-      'Real-time telemetry, cost-anomaly governance, and self-healing cloud infrastructure',
-      'Next-generation collaborative IDEs, testing harnesses, and API contract verifiers',
+      'Millisecond payment anomaly detection, synthetic-fraud defense, and risk scoring engines',
+      'Programmable UPI & digital payment workflows, micro-merchant bookkeeping, and automated reconciliation',
+      'Transparent credit underwriting, cross-border settlement rails, and verifiable financial compliance',
     ],
-    recommendedStack: ['Rust', 'Go', 'WebAssembly', 'Docker', 'OpenTelemetry'],
+    recommendedStack: ['TypeScript', 'PostgreSQL', 'Kafka / Redis', 'Payment APIs', 'Python / Rust'],
   },
   {
-    id: 'solarix',
-    code: 'HOUSE // IV',
-    houseName: 'House Solarix',
-    realmTitle: 'FinTech & Digital Commerce',
-    motto: 'Gold Follows Discipline.',
-    emblemName: 'The Gilded Phoenix',
-    accentHex: '#E3C580',
+    id: 'healthtech',
+    code: 'KINGDOM // 04',
+    houseName: 'The Sanctuary of Life',
+    realmTitle: 'HealthTech',
+    motto: 'Precision Care Where Breath Meets Crystal.',
+    emblemName: 'The Alpine Caduceus',
+    accentHex: '#38BDF8',
     bounty: null,
     summary:
-      'Reinvent real-time payments, fraud detection, personal treasury intelligence, and transparent credit rails.',
+      'Build clinical triage intelligence, accessible diagnostic workflows, and patient-first care networks for real communities.',
     lore:
-      'Stewards of the Royal Treasury, House Solarix demands mathematical clarity and ironclad compliance. Design financial infrastructure that empowers underserved merchants, prevents fraud in milliseconds, and simplifies complex commerce.',
+      'Nestled among tranquil south-western alpine peaks beside cascading glacier waters, the Sanctuary of Life pairs crystalline research halls with bioluminescent pathways. Innovators here craft preventive health tools, multilingual patient navigation, and clinical systems that save critical minutes.',
     problemThemes: [
-      'Real-time transaction anomaly & synthetic-identity fraud prevention systems',
-      'Automated micro-merchant bookkeeping, tax forecasting, and cash-flow ledgers',
-      'Cross-border settlement bridges and programmable subscription/revenue orchestration',
+      'Assistive clinical triage, diagnostic imaging workflows, and longitudinal patient summaries',
+      'Low-bandwidth preventive care, multilingual patient navigation, and remote vitals monitoring',
+      'Hospital resource coordination, emergency response routing, and privacy-preserving health records',
     ],
-    recommendedStack: ['TypeScript', 'PostgreSQL', 'Kafka', 'Open Banking', 'Python'],
+    recommendedStack: ['Python', 'FHIR / HL7', 'React Native / PWA', 'Vision & Biosignal ML', 'FastAPI'],
   },
   {
-    id: 'verdant',
-    code: 'HOUSE // V',
-    houseName: 'House Verdant',
-    realmTitle: 'Climate, Health & Civic Tech',
-    motto: 'Protect the Living Realm.',
-    emblemName: 'The Crowned Stag',
-    accentHex: '#B69A64',
+    id: 'open-innovation',
+    code: 'KINGDOM // 05',
+    houseName: 'The Frontier of Ideas',
+    realmTitle: 'Open Innovation',
+    motto: 'Uncharted Horizons Beyond Every Boundary.',
+    emblemName: 'The Horizon Spire',
+    accentHex: '#A855F7',
     bounty: null,
     summary:
-      'Build resilient civic systems, environmental intelligence, and accessible healthcare tools for real communities.',
+      'Ship bold category-defying creations across developer tools, spatial computing, cybersecurity, and scientific software.',
     lore:
-      'Guardians of the Outer Reaches, House Verdant measures greatness by human longevity and planetary stewardship. Engineer practical tools for disaster response, grid efficiency, public infrastructure, and preventive health.',
+      'Perched atop dramatic western crags where ancient spire libraries frame canted monoliths and suspended stone shards, the Frontier of Ideas welcomes fearless builders tackling unsolved engineering frontiers that transcend single-domain boundaries.',
     problemThemes: [
-      'Satellite & sensor-driven urban heat, water-quality, or wildfire early-warning maps',
-      'Low-bandwidth rural health diagnostics and multilingual patient-care coordination',
-      'Transparent municipal grievance routing, transit optimization, and energy microgrids',
+      'Next-generation developer tools, compilers, debugging runtimes, and collaborative workspaces',
+      'Interactive 3D/spatial simulations, assistive accessibility breakthroughs, and educational engines',
+      'Cybersecurity defense primitives, scientific computing engines, and radical wildcard prototypes',
     ],
-    recommendedStack: ['React', 'PostGIS', 'IoT / MQTT', 'PWA', 'FastAPI'],
+    recommendedStack: ['Rust / Go', 'WebGL / Three.js', 'WebAssembly', 'TypeScript', 'Systems & Hardware'],
   },
 ];
+
+/**
+ * Resolves any 3D Kingdom ID, track label, number, or legacy house ID to a valid HouseSigilId.
+ */
+export function resolveTrackToHouseId(raw?: string | number | null): HouseSigilId {
+  if (raw === null || raw === undefined) return 'agentic-ai';
+  const norm = String(raw).trim().toLowerCase();
+  if (
+    norm === 'agentic-ai' ||
+    norm === 'aethelgard' ||
+    norm === '1' ||
+    norm === '01' ||
+    norm.includes('agentic') ||
+    norm.includes('intelligence')
+  ) {
+    return 'agentic-ai';
+  }
+  if (
+    norm === 'smart-mumbai' ||
+    norm === 'verdant' ||
+    norm === '2' ||
+    norm === '02' ||
+    norm.includes('mumbai') ||
+    norm.includes('green') ||
+    norm.includes('climate')
+  ) {
+    return 'smart-mumbai';
+  }
+  if (
+    norm === 'fintech' ||
+    norm === 'solarix' ||
+    norm === '3' ||
+    norm === '03' ||
+    norm.includes('fintech') ||
+    norm.includes('payment') ||
+    norm.includes('value')
+  ) {
+    return 'fintech';
+  }
+  if (
+    norm === 'healthtech' ||
+    norm === 'vaelor' ||
+    norm === '4' ||
+    norm === '04' ||
+    norm.includes('health') ||
+    norm.includes('sanctuary') ||
+    norm.includes('life')
+  ) {
+    return 'healthtech';
+  }
+  if (
+    norm === 'open-innovation' ||
+    norm === 'ironspire' ||
+    norm === '5' ||
+    norm === '05' ||
+    norm.includes('open') ||
+    norm.includes('frontier') ||
+    norm.includes('idea')
+  ) {
+    return 'open-innovation';
+  }
+  return 'agentic-ai';
+}

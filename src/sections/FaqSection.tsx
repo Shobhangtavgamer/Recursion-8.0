@@ -37,7 +37,7 @@ export function FaqSection() {
       id="faq"
       ref={sectionRef}
       aria-labelledby="faq-heading"
-      className="relative z-10 bg-[#040406]/52 py-[var(--section-py)]"
+      className="relative z-10 bg-[#080808]/84 py-[var(--section-py)]"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -48,7 +48,7 @@ export function FaqSection() {
                 headingId="faq-heading"
                 eyebrow="Archive Counsel"
                 title="Frequently Asked Questions"
-                subtitle="Clear answers on eligibility, logistics, House switching, and intellectual property before you swear your oath."
+                subtitle="Clear answers on eligibility, logistics, Kingdom tracks, and intellectual property before you swear your oath."
               />
             </div>
 
@@ -69,8 +69,8 @@ export function FaqSection() {
                     onClick={() => handleCategoryChange(category)}
                     className={`rounded-[3px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'border border-[#E3C580]/70 bg-[#C8A45D]/18 text-[#E3C580]'
-                        : 'border border-[#C8A45D]/18 bg-[#12141B] text-[#857F75] hover:border-[#C8A45D]/40 hover:text-[#F2ECE1]'
+                        ? 'border border-white/55 bg-white/14 text-[#F5F5F5]'
+                        : 'border border-white/14 bg-[#121212] text-[#8A8A8A] hover:border-white/35 hover:text-[#F5F5F5]'
                     }`}
                   >
                     {category}
@@ -79,36 +79,40 @@ export function FaqSection() {
               })}
             </div>
 
-            {/* Direct Envoy Support Box (Official Banner Contacts) */}
+            {/* Direct Envoy Support Box (Official Banner Contacts — cleanly aligned on mobile) */}
             <div
               data-faq-reveal
               className="mt-8 stone-panel rounded-[4px] p-5"
             >
-              <div className="flex items-center gap-2.5 text-[#E3C580]">
-                <MessageSquare className="h-4 w-4 text-[#C8A45D]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#E5E5E5]">
+                <MessageSquare className="h-4 w-4 text-[#D4D4D4]" aria-hidden="true" />
                 <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
                   Organizing Council Contacts
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#BEB6A7]">
+              <p className="mt-2 text-xs leading-relaxed text-[#A3A3A3]">
                 Reach the {EVENT_CONFIG.organizersDisplay} leads directly for team or event queries.
               </p>
-              <ul className="mt-4 space-y-2.5 border-t border-[#C8A45D]/14 pt-3.5">
+              <ul className="mt-4 divide-y divide-white/10 border-t border-white/12 pt-2">
                 {ORGANIZER_CONTACTS.slice(0, 3).map((contact) => (
                   <li
                     key={contact.phone}
-                    className="flex items-center justify-between gap-2 text-xs"
+                    className="flex items-center justify-between gap-3 py-2.5 last:pb-0 text-xs"
                   >
-                    <span className="text-[#F2ECE1]">
-                      {contact.name}{' '}
-                      <span className="text-[#857F75]">({contact.role})</span>
-                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium text-[#F5F5F5] leading-snug">
+                        {contact.name}
+                      </div>
+                      <div className="text-[11px] text-[#8A8A8A] leading-snug">
+                        {contact.role}
+                      </div>
+                    </div>
                     <a
                       href={`tel:${contact.phone}`}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E3C580] hover:underline shrink-0"
+                      className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/14 bg-[#0D0D0D] px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#E5E5E5] transition-colors hover:border-white/35 hover:text-white shrink-0"
                     >
-                      <Phone className="h-3 w-3 text-[#C8A45D]" aria-hidden="true" />
-                      {contact.phone}
+                      <Phone className="h-3 w-3 text-[#A3A3A3] shrink-0" aria-hidden="true" />
+                      <span>{contact.phone}</span>
                     </a>
                   </li>
                 ))}
@@ -116,9 +120,9 @@ export function FaqSection() {
               {EVENT_CONFIG.contactEmail && (
                 <a
                   href={`mailto:${EVENT_CONFIG.contactEmail}`}
-                  className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E3C580] hover:underline"
+                  className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5E5E5] hover:underline"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+                  <Mail className="h-3.5 w-3.5 text-[#BDBDBD]" aria-hidden="true" />
                   {EVENT_CONFIG.contactEmail}
                 </a>
               )}
@@ -138,8 +142,8 @@ export function FaqSection() {
                   data-faq-reveal
                   className={`rounded-[4px] border transition-colors duration-300 ${
                     isOpen
-                      ? 'border-[#C8A45D]/48 bg-[#14161F] shadow-[0_14px_36px_rgba(0,0,0,0.45)]'
-                      : 'border-[#C8A45D]/16 bg-[#0F1016]/90 hover:border-[#C8A45D]/34'
+                      ? 'border-white/35 bg-[#141414] shadow-[0_14px_36px_rgba(0,0,0,0.68)]'
+                      : 'border-white/12 bg-[#0C0C0C]/92 hover:border-white/25'
                   }`}
                 >
                   <h3>
@@ -152,12 +156,12 @@ export function FaqSection() {
                       className="flex w-full items-center justify-between gap-4 px-5 py-5 sm:px-6 text-left cursor-pointer"
                     >
                       <div className="flex flex-col gap-1">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#857F75]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A8A8A]">
                           {item.category}
                         </span>
                         <span
                           className={`font-display text-sm sm:text-base font-medium tracking-[0.03em] transition-colors ${
-                            isOpen ? 'text-[#E3C580]' : 'text-[#F2ECE1]'
+                            isOpen ? 'text-white' : 'text-[#E5E5E5]'
                           }`}
                         >
                           {item.question}
@@ -168,8 +172,8 @@ export function FaqSection() {
                         aria-hidden="true"
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border transition-all duration-300 ${
                           isOpen
-                            ? 'border-[#E3C580]/55 bg-[#C8A45D]/15 text-[#E3C580] rotate-45'
-                            : 'border-[#C8A45D]/20 bg-[#090A0E] text-[#BEB6A7]'
+                            ? 'border-white/45 bg-white/12 text-white rotate-45'
+                            : 'border-white/15 bg-[#080808] text-[#A3A3A3]'
                         }`}
                       >
                         <Plus className="h-4 w-4" />
@@ -189,7 +193,7 @@ export function FaqSection() {
                         transition={{ duration: 0.3, ease: SOVEREIGN_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#C8A45D]/14 px-5 pt-4 pb-5 sm:px-6 text-sm leading-[1.75] text-[#BEB6A7]">
+                        <div className="border-t border-white/12 px-5 pt-4 pb-5 sm:px-6 text-sm leading-[1.75] text-[#B8B8B8]">
                           {item.answer}
                         </div>
                       </motion.div>

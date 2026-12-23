@@ -14,18 +14,18 @@ interface ChapterRevealOptions {
 }
 
 /**
- * Continuous, bi-directional GSAP ScrollTrigger `scrub` engine for foreground UI:
- * - Every matched element/card physically scrubs into 3D focus (`y`, `scale`, `rotateX`, `opacity`)
- *   as the user scrolls through the section, and reverses smoothly when scrolling back up.
- * - Also adds a subtle exit depth recede as the section leaves the upper viewport.
- * - Completely bypassed under `prefers-reduced-motion` so content stays static & readable.
+ * Reliable, crisp one-shot GSAP ScrollTrigger reveal for section content.
+ * - Elements reveal smoothly when entering the viewport and stay 100% visible
+ *   (never left stuck at low opacity or 3D-tilted on mobile or near the footer).
+ * - Clears inline transform/opacity after completion to avoid stacking-context issues.
+ * - Completely bypassed under `prefers-reduced-motion`.
  */
 export function useChapterReveal(
   sectionRef: RefObject<HTMLElement | null>,
   {
     selector,
-    y = 56,
-    stagger = 0.1,
+    y = 24,
+    stagger = 0.08,
     ruleSelector,
   }: ChapterRevealOptions
 ): void {
@@ -40,31 +40,24 @@ export function useChapterReveal(
         sectionRef.current?.querySelectorAll<HTMLElement>(selector) ?? []
       );
 
-      // Scrubbed per-element 3D spatial entrance tied directly to scrollbar
       targets.forEach((el, index) => {
-        const offsetBoost = Math.min(index * 4, 20);
         gsap.fromTo(
           el,
           {
-            y: y + offsetBoost,
-            opacity: 0.08,
-            scale: 0.93,
-            rotateX: 8,
-            transformPerspective: 1200,
-            transformOrigin: '50% 100%',
+            y,
+            opacity: 0,
           },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            rotateX: 0,
-            transformPerspective: 1200,
-            ease: 'power2.out',
+            duration: 0.65,
+            delay: Math.min(index * stagger * 0.35, 0.18),
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 95%',
-              end: 'top 60%',
-              scrub: 0.55 + Math.min(index * stagger * 0.15, 0.25),
+              start: 'top 94%',
+              once: true,
             },
           }
         );
@@ -80,12 +73,13 @@ export function useChapterReveal(
             { scaleX: 0 },
             {
               scaleX: 1,
-              ease: 'none',
+              duration: 0.75,
+              ease: 'power2.out',
+              clearProps: 'transform',
               scrollTrigger: {
                 trigger: rule,
-                start: 'top 92%',
-                end: 'top 62%',
-                scrub: 0.5,
+                start: 'top 94%',
+                once: true,
               },
             }
           );

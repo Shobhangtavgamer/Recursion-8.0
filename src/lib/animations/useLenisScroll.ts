@@ -14,6 +14,8 @@ export function useLenisScroll(paused = false): void {
 
   useEffect(() => {
     if (prefersReduced || typeof window === 'undefined') return;
+    // Keep native touch scrolling on mobile/touch devices so embedded maps & forms pan/zoom smoothly
+    if (window.matchMedia?.('(pointer: coarse)').matches) return;
 
     ensureGsapRegistered();
 

@@ -23,19 +23,17 @@ export function PrizesSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         championCardRef.current,
-        { y: 64, scale: 0.9, opacity: 0.12, rotateX: 8, transformPerspective: 1200 },
+        { y: 28, opacity: 0 },
         {
-          y: -16,
-          scale: 1.02,
+          y: 0,
           opacity: 1,
-          rotateX: 0,
-          transformPerspective: 1200,
-          ease: 'power2.out',
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: championCardRef.current,
-            start: 'top 94%',
-            end: 'top 50%',
-            scrub: 0.6,
+            start: 'top 92%',
+            once: true,
           },
         }
       );
@@ -51,10 +49,10 @@ export function PrizesSection() {
       aria-labelledby="prizes-heading"
       className="relative z-10 bg-transparent py-[var(--section-py)] overflow-hidden"
     >
-      {/* Subtle Linear Golden Treasury Ambient Wash (Zero Circular Blobs) */}
+      {/* Subtle Linear Obsidian Ambient Wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#C9A45C]/[0.07] via-[#762B32]/[0.03] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-white/[0.03] via-white/[0.01] to-transparent"
       />
 
       <Container className="relative">
@@ -67,9 +65,9 @@ export function PrizesSection() {
             align="center"
           />
 
-          <div className="mt-6 inline-flex items-center gap-2.5 rounded-[2px] border border-[#C8A45D]/35 bg-[#0E0F14]/90 px-4 py-2">
-            <Flame className="h-3.5 w-3.5 text-[#C43138]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E3C580]">
+          <div className="mt-6 inline-flex items-center gap-2.5 rounded-[2px] border border-white/24 bg-[#121212]/94 px-4 py-2">
+            <Flame className="h-3.5 w-3.5 text-[#E5E5E5]" aria-hidden="true" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F5F5F5]">
               Official Prize Pool · {EVENT_CONFIG.prizePoolDisplay}
             </span>
           </div>
@@ -93,15 +91,15 @@ export function PrizesSection() {
                 {...(isChampion ? {} : { 'data-prize-reveal': '' })}
                 className={`relative rounded-[4px] p-6 sm:p-7 lg:p-8 will-change-transform transition-colors duration-300 ${desktopOrder} ${
                   isChampion
-                    ? 'bg-gradient-to-b from-[#1B1916]/92 via-[#12131A]/94 to-[#0C0D12]/96 backdrop-blur-md border border-[#E3C580]/65 shadow-[0_28px_70px_rgba(0,0,0,0.75),0_0_40px_rgba(200,164,93,0.12)]'
-                    : 'stone-panel hover:border-[#C8A45D]/42'
+                    ? 'bg-gradient-to-b from-[#1E1E1E]/96 via-[#121212]/96 to-[#080808]/98 backdrop-blur-md border border-white/35 shadow-[0_28px_70px_rgba(0,0,0,0.88),0_0_32px_rgba(255,255,255,0.06)]'
+                    : 'stone-panel hover:border-white/30'
                 }`}
               >
-                {/* Champion Top Gold Ribbon Line */}
+                {/* Champion Top Platinum Ribbon Line */}
                 {isChampion && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E3C580] to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-white/40 via-white to-white/40"
                   />
                 )}
 
@@ -109,23 +107,23 @@ export function PrizesSection() {
                   <span
                     className={`inline-flex items-center gap-2 rounded-[2px] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] ${
                       isChampion
-                        ? 'bg-[#C8A45D]/20 text-[#E3C580] border border-[#E3C580]/45'
-                        : 'bg-[#161820] text-[#BEB6A7] border border-[#C8A45D]/20'
+                        ? 'bg-white/14 text-white border border-white/35'
+                        : 'bg-[#141414] text-[#BDBDBD] border border-white/15'
                     }`}
                   >
                     {isChampion ? (
-                      <Crown className="h-3.5 w-3.5 text-[#E3C580]" aria-hidden="true" />
+                      <Crown className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                     ) : (
-                      <Award className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
+                      <Award className="h-3.5 w-3.5 text-[#D4D4D4]" aria-hidden="true" />
                     )}
                     {tier.rank} Place
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#857F75]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A8A8A]">
                     {tier.epithet}
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-display text-xl sm:text-2xl font-semibold uppercase tracking-[0.06em] text-[#F2ECE1]">
+                <h3 className="mt-5 font-display text-xl sm:text-2xl font-semibold uppercase tracking-[0.06em] text-[#F5F5F5]">
                   {tier.title}
                 </h3>
 
@@ -133,23 +131,23 @@ export function PrizesSection() {
                   className={`mt-3 font-display font-bold tabular-nums tracking-[0.03em] ${
                     tier.reward
                       ? isChampion
-                        ? 'text-4xl sm:text-[2.75rem] text-gold-gradient'
-                        : 'text-3xl sm:text-4xl text-[#E3C580]'
-                      : 'text-lg sm:text-xl uppercase tracking-[0.12em] text-[#E3C580]'
+                        ? 'text-4xl sm:text-[2.75rem] text-cyan-gradient'
+                        : 'text-3xl sm:text-4xl text-[#E5E5E5]'
+                      : 'text-lg sm:text-xl uppercase tracking-[0.12em] text-[#D4D4D4]'
                   }`}
                 >
                   {tier.reward ?? 'Share of ₹3,00,000 · TBA'}
                 </div>
 
-                <ul className="mt-6 space-y-3 border-t border-[#C8A45D]/16 pt-5">
+                <ul className="mt-6 space-y-3 border-t border-white/12 pt-5">
                   {tier.perks.map((perk) => (
                     <li
                       key={perk}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[#BEB6A7]"
+                      className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[#B8B8B8]"
                     >
                       <Check
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          isChampion ? 'text-[#E3C580]' : 'text-[#C8A45D]'
+                          isChampion ? 'text-white' : 'text-[#D4D4D4]'
                         }`}
                         aria-hidden="true"
                       />
@@ -168,23 +166,23 @@ export function PrizesSection() {
             <div
               key={bounty.id}
               data-prize-reveal
-              className="stone-panel flex flex-col justify-between rounded-[4px] p-5 transition-colors duration-300 hover:border-[#C8A45D]/42"
+              className="stone-panel flex flex-col justify-between rounded-[4px] p-5 transition-colors duration-300 hover:border-white/30"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8A45D]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4D4D4]">
                     {bounty.houseTag}
                   </span>
-                  <Sparkles className="h-3.5 w-3.5 text-[#7E6638]" aria-hidden="true" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
                 </div>
-                <h3 className="mt-3 font-display text-base font-semibold uppercase tracking-[0.05em] text-[#F2ECE1]">
+                <h3 className="mt-3 font-display text-base font-semibold uppercase tracking-[0.05em] text-[#F5F5F5]">
                   {bounty.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#BEB6A7]">
+                <p className="mt-2 text-xs leading-relaxed text-[#A3A3A3]">
                   {bounty.description}
                 </p>
               </div>
-              <div className="mt-4 border-t border-[#C8A45D]/14 pt-3 font-mono text-xs sm:text-sm font-medium text-[#E3C580] tabular-nums">
+              <div className="mt-4 border-t border-white/12 pt-3 font-mono text-xs sm:text-sm font-medium text-[#E5E5E5] tabular-nums">
                 {bounty.reward ?? 'Breakdown · TBA'}
               </div>
             </div>

@@ -106,11 +106,11 @@ export function AtmosphericCanvas({
         const currentAlpha = p.alpha * flicker;
 
         if (p.kind === 'ember') {
-          ctx.fillStyle = `rgba(227, 197, 128, ${currentAlpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(245, 245, 245, ${(currentAlpha * 0.75).toFixed(3)})`;
         } else if (p.kind === 'crimson') {
-          ctx.fillStyle = `rgba(196, 49, 56, ${(currentAlpha * 0.92).toFixed(3)})`;
+          ctx.fillStyle = `rgba(180, 180, 180, ${(currentAlpha * 0.65).toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(218, 224, 236, ${(currentAlpha * 0.55).toFixed(3)})`;
+          ctx.fillStyle = `rgba(128, 128, 128, ${(currentAlpha * 0.5).toFixed(3)})`;
         }
 
         // Draw crisp rotated diamond ember mote (zero circles)

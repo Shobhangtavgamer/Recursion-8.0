@@ -1,3 +1,4 @@
+@import "tailwindcss";
 @import "./tokens.css";
 
 @layer base {
@@ -19,26 +20,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* 3D scroll-stage perspective for cinematic depth */
   #main-content {
-    perspective: 1400px;
-    perspective-origin: 50% 30%;
+    position: relative;
   }
 
-  /* Accessible antique-gold focus ring */
+  /* Accessible ice-cyan focus ring */
   :focus-visible {
-    outline: 2px solid var(--gold-burnished);
+    outline: 2px solid var(--accent-primary);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   ::selection {
-    background-color: rgba(118, 43, 50, 0.9);
+    background-color: rgba(255, 255, 255, 0.22);
     color: var(--text-ivory);
   }
 }
 
-/* Custom Dark Obsidian Scrollbar */
+/* Custom Obsidian Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
@@ -48,60 +47,61 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232732;
+  background: #262626;
   border: 2px solid var(--bg-obsidian);
-  border-radius: 9999px;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-muted);
+  background: #525252;
 }
 
-/* Forged Metallic Gold Headline Accent */
-.text-gold-gradient {
+/* Crisp Silver-Platinum Headline Accent (class preserved for drop-in compatibility) */
+.text-gold-gradient,
+.text-cyan-gradient {
   background: linear-gradient(
-    180deg,
-    #F4DFAA 0%,
-    #C9A45C 52%,
-    #9A793C 100%
+    135deg,
+    #FFFFFF 0%,
+    #D4D4D4 52%,
+    #8A8A8A 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Translucent Spatial HUD Card Surface — Clean Architectural Bevel (Zero Circles) */
+/* Translucent Obsidian-Charcoal HUD Card Surface — Clean Architectural Bevel */
 .stone-panel {
   position: relative;
   background: linear-gradient(
     180deg,
-    rgba(17, 19, 26, 0.82) 0%,
-    rgba(8, 9, 13, 0.9) 100%
+    rgba(22, 22, 22, 0.88) 0%,
+    rgba(10, 10, 10, 0.94) 100%
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 242, 235, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(245, 242, 235, 0.08),
-    0 24px 60px rgba(0, 0, 0, 0.68);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.82);
   transition:
     border-color 280ms var(--ease-sovereign),
     box-shadow 360ms var(--ease-sovereign);
 }
 
 .stone-panel:hover {
-  border-color: rgba(201, 164, 92, 0.44);
+  border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(227, 197, 128, 0.18),
-    0 28px 68px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 28px 68px rgba(0, 0, 0, 0.9);
 }
 
-/* Subtle Carved Stone & Parchment Architectural Texture */
+/* Subtle Architectural Obsidian Texture */
 .grain-overlay {
   background-image:
-    radial-gradient(rgba(214, 201, 172, 0.032) 1px, transparent 0),
-    linear-gradient(180deg, rgba(23, 25, 31, 0.18) 0%, transparent 22%, transparent 78%, rgba(9, 10, 13, 0.35) 100%);
-  background-size: 24px 24px, 100% 100%;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(26, 26, 26, 0.28) 0%, transparent 22%, transparent 78%, rgba(5, 5, 5, 0.55) 100%);
+  background-size: 32px 32px, 100% 100%;
 }
 
 /* Forged Button Sheen Animation */
@@ -118,7 +118,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 244, 214, 0.28) 50%,
+    rgba(230, 241, 255, 0.26) 50%,
     transparent 100%
   );
   transition: transform 680ms var(--ease-sovereign);

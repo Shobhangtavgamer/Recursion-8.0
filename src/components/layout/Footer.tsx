@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { ArrowUp, MapPin, Phone, Shield } from 'lucide-react';
-import { BrandCrest } from '../../assets/sigils/BrandCrest';
-import { Container } from '../ui/Container';
+import codecellLogoImg from '../../assets/images/rgit_codecell_logo.webp';
 import { EVENT_CONFIG, NAV_LINKS, ORGANIZER_CONTACTS } from '../../data/event';
 import { HOUSE_TRACKS } from '../../data/tracks';
 import { useChapterReveal } from '../../lib/animations/scrollEffects';
@@ -11,180 +10,198 @@ interface FooterProps {
   onOpenRegister: (preferredHouse?: HouseSigilId) => void;
 }
 
+const FOOTER_NAV_ITEMS = [
+  ...NAV_LINKS,
+  { id: 'sponsors', label: 'Royal Alliance', href: '#sponsors' },
+  { id: 'faq', label: 'FAQ', href: '#faq' },
+];
+
 export function Footer({ onOpenRegister }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
   useChapterReveal(footerRef, {
     selector: '[data-footer-reveal]',
     ruleSelector: '[data-footer-rule]',
-    stagger: 0.08,
+    stagger: 0.06,
   });
 
   return (
     <footer
+      id="site-footer"
       ref={footerRef}
       aria-label="Site footer"
-      className="relative z-10 overflow-hidden border-t border-[#F5F2EB]/10 bg-[#040406]/88 backdrop-blur-md text-[#BEB6A7]"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-[radial-gradient(ellipse_at_top,#101016_0%,#08080c_42%,#050505_100%)] text-[#B8B8B8]"
     >
-      {/* Subtle Top Highlight */}
+      {/* Subtle Top Metallic Hairline */}
       <div
         data-footer-rule
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-center bg-gradient-to-r from-transparent via-[#C8A45D]/55 to-transparent will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-center bg-gradient-to-r from-transparent via-white/35 to-transparent will-change-transform"
       />
+
+      {/* Monumental Faint "VIII" Watermark Behind Centerpiece */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(201,164,92,0.06)_0%,transparent_75%)]"
-      />
+        className="pointer-events-none select-none absolute left-1/2 top-2 -translate-x-1/2 font-display font-black leading-none tracking-[0.2em] text-[clamp(5.5rem,16vw,10rem)] text-white/[0.032]"
+      >
+        VIII
+      </div>
 
-      <Container className="relative py-14 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Column 1: Brand & Official Institution */}
-          <div data-footer-reveal className="lg:col-span-4">
-            <a href="#top" className="inline-flex items-center gap-3">
-              <BrandCrest size={38} />
-              <div>
-                <div className="font-display text-base font-semibold uppercase tracking-[0.14em] text-[#F2ECE1]">
-                  Recursion <span className="text-[#C8A45D]">8.0</span>
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#857F75]">
-                  {EVENT_CONFIG.datesDisplay} · {EVENT_CONFIG.durationDisplay}
-                </div>
-              </div>
-            </a>
+      {/* Wide Open Full-Width Layout (No Outer Box, No Vertical Dividers) */}
+      <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
+        {/* 1. Open Centered Branding Header */}
+        <div
+          data-footer-reveal
+          className="relative flex flex-col items-center text-center"
+        >
+          <a
+            href="#top"
+            className="inline-flex flex-col items-center gap-2 text-[#D4D4D4] transition-opacity hover:opacity-90"
+          >
+            <img
+              src={codecellLogoImg}
+              alt="RGIT CodeCell"
+              loading="lazy"
+              decoding="async"
+              className="h-11 sm:h-12 w-auto object-contain select-none invert mix-blend-screen"
+            />
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em]">
+              Edition VIII · {EVENT_CONFIG.datesDisplay} · {EVENT_CONFIG.durationDisplay}
+            </span>
+          </a>
 
-            <p className="mt-4 font-editorial italic text-base leading-relaxed text-[#E3C580]">
-              &ldquo;{EVENT_CONFIG.tagline}&rdquo;
-            </p>
+          <h2 className="mt-2.5 font-display font-black uppercase tracking-[0.12em] leading-none text-[clamp(1.85rem,4.2vw,3rem)] bg-gradient-to-b from-white via-[#E5E5E5] to-[#8F8F8F] bg-clip-text text-transparent">
+            RECURSION 8.0
+          </h2>
 
-            <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-[#857F75]">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8A45D]" aria-hidden="true" />
-              <span>
-                {EVENT_CONFIG.organizersDisplay} · {EVENT_CONFIG.institutionName}
-              </span>
-            </p>
-          </div>
+          <p className="mt-2 font-editorial italic text-base sm:text-lg text-[#D4D4D4]">
+            &ldquo;{EVENT_CONFIG.tagline}&rdquo;
+          </p>
 
-          {/* Column 2: Navigation */}
-          <div data-footer-reveal className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
-              Navigation
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
+          <p className="mt-1 inline-flex items-center justify-center gap-1.5 text-xs text-[#8A8A8A]">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#BDBDBD]" aria-hidden="true" />
+            <span>
+              {EVENT_CONFIG.organizersDisplay} · {EVENT_CONFIG.institutionName}
+            </span>
+          </p>
+        </div>
+
+        {/* 2. Open Wide Horizontal Grid — Navigation, Five Kingdoms & Minimal Council Leads */}
+        <div
+          data-footer-reveal
+          className="relative mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+        >
+          {/* Left: Open Navigation Pills + Five Kingdoms Accent Pills */}
+          <div className="lg:col-span-6 space-y-5">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#7A7A7A]">
+                Navigation
+              </p>
+              <nav
+                aria-label="Footer navigation"
+                className="mt-2.5 flex flex-wrap gap-2"
+              >
+                {FOOTER_NAV_ITEMS.map((link) => (
                   <a
+                    key={link.id}
                     href={link.href}
-                    className="text-xs sm:text-sm text-[#BEB6A7] transition-colors hover:text-[#E3C580]"
+                    className="rounded-full border border-white/[0.09] bg-white/[0.025] px-3.5 py-1 text-xs font-medium text-[#C4C4C4] transition-all duration-200 hover:border-white/35 hover:bg-white/[0.07] hover:text-white"
                   >
                     {link.label}
                   </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href="#sponsors"
-                  className="text-xs sm:text-sm text-[#BEB6A7] transition-colors hover:text-[#E3C580]"
-                >
-                  Royal Alliance
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#faq"
-                  className="text-xs sm:text-sm text-[#BEB6A7] transition-colors hover:text-[#E3C580]"
-                >
-                  FAQ
-                </a>
-              </li>
-            </ul>
-          </div>
+                ))}
+              </nav>
+            </div>
 
-          {/* Column 3: The Five Houses */}
-          <div data-footer-reveal className="lg:col-span-3">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
-              The Five Houses
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              {HOUSE_TRACKS.map((house) => (
-                <li key={house.id}>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#7A7A7A]">
+                The Five Kingdoms
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {HOUSE_TRACKS.map((house) => (
                   <button
+                    key={house.id}
                     type="button"
                     onClick={() => onOpenRegister(house.id)}
-                    className="group inline-flex items-baseline gap-2 text-left text-xs sm:text-sm text-[#BEB6A7] transition-colors hover:text-[#E3C580] cursor-pointer"
+                    style={{ borderLeftColor: house.accentHex }}
+                    className="group inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.07] border-l-2 bg-white/[0.02] px-3 py-1.5 text-left transition-all duration-200 hover:border-white/25 hover:bg-white/[0.06] cursor-pointer"
                   >
-                    <span className="font-medium">{house.houseName}</span>
-                    <span className="font-mono text-[10px] text-[#857F75] group-hover:text-[#C8A45D]">
-                      · {house.realmTitle.split('&')[0].trim()}
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.05em] text-[#F0F0F0] group-hover:text-white">
+                      {house.houseName}
+                    </span>
+                    <span
+                      className="font-mono text-[9px] uppercase"
+                      style={{ color: house.accentHex }}
+                    >
+                      · {house.realmTitle.split('–')[0].split('&')[0].trim()}
                     </span>
                   </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Open Minimal Council Leads Grid (No Nested Heavy Boxes) */}
+          <div className="lg:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#7A7A7A]">
+              Council Leads
+            </p>
+            <ul className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              {ORGANIZER_CONTACTS.map((contact) => (
+                <li
+                  key={contact.phone}
+                  className="flex items-center justify-between gap-3 py-1.5 border-b border-white/[0.06]"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-medium text-[#F5F5F5] leading-snug truncate">
+                      {contact.name}
+                    </div>
+                    <div className="text-[11px] text-[#8A8A8A] leading-snug">
+                      {contact.role}
+                    </div>
+                  </div>
+                  <a
+                    href={`tel:${contact.phone}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#D4D4D4] transition-all hover:border-white/40 hover:bg-white/10 hover:text-white shrink-0"
+                  >
+                    <Phone className="h-3 w-3 text-[#A3A3A3] shrink-0" aria-hidden="true" />
+                    <span>{contact.phone}</span>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Column 4: Official Organizing Leads (from Banner) */}
-          <div data-footer-reveal className="lg:col-span-3 flex flex-col justify-between gap-6">
-            <div>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
-                Council Leads
-              </h2>
-              <ul className="mt-4 space-y-2 text-xs">
-                {ORGANIZER_CONTACTS.map((contact) => (
-                  <li
-                    key={contact.phone}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span className="text-[#BEB6A7] truncate">
-                      {contact.name}{' '}
-                      <span className="text-[#857F75]">· {contact.role}</span>
-                    </span>
-                    <a
-                      href={`tel:${contact.phone}`}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E3C580] hover:underline shrink-0"
-                    >
-                      <Phone className="h-3 w-3 text-[#C8A45D]" aria-hidden="true" />
-                      {contact.phone}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-t border-[#C8A45D]/12 pt-4">
-              <button
-                type="button"
-                onClick={() => onOpenRegister()}
-                className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#E3C580] hover:text-[#F2ECE1] transition-colors cursor-pointer"
-              >
-                <Shield className="h-3.5 w-3.5 text-[#C8A45D]" aria-hidden="true" />
-                Register Now
-              </button>
-
-              <a
-                href="#top"
-                aria-label="Back to top"
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#857F75] hover:text-[#E3C580] transition-colors"
-              >
-                <span>Top</span>
-                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
         </div>
 
-        {/* Bottom Legal & Original IP Notice */}
+        {/* 3. Open Bottom Bar */}
         <div
           data-footer-reveal
-          className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#C8A45D]/14 pt-6 text-[11px] leading-relaxed text-[#857F75]"
+          className="relative mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08] pt-5"
         >
-          <p>
-            {EVENT_CONFIG.name} · {EVENT_CONFIG.organizersDisplay}, {EVENT_CONFIG.institutionName}.
-          </p>
-          <p className="max-w-lg sm:text-right">
-            Original medieval-fantasy creative direction crafted for {EVENT_CONFIG.name}. Not affiliated with or endorsed by any television series or entertainment franchise.
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenRegister()}
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-all hover:border-white/55 hover:bg-white/12 cursor-pointer"
+            >
+              <Shield className="h-3.5 w-3.5 text-[#D4D4D4]" aria-hidden="true" />
+              Register Now
+            </button>
+
+            <a
+              href="#top"
+              aria-label="Back to top"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.02] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A3A3A3] transition-colors hover:border-white/35 hover:text-white"
+            >
+              <span>Back to Top</span>
+              <ArrowUp className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+
+          <p className="text-center sm:text-right text-[11px] leading-relaxed text-[#7A7A7A]">
+            {EVENT_CONFIG.name} · {EVENT_CONFIG.organizersDisplay}, {EVENT_CONFIG.institutionName}. Original dark-fantasy creative direction.
           </p>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

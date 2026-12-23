@@ -17,7 +17,7 @@ export function OrnamentDivider({
 }: OrnamentDividerProps) {
   const dividerRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
-  const coreColor = accent === 'crimson' ? '#762B32' : '#C9A45C';
+  const coreColor = accent === 'crimson' ? '#A3A3A3' : '#E5E5E5';
 
   useEffect(() => {
     ensureGsapRegistered();
@@ -59,7 +59,7 @@ export function OrnamentDivider({
     >
       <span
         data-divider-line
-        className="h-px flex-1 origin-right bg-gradient-to-r from-transparent via-[#C9A45C]/30 to-[#C9A45C]/55 will-change-transform"
+        className="h-px flex-1 origin-right bg-gradient-to-r from-transparent via-white/20 to-white/40 will-change-transform"
       />
       <svg
         data-divider-diamond
@@ -72,22 +72,22 @@ export function OrnamentDivider({
       >
         <path
           d="M1 7H10M26 7H35"
-          stroke="#C9A45C"
-          strokeOpacity="0.48"
+          stroke="#FFFFFF"
+          strokeOpacity="0.35"
           strokeWidth="1"
         />
         <path
           d="M18 1.5L23.5 7L18 12.5L12.5 7L18 1.5Z"
-          stroke="#C9A45C"
-          strokeOpacity="0.72"
+          stroke="#FFFFFF"
+          strokeOpacity="0.6"
           strokeWidth="1"
-          fill="#040406"
+          fill="#050505"
         />
         <path d="M18 4.2L20.8 7L18 9.8L15.2 7L18 4.2Z" fill={coreColor} />
       </svg>
       <span
         data-divider-line
-        className="h-px flex-1 origin-left bg-gradient-to-l from-transparent via-[#C9A45C]/30 to-[#C9A45C]/55 will-change-transform"
+        className="h-px flex-1 origin-left bg-gradient-to-l from-transparent via-white/20 to-white/40 will-change-transform"
       />
     </div>
   );

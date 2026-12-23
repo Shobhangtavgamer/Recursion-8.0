@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrandCrest } from '../../assets/sigils/BrandCrest';
+import codecellLogoImg from '../../assets/images/rgit_codecell_logo.webp';
 import { EVENT_CONFIG } from '../../data/event';
 import { ensureGsapRegistered, gsap } from '../../lib/animations/gsapConfig';
 import { useReducedMotion } from '../../lib/animations/useReducedMotion';
@@ -150,13 +150,13 @@ export function CinematicPreloader({ onComplete }: CinematicPreloaderProps) {
       {/* Top Cinema Curtain */}
       <div
         ref={topCurtainRef}
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#07080B] border-b border-[#C9A45C]/18 will-change-transform"
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#050505] border-b border-white/14 will-change-transform"
       />
 
       {/* Bottom Cinema Curtain */}
       <div
         ref={bottomCurtainRef}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#07080B] border-t border-[#C9A45C]/18 will-change-transform"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#050505] border-t border-white/14 will-change-transform"
       />
 
       {/* Center Minimalist Filmic Telemetry */}
@@ -164,29 +164,31 @@ export function CinematicPreloader({ onComplete }: CinematicPreloaderProps) {
         ref={centerStageRef}
         className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
       >
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-[4px] border border-[#C9A45C]/40 bg-[#0D0F15] shadow-[0_0_40px_rgba(201,164,92,0.2)]">
-          <BrandCrest size={38} />
-        </div>
+        <img
+          src={codecellLogoImg}
+          alt="RGIT CodeCell"
+          className="h-14 sm:h-16 w-auto object-contain select-none invert mix-blend-screen"
+        />
 
-        <p className="mt-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#C9A45C]">
+        <p className="mt-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#BDBDBD]">
           Entering the Realm
         </p>
 
-        <div className="mt-2 font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.22em] text-[#F2ECE1]">
+        <div className="mt-2 font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.22em] text-[#F5F5F5]">
           {EVENT_CONFIG.name}
         </div>
 
         {/* Hairline Progress Track */}
-        <div className="mt-7 h-px w-48 sm:w-64 overflow-hidden bg-[#C9A45C]/18">
+        <div className="mt-7 h-px w-48 sm:w-64 overflow-hidden bg-white/16">
           <div
             ref={barRef}
-            className="h-full w-full origin-left bg-gradient-to-r from-[#762B32] via-[#C9A45C] to-[#F4DFAA] will-change-transform"
+            className="h-full w-full origin-left bg-gradient-to-r from-[#737373] via-white to-[#A3A3A3] will-change-transform"
           />
         </div>
 
-        <div className="mt-3 flex w-48 sm:w-64 items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#8C959E]">
+        <div className="mt-3 flex w-48 sm:w-64 items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#8A8A8A]">
           <span>{EVENT_CONFIG.datesDisplay}</span>
-          <span className="tabular-nums text-[#E3C580]">
+          <span className="tabular-nums text-[#E5E5E5]">
             {String(percent).padStart(2, '0')}%
           </span>
         </div>
