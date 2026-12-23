@@ -1,8 +1,10 @@
+import { useRef } from 'react';
 import { ArrowUp, MapPin, Phone, Shield } from 'lucide-react';
 import { BrandCrest } from '../../assets/sigils/BrandCrest';
 import { Container } from '../ui/Container';
 import { EVENT_CONFIG, NAV_LINKS, ORGANIZER_CONTACTS } from '../../data/event';
 import { HOUSE_TRACKS } from '../../data/tracks';
+import { useChapterReveal } from '../../lib/animations/scrollEffects';
 import type { HouseSigilId } from '../../types/hackathon';
 
 interface FooterProps {
@@ -10,21 +12,34 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenRegister }: FooterProps) {
+  const footerRef = useRef<HTMLElement>(null);
+  useChapterReveal(footerRef, {
+    selector: '[data-footer-reveal]',
+    ruleSelector: '[data-footer-rule]',
+    stagger: 0.08,
+  });
+
   return (
     <footer
+      ref={footerRef}
       aria-label="Site footer"
-      className="relative border-t border-[#C8A45D]/18 bg-[#050507] text-[#BEB6A7]"
+      className="relative z-10 overflow-hidden border-t border-[#F5F2EB]/10 bg-[#040406]/88 backdrop-blur-md text-[#BEB6A7]"
     >
       {/* Subtle Top Highlight */}
       <div
+        data-footer-rule
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C8A45D]/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-center bg-gradient-to-r from-transparent via-[#C8A45D]/55 to-transparent will-change-transform"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(201,164,92,0.06)_0%,transparent_75%)]"
       />
 
-      <Container className="py-14 sm:py-16 lg:py-20">
+      <Container className="relative py-14 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Brand & Official Institution */}
-          <div className="lg:col-span-4">
+          <div data-footer-reveal className="lg:col-span-4">
             <a href="#top" className="inline-flex items-center gap-3">
               <BrandCrest size={38} />
               <div>
@@ -50,7 +65,7 @@ export function Footer({ onOpenRegister }: FooterProps) {
           </div>
 
           {/* Column 2: Navigation */}
-          <div className="lg:col-span-2">
+          <div data-footer-reveal className="lg:col-span-2">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
               Navigation
             </h2>
@@ -70,14 +85,22 @@ export function Footer({ onOpenRegister }: FooterProps) {
                   href="#sponsors"
                   className="text-xs sm:text-sm text-[#BEB6A7] transition-colors hover:text-[#E3C580]"
                 >
-                  Patrons
+                  Royal Alliance
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#faq"
+                  className="text-xs sm:text-sm text-[#BEB6A7] transition-colors hover:text-[#E3C580]"
+                >
+                  FAQ
                 </a>
               </li>
             </ul>
           </div>
 
           {/* Column 3: The Five Houses */}
-          <div className="lg:col-span-3">
+          <div data-footer-reveal className="lg:col-span-3">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
               The Five Houses
             </h2>
@@ -100,7 +123,7 @@ export function Footer({ onOpenRegister }: FooterProps) {
           </div>
 
           {/* Column 4: Official Organizing Leads (from Banner) */}
-          <div className="lg:col-span-3 flex flex-col justify-between gap-6">
+          <div data-footer-reveal className="lg:col-span-3 flex flex-col justify-between gap-6">
             <div>
               <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C8A45D]">
                 Council Leads
@@ -150,7 +173,10 @@ export function Footer({ onOpenRegister }: FooterProps) {
         </div>
 
         {/* Bottom Legal & Original IP Notice */}
-        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#C8A45D]/14 pt-6 text-[11px] leading-relaxed text-[#857F75]">
+        <div
+          data-footer-reveal
+          className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#C8A45D]/14 pt-6 text-[11px] leading-relaxed text-[#857F75]"
+        >
           <p>
             {EVENT_CONFIG.name} · {EVENT_CONFIG.organizersDisplay}, {EVENT_CONFIG.institutionName}.
           </p>

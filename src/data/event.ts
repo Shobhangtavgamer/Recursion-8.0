@@ -1,4 +1,4 @@
-import heroCitadelImg from '../assets/images/hero-citadel.jpg';
+import { VIDEO_ASSETS } from '../lib/media/videos';
 import type {
   EventVital,
   HeroVideoConfig,
@@ -17,6 +17,7 @@ export const EVENT_CONFIG = {
   name: 'Recursion 8.0',
   romanTitle: 'Recursion VIII',
   subtitleBadge: 'Game of Codes',
+  battleTagline: 'Enter the Realm. Embrace the Unknown.',
   tagline: 'When Kingdoms Compete, Only the Strongest Ideas Survive.',
   description:
     'A 24-hour flagship hackathon presented by RGIT CodeCell & CESS, where builders unite under five realms of technology to architect enduring software.',
@@ -40,11 +41,11 @@ export const EVENT_CONFIG = {
   contactEmail: null as string | null,
   externalRegistrationUrl: null as string | null,
 
-  // Video-ready hero backdrop configuration (supply licensed/original .webm/.mp4 when available)
+  // Video-ready hero backdrop configuration wired to verified src/assets/images/trailer.mp4
   videoBackdrop: {
-    mp4: null,
-    webm: null,
-    poster: heroCitadelImg,
+    mp4: VIDEO_ASSETS.chapterOneRealm.mp4,
+    webm: VIDEO_ASSETS.chapterOneRealm.webm,
+    poster: VIDEO_ASSETS.chapterOneRealm.poster,
   } satisfies HeroVideoConfig,
 
   // Confirmed host institution for interactive map; full street address & coordinates remain
@@ -58,13 +59,31 @@ export const EVENT_CONFIG = {
   } satisfies VenueLocationConfig,
 } as const;
 
+export interface StoryChapter {
+  id: string;
+  numeral: string;
+  label: string;
+  href: string;
+}
+
+export const STORY_CHAPTERS: StoryChapter[] = [
+  { id: 'realm', numeral: 'I', label: 'The Realm', href: '#realm' },
+  { id: 'about', numeral: 'II', label: 'Proclamation', href: '#about' },
+  { id: 'tracks', numeral: 'III', label: 'Great Houses', href: '#tracks' },
+  { id: 'timeline', numeral: 'IV', label: 'Chronicles', href: '#timeline' },
+  { id: 'prizes', numeral: 'V', label: 'The Rewards', href: '#prizes' },
+  { id: 'participate', numeral: 'VI', label: 'The Gathering', href: '#participate' },
+  { id: 'sponsors', numeral: 'VII', label: 'Royal Alliance', href: '#sponsors' },
+  { id: 'location', numeral: 'VIII', label: 'Find the Realm', href: '#location' },
+];
+
 export const NAV_LINKS: NavLinkItem[] = [
   { id: 'about', label: 'Proclamation', href: '#about' },
   { id: 'tracks', label: 'Houses', href: '#tracks' },
-  { id: 'timeline', label: 'Timeline', href: '#timeline' },
-  { id: 'prizes', label: 'Bounties', href: '#prizes' },
-  { id: 'participate', label: 'Oath', href: '#participate' },
-  { id: 'faq', label: 'FAQ', href: '#faq' },
+  { id: 'timeline', label: 'Chronicles', href: '#timeline' },
+  { id: 'prizes', label: 'Rewards', href: '#prizes' },
+  { id: 'participate', label: 'Gathering', href: '#participate' },
+  { id: 'location', label: 'Realm Map', href: '#location' },
 ];
 
 export const HERO_VITALS: EventVital[] = [

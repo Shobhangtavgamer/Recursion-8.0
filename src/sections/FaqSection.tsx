@@ -1,16 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Mail, MessageSquare, Phone, Plus } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { EVENT_CONFIG, ORGANIZER_CONTACTS } from '../data/event';
 import { FAQ_CATEGORIES, FAQ_ITEMS } from '../data/faq';
-import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
-  ensureGsapRegistered,
-  gsap,
-} from '../lib/animations/gsapConfig';
+import { useChapterReveal } from '../lib/animations/scrollEffects';
 import { SOVEREIGN_EASE } from '../lib/animations/motionVariants';
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 import type { FaqCategory } from '../types/hackathon';
@@ -26,31 +21,7 @@ export function FaqSection() {
       ? FAQ_ITEMS
       : FAQ_ITEMS.filter((item) => item.category === activeCategory);
 
-  useEffect(() => {
-    ensureGsapRegistered();
-    if (prefersReduced || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-faq-reveal]',
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.07,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReduced]);
+  useChapterReveal(sectionRef, { selector: '[data-faq-reveal]', stagger: 0.07 });
 
   const handleCategoryChange = (category: FaqCategory) => {
     setActiveCategory(category);
@@ -66,7 +37,7 @@ export function FaqSection() {
       id="faq"
       ref={sectionRef}
       aria-labelledby="faq-heading"
-      className="relative bg-[#0A0B0F] grain-overlay py-[var(--section-py)]"
+      className="relative z-10 bg-[#040406]/52 py-[var(--section-py)]"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -75,7 +46,7 @@ export function FaqSection() {
             <div data-faq-reveal>
               <SectionHeader
                 headingId="faq-heading"
-                eyebrow="VII · Archive Counsel"
+                eyebrow="Archive Counsel"
                 title="Frequently Asked Questions"
                 subtitle="Clear answers on eligibility, logistics, House switching, and intellectual property before you swear your oath."
               />

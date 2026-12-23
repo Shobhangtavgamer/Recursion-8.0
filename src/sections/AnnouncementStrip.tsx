@@ -4,7 +4,6 @@ import { Container } from '../components/ui/Container';
 import { EVENT_CONFIG } from '../data/event';
 import {
   GSAP_EASE,
-  SCROLL_DEFAULTS,
   ensureGsapRegistered,
   gsap,
 } from '../lib/animations/gsapConfig';
@@ -66,17 +65,18 @@ export function AnnouncementStrip({ onOpenRegister }: AnnouncementStripProps) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '[data-strip-item]',
-        { y: 14, opacity: 0 },
+        { y: 28, opacity: 0.1, scale: 0.96 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
+          scale: 1,
+          stagger: 0.1,
           ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
           scrollTrigger: {
             trigger: stripRef.current,
-            ...SCROLL_DEFAULTS,
+            start: 'top 95%',
+            end: 'top 66%',
+            scrub: 0.45,
           },
         }
       );
@@ -90,7 +90,7 @@ export function AnnouncementStrip({ onOpenRegister }: AnnouncementStripProps) {
       id="announcement"
       ref={stripRef}
       aria-label="Event announcement"
-      className="relative overflow-hidden border-y border-[#C8A45D]/22 bg-[#0B0C10]"
+      className="relative z-10 overflow-hidden border-y border-[#F5F2EB]/10 bg-[#050507]/72 backdrop-blur-md"
     >
       {/* Subtle Royal Crimson Accent Wash */}
       <div

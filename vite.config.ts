@@ -10,7 +10,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom'],
-          motion: ['motion', 'gsap'],
+          motion: ['motion', 'gsap', 'lenis'],
+          'three-vendor': ['three'],
           icons: ['lucide-react'],
         },
       },

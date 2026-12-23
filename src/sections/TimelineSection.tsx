@@ -5,8 +5,6 @@ import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { TIMELINE_PHASES } from '../data/timeline';
 import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
   ensureGsapRegistered,
   gsap,
 } from '../lib/animations/gsapConfig';
@@ -41,42 +39,37 @@ export function TimelineSection() {
         );
       }
 
-      // Staggered phase card entrances
+      // Live scroll-scrubbed 3D lateral & depth choreography for every phase card
       const cards = sectionRef.current?.querySelectorAll<HTMLElement>('[data-timeline-card]');
-      cards?.forEach((card) => {
+      cards?.forEach((card, idx) => {
+        const fromRight = idx % 2 === 1;
         gsap.fromTo(
           card,
-          { y: 24, opacity: 0 },
+          {
+            y: 52,
+            x: fromRight ? 44 : -44,
+            opacity: 0.1,
+            scale: 0.91,
+            rotateX: 7,
+            transformPerspective: 1200,
+          },
           {
             y: 0,
+            x: 0,
             opacity: 1,
-            duration: 0.72,
-            ease: GSAP_EASE.sovereign,
-            clearProps: 'transform',
+            scale: 1,
+            rotateX: 0,
+            transformPerspective: 1200,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: card,
-              start: 'top 86%',
-              once: true,
+              start: 'top 94%',
+              end: 'top 56%',
+              scrub: 0.55,
             },
           }
         );
       });
-
-      gsap.fromTo(
-        '[data-timeline-header]',
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
-          },
-        }
-      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -87,13 +80,13 @@ export function TimelineSection() {
       id="timeline"
       ref={sectionRef}
       aria-labelledby="timeline-heading"
-      className="relative bg-[#0A0B0F] grain-overlay py-[var(--section-py)]"
+      className="relative z-10 bg-[#040406]/48 py-[var(--section-py)]"
     >
       <Container>
         <div data-timeline-header>
           <SectionHeader
             headingId="timeline-heading"
-            eyebrow="III · The Campaign Arc"
+            eyebrow="Chapter IV · The Royal Chronicles"
             title="From Summoning to Coronation"
             subtitle="Every stage of Recursion 8.0 across 5–6 March is paced for maximum focus during our 24-hour engineering trial. Exact hourly timings will be published in the participant handbook."
             align="center"

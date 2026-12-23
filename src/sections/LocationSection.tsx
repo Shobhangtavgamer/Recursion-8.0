@@ -12,16 +12,13 @@ import { Container } from '../components/ui/Container';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { EVENT_CONFIG } from '../data/event';
-import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
-  ensureGsapRegistered,
-  gsap,
-} from '../lib/animations/gsapConfig';
+import { ensureGsapRegistered, gsap } from '../lib/animations/gsapConfig';
+import { useChapterReveal } from '../lib/animations/scrollEffects';
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 
 export function LocationSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const mapCardRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
 
   const { venue } = EVENT_CONFIG;
@@ -39,24 +36,36 @@ export function LocationSection() {
     mapQueryTarget
   )}`;
 
+  useChapterReveal(sectionRef, { selector: '[data-location-reveal]', stagger: 0.1 });
+
+  // Live scroll-scrubbed 3D war-table tilt on the interactive map frame
   useEffect(() => {
     ensureGsapRegistered();
-    if (prefersReduced || !sectionRef.current) return;
+    if (prefersReduced || !sectionRef.current || !mapCardRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '[data-location-reveal]',
-        { y: 24, opacity: 0 },
+        mapCardRef.current,
+        {
+          y: 64,
+          scale: 0.91,
+          rotateX: 11,
+          opacity: 0.15,
+          transformPerspective: 1300,
+          transformOrigin: '50% 100%',
+        },
         {
           y: 0,
+          scale: 1,
+          rotateX: 0,
           opacity: 1,
-          duration: 0.78,
-          stagger: 0.1,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
+          transformPerspective: 1300,
+          ease: 'power2.out',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
+            trigger: mapCardRef.current,
+            start: 'top 94%',
+            end: 'top 48%',
+            scrub: 0.65,
           },
         }
       );
@@ -70,32 +79,32 @@ export function LocationSection() {
       id="location"
       ref={sectionRef}
       aria-labelledby="location-heading"
-      className="relative overflow-hidden border-t border-[#C8A45D]/18 bg-[#08090D] grain-overlay py-[var(--section-py)]"
+      className="relative z-10 overflow-hidden border-t border-[#F5F2EB]/10 bg-[#040406]/62 py-[var(--section-py)]"
     >
-      {/* Subtle Atmospheric Gold & Crimson Radial Glow */}
+      {/* Subtle Linear Atmospheric Wash (Zero Circular Blobs) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[380px] w-[76%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,164,93,0.1)_0%,rgba(143,29,36,0.06)_48%,transparent_75%)] blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#C9A45C]/[0.07] via-[#762B32]/[0.03] to-transparent"
       />
 
       <Container className="relative z-10">
-        {/* Decorative Gold Location Marker + Section Heading */}
+        {/* Decorative Angular Gold Location Marker + Section Heading (Zero Circles) */}
         <div data-location-reveal className="flex flex-col items-center">
           <div
             aria-hidden="true"
-            className="relative mb-5 flex h-12 w-12 items-center justify-center"
+            className="relative mb-5 flex h-11 w-11 items-center justify-center"
           >
             {!prefersReduced && (
-              <span className="animate-beacon absolute inset-0 rounded-full border border-[#E3C580]/55 bg-[#C8A45D]/15" />
+              <span className="animate-beacon absolute inset-0 rotate-45 border border-[#E3C580]/50 bg-[#C8A45D]/12" />
             )}
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#E3C580]/75 bg-[#0E0F14] text-[#E3C580] shadow-[0_0_24px_rgba(200,164,93,0.3)]">
-              <MapPin className="h-4 w-4" />
+            <span className="relative flex h-9 w-9 rotate-45 items-center justify-center border border-[#E3C580]/75 bg-[#0E0F14] text-[#E3C580] shadow-[0_0_24px_rgba(200,164,93,0.28)]">
+              <MapPin className="h-4 w-4 -rotate-45" />
             </span>
           </div>
 
           <SectionHeader
             headingId="location-heading"
-            eyebrow="Find the Realm"
+            eyebrow="Chapter VIII · Find the Realm"
             title="The Kingdom Awaits Your Arrival"
             subtitle="Find your way to the battlefield of innovation."
             align="center"
@@ -104,10 +113,10 @@ export function LocationSection() {
 
         {/* Interactive Dark Map + Venue Information Panel */}
         <div className="mt-12 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
-          {/* Interactive Dark-Styled Map Container */}
+          {/* Interactive Dark-Styled Map Container with 3D War-Table Scroll Scrub */}
           <div
-            data-location-reveal
-            className="lg:col-span-7 xl:col-span-8 relative rounded-[8px] border border-[#C8A45D]/38 bg-[#0B0C10] p-2 shadow-[0_24px_64px_rgba(0,0,0,0.72),0_0_40px_rgba(200,164,93,0.12)] transition-shadow duration-500 hover:shadow-[0_28px_72px_rgba(0,0,0,0.8),0_0_52px_rgba(200,164,93,0.18)]"
+            ref={mapCardRef}
+            className="lg:col-span-7 xl:col-span-8 relative rounded-[6px] border border-[#C8A45D]/38 bg-[#0B0C10] p-2 will-change-transform shadow-[0_24px_64px_rgba(0,0,0,0.72),0_0_40px_rgba(200,164,93,0.12)] transition-shadow duration-500 hover:shadow-[0_28px_72px_rgba(0,0,0,0.8),0_0_52px_rgba(200,164,93,0.18)]"
           >
             {/* Subtle Gold Architectural Corner Brackets */}
             <span
@@ -144,13 +153,13 @@ export function LocationSection() {
                 className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_32px_rgba(7,7,9,0.65)]"
               />
 
-              {/* Floating Pulsing Gold Realm Beacon Tag */}
-              <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2.5 rounded-[4px] border border-[#C8A45D]/45 bg-[#070709]/88 px-3 py-2 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
-                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              {/* Floating Angular Gold Realm Beacon Tag (Zero Circles) */}
+              <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2.5 rounded-[3px] border border-[#C8A45D]/45 bg-[#070709]/88 px-3 py-2 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
+                <span className="relative flex h-2 w-2 shrink-0 rotate-45" aria-hidden="true">
                   {!prefersReduced && (
-                    <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-[#E3C580]" />
+                    <span className="animate-beacon absolute inline-flex h-full w-full bg-[#E3C580]" />
                   )}
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E3C580]" />
+                  <span className="relative inline-flex h-2 w-2 bg-[#E3C580]" />
                 </span>
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F2ECE1]">
                   Realm Stronghold · Mumbai
@@ -252,6 +261,7 @@ export function LocationSection() {
               <Button
                 variant="primary"
                 size="lg"
+                data-cursor="MAP"
                 href={directionsHref}
                 target="_blank"
                 rel="noopener noreferrer"

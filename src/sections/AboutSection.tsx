@@ -6,8 +6,6 @@ import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { EVENT_CONFIG } from '../data/event';
 import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
   ensureGsapRegistered,
   gsap,
 } from '../lib/animations/gsapConfig';
@@ -60,6 +58,7 @@ const CONFIRMED_HIGHLIGHTS = [
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const invitationFrameRef = useRef<HTMLDivElement>(null);
+  const invitationImgRef = useRef<HTMLImageElement>(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -67,60 +66,97 @@ export function AboutSection() {
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-about-reveal]',
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.78,
-          stagger: 0.1,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
-          },
-        }
+      const items = Array.from(
+        sectionRef.current?.querySelectorAll<HTMLElement>('[data-about-reveal]') ?? []
       );
+      items.forEach((item, idx) => {
+        gsap.fromTo(
+          item,
+          {
+            y: 48,
+            x: idx < 5 ? -24 : 0,
+            opacity: 0.08,
+            scale: 0.94,
+            rotateX: 6,
+            transformPerspective: 1200,
+          },
+          {
+            y: 0,
+            x: 0,
+            opacity: 1,
+            scale: 1,
+            rotateX: 0,
+            transformPerspective: 1200,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 94%',
+              end: 'top 58%',
+              scrub: 0.55,
+            },
+          }
+        );
+      });
 
-      // Animated golden ornamental scroll borders drawing outward
+      // Live scroll-scrubbed golden ornamental borders
       gsap.fromTo(
         '[data-proclamation-rule]',
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.95,
-          ease: GSAP_EASE.sovereign,
-          stagger: 0.12,
+          ease: 'none',
+          stagger: 0.1,
           scrollTrigger: {
             trigger: invitationFrameRef.current,
-            start: 'top 82%',
-            once: true,
+            start: 'top 90%',
+            end: 'top 52%',
+            scrub: 0.5,
           },
         }
       );
 
-      // Subtle parchment unroll reveal for the official invitation artwork
+      // Live scroll-scrubbed 3D parchment unroll on official invitation.webp
       if (invitationFrameRef.current) {
         gsap.fromTo(
           invitationFrameRef.current,
           {
-            clipPath: 'inset(10% 0% 10% 0%)',
-            opacity: 0,
-            y: 22,
+            clipPath: 'inset(88% 0% 0% 0%)',
+            opacity: 0.25,
+            y: 56,
+            rotateX: 10,
+            scale: 0.92,
+            transformPerspective: 1300,
           },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             opacity: 1,
             y: 0,
-            duration: 1.05,
-            ease: GSAP_EASE.ceremonial,
-            clearProps: 'transform,clipPath',
+            rotateX: 0,
+            scale: 1,
+            transformPerspective: 1300,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: invitationFrameRef.current,
-              start: 'top 82%',
-              once: true,
+              start: 'top 92%',
+              end: 'top 38%',
+              scrub: 0.65,
+            },
+          }
+        );
+      }
+
+      if (invitationImgRef.current) {
+        gsap.fromTo(
+          invitationImgRef.current,
+          { scale: 1.12 },
+          {
+            scale: 1.0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: invitationFrameRef.current,
+              start: 'top 92%',
+              end: 'top 35%',
+              scrub: 0.65,
             },
           }
         );
@@ -135,7 +171,7 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative bg-[#0A0B0F] grain-overlay py-[var(--section-py)]"
+      className="relative z-10 bg-[#040406]/50 py-[var(--section-py)]"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
@@ -144,7 +180,7 @@ export function AboutSection() {
             <div data-about-reveal>
               <SectionHeader
                 headingId="about-heading"
-                eyebrow="I · Royal Proclamation"
+                eyebrow="Chapter II · The Royal Proclamation"
                 title="Twenty-Four Hours of Relentless Engineering"
                 subtitle={`Presented by ${EVENT_CONFIG.organizersDisplay} at ${EVENT_CONFIG.institutionName}, ${EVENT_CONFIG.name} (${EVENT_CONFIG.subtitleBadge}) unites ambitious builders on ${EVENT_CONFIG.datesDisplay} to forge working software under pressure.`}
               />
@@ -229,11 +265,12 @@ export function AboutSection() {
 
                 <figure className="relative overflow-hidden rounded-[2px] bg-[#08080A] aspect-[760/1088]">
                   <img
+                    ref={invitationImgRef}
                     src={officialInvitationImg}
                     alt="Official Recursion 8.0 Game of Codes Royal Proclamation invitation from CESS and RGIT CodeCell team for 5–6 March"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-contain will-change-transform"
                   />
                 </figure>
               </div>

@@ -3,15 +3,12 @@ import { Compass, Flame } from 'lucide-react';
 import battlementsImg from '../assets/images/cta-battlements.jpg';
 import { BrandCrest } from '../assets/sigils/BrandCrest';
 import { AtmosphericCanvas } from '../components/atmosphere/AtmosphericCanvas';
+import { SplitRevealText } from '../components/motion/SplitRevealText';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { EVENT_CONFIG } from '../data/event';
-import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
-  ensureGsapRegistered,
-  gsap,
-} from '../lib/animations/gsapConfig';
+import { ensureGsapRegistered, gsap } from '../lib/animations/gsapConfig';
+import { useChapterReveal, useScrubParallax } from '../lib/animations/scrollEffects';
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 
 interface FinalCtaSectionProps {
@@ -20,26 +17,30 @@ interface FinalCtaSectionProps {
 
 export function FinalCtaSection({ onOpenRegister }: FinalCtaSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const bgParallaxRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
 
+  useChapterReveal(sectionRef, { selector: '[data-cta-reveal]', stagger: 0.1 });
+  useScrubParallax(sectionRef, bgParallaxRef, 14, 1.09);
+
+  // Scrubbed widescreen cinema frame expansion as section enters viewport
   useEffect(() => {
     ensureGsapRegistered();
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '[data-cta-reveal]',
-        { y: 24, opacity: 0 },
+        sectionRef.current,
+        { clipPath: 'inset(8% 5% 8% 5%)', scale: 0.96 },
         {
-          y: 0,
-          opacity: 1,
-          duration: 0.78,
-          stagger: 0.1,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
+          clipPath: 'inset(0% 0% 0% 0%)',
+          scale: 1,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
+            start: 'top 92%',
+            end: 'top 38%',
+            scrub: 0.6,
           },
         }
       );
@@ -53,18 +54,20 @@ export function FinalCtaSection({ onOpenRegister }: FinalCtaSectionProps) {
       id="register"
       ref={sectionRef}
       aria-labelledby="final-cta-heading"
-      className="relative isolate overflow-hidden border-t border-[#C8A45D]/22 bg-[#070709] py-24 sm:py-32"
+      className="relative z-10 isolate overflow-hidden border-t border-[#F5F2EB]/10 bg-[#040406]/70 py-24 sm:py-32"
     >
-      {/* Dramatic Battlements Backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <img
-          src={battlementsImg}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-center opacity-70"
-        />
+      {/* Dramatic Battlements Backdrop with Inertial Scrub Parallax */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div ref={bgParallaxRef} className="absolute inset-0 h-full w-full will-change-transform">
+          <img
+            src={battlementsImg}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center opacity-70"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(ellipse_68%_72%_at_50%_48%,rgba(7,7,9,0.52)_0%,rgba(7,7,9,0.92)_76%,#070709_100%)]"
@@ -93,7 +96,7 @@ export function FinalCtaSection({ onOpenRegister }: FinalCtaSectionProps) {
           data-cta-reveal
           className="mt-4 font-display font-bold uppercase tracking-[0.06em] leading-[1.08] text-[clamp(2rem,4.5vw,3.65rem)] text-[#F2ECE1]"
         >
-          The Gates Will Not Stay{' '}
+          <SplitRevealText text="The Gates Will Not Stay" wordAttr="data-cta-reveal" />{' '}
           <span className="text-gold-gradient">Open Forever</span>
         </h2>
 

@@ -19,6 +19,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* 3D scroll-stage perspective for cinematic depth */
+  #main-content {
+    perspective: 1400px;
+    perspective-origin: 50% 30%;
+  }
+
   /* Accessible antique-gold focus ring */
   :focus-visible {
     outline: 2px solid var(--gold-burnished);
@@ -27,7 +33,7 @@
   }
 
   ::selection {
-    background-color: rgba(143, 29, 36, 0.85);
+    background-color: rgba(118, 43, 50, 0.9);
     color: var(--text-ivory);
   }
 }
@@ -42,7 +48,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222530;
+  background: #232732;
   border: 2px solid var(--bg-obsidian);
   border-radius: 9999px;
 }
@@ -55,32 +61,47 @@
 .text-gold-gradient {
   background: linear-gradient(
     180deg,
-    #F3DC9E 0%,
-    #D6B26B 48%,
-    #9C7B3E 100%
+    #F4DFAA 0%,
+    #C9A45C 52%,
+    #9A793C 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Subtle Carved Stone Card Surface */
+/* Translucent Spatial HUD Card Surface — Clean Architectural Bevel (Zero Circles) */
 .stone-panel {
+  position: relative;
   background: linear-gradient(
     180deg,
-    rgba(22, 24, 32, 0.92) 0%,
-    rgba(14, 15, 20, 0.96) 100%
+    rgba(17, 19, 26, 0.82) 0%,
+    rgba(8, 9, 13, 0.9) 100%
   );
-  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 242, 235, 0.09);
   box-shadow:
-    inset 0 1px 0 rgba(227, 197, 128, 0.1),
-    0 20px 50px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(245, 242, 235, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.68);
+  transition:
+    border-color 280ms var(--ease-sovereign),
+    box-shadow 360ms var(--ease-sovereign);
 }
 
-/* Subtle Architectural Film Grain Overlay */
+.stone-panel:hover {
+  border-color: rgba(201, 164, 92, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(227, 197, 128, 0.18),
+    0 28px 68px rgba(0, 0, 0, 0.78);
+}
+
+/* Subtle Carved Stone & Parchment Architectural Texture */
 .grain-overlay {
-  background-image: radial-gradient(rgba(242, 236, 225, 0.035) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(rgba(214, 201, 172, 0.032) 1px, transparent 0),
+    linear-gradient(180deg, rgba(23, 25, 31, 0.18) 0%, transparent 22%, transparent 78%, rgba(9, 10, 13, 0.35) 100%);
+  background-size: 24px 24px, 100% 100%;
 }
 
 /* Forged Button Sheen Animation */
@@ -97,10 +118,10 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 244, 214, 0.26) 50%,
+    rgba(255, 244, 214, 0.28) 50%,
     transparent 100%
   );
-  transition: transform 650ms var(--ease-sovereign);
+  transition: transform 680ms var(--ease-sovereign);
   pointer-events: none;
 }
 
@@ -112,16 +133,16 @@
 /* Atmospheric Mist Drift Keyframes (GPU-composited) */
 @keyframes mist-drift-slow {
   0% {
-    transform: translate3d(-2%, 0, 0) scale(1.02);
-    opacity: 0.34;
+    transform: translate3d(-2.5%, 0, 0) scale(1.02);
+    opacity: 0.32;
   }
   50% {
-    transform: translate3d(2.5%, -1.5%, 0) scale(1.06);
+    transform: translate3d(2.8%, -1.5%, 0) scale(1.06);
     opacity: 0.48;
   }
   100% {
-    transform: translate3d(-2%, 0, 0) scale(1.02);
-    opacity: 0.34;
+    transform: translate3d(-2.5%, 0, 0) scale(1.02);
+    opacity: 0.32;
   }
 }
 
@@ -136,13 +157,27 @@
     transform: scale(1);
   }
   50% {
-    opacity: 0.45;
-    transform: scale(0.85);
+    opacity: 0.42;
+    transform: scale(0.84);
   }
 }
 
 .animate-beacon {
-  animation: ember-beacon-pulse 2.2s ease-in-out infinite;
+  animation: ember-beacon-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sound-bar-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-bar {
+  animation: sound-bar-wave 1.15s ease-in-out infinite;
+  transform-origin: bottom;
 }
 
 /* Respect prefers-reduced-motion strictly */

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Phone, Shield } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -11,50 +11,18 @@ import {
   ORGANIZER_CONTACTS,
 } from '../data/event';
 import { SPONSORS } from '../data/sponsors';
-import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
-  ensureGsapRegistered,
-  gsap,
-} from '../lib/animations/gsapConfig';
-import { useReducedMotion } from '../lib/animations/useReducedMotion';
+import { useChapterReveal } from '../lib/animations/scrollEffects';
 import type { SponsorItem } from '../types/hackathon';
 
 export function SponsorsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
+  useChapterReveal(sectionRef, { selector: '[data-sponsor-reveal]', stagger: 0.08 });
 
   const hasConfirmedSponsors = SPONSORS.length > 0;
   const crownPatrons = SPONSORS.filter((s) => s.tier === 'crown');
   const highHousePartners = SPONSORS.filter((s) => s.tier === 'high-house');
   const guildAllies = SPONSORS.filter((s) => s.tier === 'guild');
   const primaryContact = ORGANIZER_CONTACTS[0];
-
-  useEffect(() => {
-    ensureGsapRegistered();
-    if (prefersReduced || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-sponsor-reveal]',
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReduced]);
 
   const renderTierHeading = (label: string) => (
     <div data-sponsor-reveal className="flex items-center gap-4 mb-6">
@@ -89,13 +57,13 @@ export function SponsorsSection() {
       id="sponsors"
       ref={sectionRef}
       aria-labelledby="sponsors-heading"
-      className="relative bg-[#070709] py-[var(--section-py)]"
+      className="relative z-10 bg-transparent py-[var(--section-py)]"
     >
       <Container>
         <div data-sponsor-reveal>
           <SectionHeader
             headingId="sponsors-heading"
-            eyebrow="VI · Host & Organizing Chapters"
+            eyebrow="Chapter VII · The Royal Alliance"
             title="Presented by RGIT & Student Chapters"
             subtitle={`Hosted under ${EVENT_CONFIG.trustName} in Mumbai and organized jointly by ${EVENT_CONFIG.organizersDisplay}.`}
             align="center"

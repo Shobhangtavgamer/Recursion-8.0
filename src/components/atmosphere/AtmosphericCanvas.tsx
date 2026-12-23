@@ -113,8 +113,14 @@ export function AtmosphericCanvas({
           ctx.fillStyle = `rgba(218, 224, 236, ${(currentAlpha * 0.55).toFixed(3)})`;
         }
 
+        // Draw crisp rotated diamond ember mote (zero circles)
+        const r = p.radius * 1.25;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.moveTo(p.x, p.y - r);
+        ctx.lineTo(p.x + r, p.y);
+        ctx.lineTo(p.x, p.y + r);
+        ctx.lineTo(p.x - r, p.y);
+        ctx.closePath();
         ctx.fill();
       }
     };

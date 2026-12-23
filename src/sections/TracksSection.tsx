@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Award, CheckCircle2, ChevronRight, Shield } from 'lucide-react';
 import { HouseSigil } from '../assets/sigils/HouseSigils';
@@ -7,12 +7,7 @@ import { Container } from '../components/ui/Container';
 import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { HOUSE_TRACKS } from '../data/tracks';
-import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
-  ensureGsapRegistered,
-  gsap,
-} from '../lib/animations/gsapConfig';
+import { useChapterReveal } from '../lib/animations/scrollEffects';
 import { SOVEREIGN_EASE } from '../lib/animations/motionVariants';
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 import type { HouseSigilId } from '../types/hackathon';
@@ -30,31 +25,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
   const activeHouse =
     HOUSE_TRACKS.find((track) => track.id === selectedId) ?? HOUSE_TRACKS[0];
 
-  useEffect(() => {
-    ensureGsapRegistered();
-    if (prefersReduced || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-tracks-reveal]',
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReduced]);
+  useChapterReveal(sectionRef, { selector: '[data-tracks-reveal]', stagger: 0.08 });
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -81,7 +52,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
       id="tracks"
       ref={sectionRef}
       aria-labelledby="tracks-heading"
-      className="relative bg-[#070709] py-[var(--section-py)]"
+      className="relative z-10 bg-transparent py-[var(--section-py)]"
     >
       {/* Subtle Top Radial Glow */}
       <div
@@ -93,7 +64,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
         <div data-tracks-reveal>
           <SectionHeader
             headingId="tracks-heading"
-            eyebrow="II · The Five Realms"
+            eyebrow="Chapter III · The Great Houses"
             title="Choose Your House. Claim Its Banner."
             subtitle="Every guild pledges allegiance to one of five original technology Houses. Inspect each realm's dossier below to review its engineering frontiers and dedicated bounty."
           />
@@ -143,7 +114,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
                     {house.code}
                   </span>
                   <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                    className={`h-1.5 w-1.5 rotate-45 transition-colors ${
                       isSelected ? 'bg-[#E3C580]' : 'bg-[#7E6638]/40'
                     }`}
                     aria-hidden="true"
@@ -187,7 +158,7 @@ export function TracksSection({ onSelectHouseRegister }: TracksSectionProps) {
         </div>
 
         {/* Active House Dossier Panel */}
-        <div className="mt-6 sm:mt-8">
+        <div data-tracks-reveal className="mt-6 sm:mt-8 will-change-transform">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeHouse.id}

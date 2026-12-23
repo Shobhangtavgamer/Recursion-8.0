@@ -5,36 +5,37 @@ import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { EVENT_CONFIG } from '../data/event';
 import { SOVEREIGN_PRIZES, SPECIAL_BOUNTIES } from '../data/prizes';
-import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
-  ensureGsapRegistered,
-  gsap,
-} from '../lib/animations/gsapConfig';
+import { ensureGsapRegistered, gsap } from '../lib/animations/gsapConfig';
+import { useChapterReveal } from '../lib/animations/scrollEffects';
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 
 export function PrizesSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const championCardRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+
+  useChapterReveal(sectionRef, { selector: '[data-prize-reveal]', stagger: 0.09 });
 
   useEffect(() => {
     ensureGsapRegistered();
-    if (prefersReduced || !sectionRef.current) return;
+    if (prefersReduced || !sectionRef.current || !championCardRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '[data-prize-reveal]',
-        { y: 24, opacity: 0 },
+        championCardRef.current,
+        { y: 64, scale: 0.9, opacity: 0.12, rotateX: 8, transformPerspective: 1200 },
         {
-          y: 0,
+          y: -16,
+          scale: 1.02,
           opacity: 1,
-          duration: 0.74,
-          stagger: 0.09,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
+          rotateX: 0,
+          transformPerspective: 1200,
+          ease: 'power2.out',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
+            trigger: championCardRef.current,
+            start: 'top 94%',
+            end: 'top 50%',
+            scrub: 0.6,
           },
         }
       );
@@ -48,19 +49,19 @@ export function PrizesSection() {
       id="prizes"
       ref={sectionRef}
       aria-labelledby="prizes-heading"
-      className="relative bg-[#070709] py-[var(--section-py)] overflow-hidden"
+      className="relative z-10 bg-transparent py-[var(--section-py)] overflow-hidden"
     >
-      {/* Subtle Golden Treasury Ambient Glow */}
+      {/* Subtle Linear Golden Treasury Ambient Wash (Zero Circular Blobs) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 h-[380px] w-[72%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,164,93,0.1)_0%,rgba(143,29,36,0.05)_48%,transparent_76%)] blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#C9A45C]/[0.07] via-[#762B32]/[0.03] to-transparent"
       />
 
       <Container className="relative">
         <div data-prize-reveal className="flex flex-col items-center">
           <SectionHeader
             headingId="prizes-heading"
-            eyebrow="IV · The Royal Treasury"
+            eyebrow="Chapter V · The Rewards"
             title="Spoils Worthy of the Strongest"
             subtitle={`Compete across 24 hours on ${EVENT_CONFIG.datesDisplay} for a total official prize pool of ${EVENT_CONFIG.prizePoolDisplay}. Detailed category-wise reward breakdowns will be revealed by the Organizing Council.`}
             align="center"
@@ -88,10 +89,11 @@ export function PrizesSection() {
             return (
               <article
                 key={tier.id}
-                data-prize-reveal
-                className={`relative rounded-[4px] p-6 sm:p-7 lg:p-8 transition-all duration-300 ${desktopOrder} ${
+                ref={isChampion ? championCardRef : undefined}
+                {...(isChampion ? {} : { 'data-prize-reveal': '' })}
+                className={`relative rounded-[4px] p-6 sm:p-7 lg:p-8 will-change-transform transition-colors duration-300 ${desktopOrder} ${
                   isChampion
-                    ? 'bg-gradient-to-b from-[#1B1916] via-[#12131A] to-[#0C0D12] border border-[#E3C580]/65 shadow-[0_28px_70px_rgba(0,0,0,0.75),0_0_40px_rgba(200,164,93,0.12)] lg:-translate-y-4'
+                    ? 'bg-gradient-to-b from-[#1B1916]/92 via-[#12131A]/94 to-[#0C0D12]/96 backdrop-blur-md border border-[#E3C580]/65 shadow-[0_28px_70px_rgba(0,0,0,0.75),0_0_40px_rgba(200,164,93,0.12)]'
                     : 'stone-panel hover:border-[#C8A45D]/42'
                 }`}
               >

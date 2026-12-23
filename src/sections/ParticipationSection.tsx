@@ -6,11 +6,10 @@ import { OrnamentDivider } from '../components/ui/OrnamentDivider';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { CHARTER_RULES, PARTICIPATION_STEPS } from '../data/participation';
 import {
-  GSAP_EASE,
-  SCROLL_DEFAULTS,
   ensureGsapRegistered,
   gsap,
 } from '../lib/animations/gsapConfig';
+import { useChapterReveal } from '../lib/animations/scrollEffects';
 import { useReducedMotion } from '../lib/animations/useReducedMotion';
 
 interface ParticipationSectionProps {
@@ -22,41 +21,24 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
   const connectorRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
 
+  useChapterReveal(sectionRef, { selector: '[data-participate-reveal]', stagger: 0.1 });
+
   useEffect(() => {
     ensureGsapRegistered();
-    if (prefersReduced || !sectionRef.current) return;
+    if (prefersReduced || !sectionRef.current || !connectorRef.current) return;
 
     const ctx = gsap.context(() => {
-      if (connectorRef.current) {
-        gsap.fromTo(
-          connectorRef.current,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 1.05,
-            ease: GSAP_EASE.sovereign,
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 76%',
-              once: true,
-            },
-          }
-        );
-      }
-
       gsap.fromTo(
-        '[data-participate-reveal]',
-        { y: 22, opacity: 0 },
+        connectorRef.current,
+        { scaleX: 0 },
         {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          stagger: 0.1,
-          ease: GSAP_EASE.sovereign,
-          clearProps: 'transform',
+          scaleX: 1,
+          ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
-            ...SCROLL_DEFAULTS,
+            start: 'top 80%',
+            end: 'top 35%',
+            scrub: 0.5,
           },
         }
       );
@@ -70,13 +52,13 @@ export function ParticipationSection({ onOpenRegister }: ParticipationSectionPro
       id="participate"
       ref={sectionRef}
       aria-labelledby="participate-heading"
-      className="relative bg-[#0A0B0F] grain-overlay py-[var(--section-py)]"
+      className="relative z-10 bg-[#040406]/48 py-[var(--section-py)]"
     >
       <Container>
         <div data-participate-reveal>
           <SectionHeader
             headingId="participate-heading"
-            eyebrow="V · Swear the Oath"
+            eyebrow="Chapter VI · The Gathering"
             title="How to Enter the Citadel"
             subtitle="From guild formation to final live pitch, the path into Recursion 8.0 is deliberate, fair, and open to every builder ready to ship."
           />
